@@ -1,0 +1,9 @@
+{
+  "desc": "私人事务页面不允许索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

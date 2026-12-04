@@ -1,0 +1,6 @@
+/server/** text eol=lf
+/miniprogram/** text eol=lf
+/scripts/** text eol=lf
+/tests/** text eol=lf
+/docs/assignment-3/** text eol=lf
+*.png binary

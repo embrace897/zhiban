@@ -1,0 +1,24 @@
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import threading
+import unittest
+from http.server import ThreadingHTTPServer
+from server.app import Service,make_handler
+
+
+class MiniProgramFlow(unittest.TestCase):
+    def test_native_page_js_with_real_http_database(self):
+        with tempfile.TemporaryDirectory() as directory:
+            service=Service(Path(directory)/'test.db','demo')
+            http=ThreadingHTTPServer(('127.0.0.1',0),make_handler(service))
+            worker=threading.Thread(target=http.serve_forever,daemon=True)
+            worker.start()
+            try:
+                env=dict(os.environ,TEST_BASE_URL='http://127.0.0.1:'+str(http.server_port))
+                result=subprocess.run(['node','tests/miniprogram_flow.js'],cwd=Path(__file__).resolve().parents[1],
+                                      env=env,capture_output=True,text=True,encoding='utf-8',timeout=30)
+                self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            finally:
+                http.shutdown();http.server_close();worker.join()

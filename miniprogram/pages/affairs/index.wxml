@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="eyebrow">MY AFFAIRS</view
+  ><view class="title">每件事，都有着落。</view
+  ><view class="muted">核对要求，确认方案，跟进到办结。</view
+  ><button bindtap="capture">＋ 新建事务</button
+  ><view class="warn" wx:if="{{error}}"
+    >{{error}}<button bindtap="load">重试</button></view
+  >
+  <view
+    class="card"
+    wx:for="{{items}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="open"
+    ><view class="row"
+      ><view class="tag">{{item.status==='completed'?'已办结':'进行中'}}</view
+      ><text class="small muted">v{{item.revision}}</text></view
+    ><view class="strong">{{item.title}}</view
+    ><view class="muted">截止 {{item.deadline}}</view
+    ><view class="small">{{item.location||'办理地点待核对'}} →</view></view
+  ><view class="empty" wx:if="{{!items.length}}">暂无事务</view>
+</view>

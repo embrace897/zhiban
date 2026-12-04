@@ -38,3 +38,10 @@ desktop.ini
 
 # ---- 本地工作记录（不提交）----
 .workbuddy/
+
+# 知办 Alpha 私有数据与微信本地配置
+server/data/
+**/project.private.config.json
+node_modules/
+*.db-wal
+*.db-shm

@@ -1,0 +1,65 @@
+<view class="page">
+  <view wx:if="{{plan}}"
+    ><view class="tag"
+      >{{plan.payload.kind==='change'?'通知变更方案':'办理方案'}}</view
+    ><view class="title">确认后，再执行。</view
+    ><view class="card"
+      ><view class="strong">{{plan.payload.title}}</view
+      ><view class="muted"
+        >基于事务版本 {{plan.payload.base_revision}} ·
+        {{plan.payload.skill}}</view
+      ><view class="label">截止时间</view><view>{{plan.payload.deadline}}</view
+      ><view class="label">办理步骤</view
+      ><view wx:for="{{plan.payload.steps}}" wx:key="*this"
+        >{{index+1}}. {{item}}</view
+      ><view class="label">材料任务</view
+      ><view wx:for="{{plan.payload.materials}}" wx:key="*this"
+        >· {{item}}</view
+      ></view
+    >
+    <view wx:if="{{plan.payload.diff}}"
+      ><view class="section">变化与影响</view
+      ><view class="card"
+        ><view
+          >截止：{{plan.payload.diff.deadline[0]}} →
+          {{plan.payload.diff.deadline[1]}}</view
+        ><view
+          >地点：{{plan.payload.diff.location[0]}} →
+          {{plan.payload.diff.location[1]}}</view
+        ><view class="label">原材料</view
+        ><view wx:for="{{plan.payload.diff.materials[0]}}" wx:key="*this"
+          >{{item}}</view
+        ><view class="label">新材料</view
+        ><view wx:for="{{plan.payload.diff.materials[1]}}" wx:key="*this"
+          >{{item}}</view
+        ><view class="label"
+          >影响 {{plan.payload.affected_tasks.length}} 项已有任务</view
+        ><view wx:for="{{plan.payload.affected_tasks}}" wx:key="id"
+          >{{item.title}} ·
+          {{item.done?'已完成状态保留':'截止时间将调整'}}</view
+        ><view class="warn"
+          >旧材料任务会保留供你核查；新增材料生成待办，不自动判断旧材料已无效。</view
+        ></view
+      ></view
+    >
+    <view class="warn"
+      >本方案将写入平台任务、内部消息，并生成待本人填写的材料提纲。没有微信主动推送或外部自动提交。</view
+    ><button bindtap="execute" disabled="{{busy}}" loading="{{busy}}">
+      {{result?'再次核验执行结果':'确认并执行'}}
+    </button>
+    <view wx:if="{{result}}"
+      ><view class="section"
+        >执行成功 {{result.replayed?'（已执行，未重复创建）':''}}</view
+      ><view class="card"
+        >{{result.message}}<view
+          >当前事务共有 {{result.task_count}} 项任务。</view
+        ></view
+      ><button bindtap="tasks">查看待办</button
+      ><view class="section">材料提纲</view
+      ><view class="card text">{{result.artifact.content}}</view
+      ><button class="secondary" bindtap="export">
+        保存提纲并复制全文
+      </button></view
+    ></view
+  >
+</view>

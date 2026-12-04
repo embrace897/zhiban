@@ -1,0 +1,38 @@
+<view class="page">
+  <view wx:if="{{a}}"
+    ><view class="row"
+      ><view class="tag">{{a.status==='completed'?'本人已办结':'进行中'}}</view
+      ><view class="muted">版本 {{a.revision}}</view></view
+    ><view class="title">{{a.title}}</view
+    ><view class="card"
+      ><view class="label">截止时间</view
+      ><view class="strong">{{a.deadline}}</view
+      ><view class="label">地点或平台</view><view>{{a.location||'未填写'}}</view
+      ><view class="label">材料清单</view
+      ><view wx:for="{{a.materials}}" wx:key="*this">· {{item}}</view></view
+    >
+    <view class="section">原文依据</view
+    ><view class="card text">{{a.source}}</view
+    ><button class="secondary" bindtap="ask">围绕此事务继续提问</button
+    ><view wx:if="{{a.status==='active'}}"
+      ><button bindtap="plan" disabled="{{busy}}" loading="{{busy}}">
+        生成待确认办理方案</button
+      ><button class="secondary" bindtap="change">收到补充通知？分析变化</button
+      ><button class="secondary" bindtap="complete">本人确认办结</button></view
+    ><view class="section">历史执行与材料</view
+    ><view
+      class="card"
+      wx:for="{{a.executions}}"
+      wx:key="id"
+      data-id="{{item.plan_id}}"
+      bindtap="history"
+      ><view class="link">查看执行结果与材料提纲 →</view
+      ><view class="muted small">{{item.created}}</view></view
+    ><view class="section">当前任务</view
+    ><view class="card" wx:for="{{a.tasks}}" wx:key="id"
+      >{{item.done?'✓':'○'}} {{item.title}}<view class="muted"
+        >{{item.due}}</view
+      ></view
+    ><view class="muted">任务状态请在“待办”页更新。</view></view
+  >
+</view>

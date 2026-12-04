@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="eyebrow">YOU ARE IN CONTROL</view
+  ><view class="title">让助手更懂你。</view
+  ><view class="muted"
+    >只有你明确确认的偏好才会保存，删除后不再用于新问答。</view
+  ><view class="warn" wx:if="{{mode==='demo'}}"
+    >本机演示模式：数据保存在服务端
+    SQLite，退出后将创建新身份。尚未上线微信。</view
+  ><view class="label">新增长期偏好</view
+  ><textarea
+    value="{{content}}"
+    bindinput="input"
+    maxlength="300"
+    placeholder="例如：我希望先收到材料清单，再查看完整说明"
+  /><button bindtap="save" disabled="{{busy}}">确认保存偏好</button
+  ><view class="card" wx:for="{{items}}" wx:key="id"
+    ><view>{{item.content}}</view
+    ><button class="danger inline" data-id="{{item.id}}" bindtap="remove">
+      删除
+    </button></view
+  ><button wx:if="{{role==='admin'}}" class="secondary" bindtap="admin">
+    资料管理与审计</button
+  ><view class="card small muted"
+    >隐私说明：通知、任务、偏好用于本人事务办理；配置模型后，本次问答的通知摘录、匹配资料与已确认偏好会发送至团队配置的模型服务。请勿录入敏感个人资料。内部消息需要主动打开小程序查看。</view
+  ><button class="secondary" bindtap="logout">退出当前身份</button>
+</view>

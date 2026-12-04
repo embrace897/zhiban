@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="hero"
+    ><view class="eyebrow">ZHIBAN / CAMPUS ASSISTANT</view
+    ><view class="title"><view>看懂通知，</view><view>把事办好。</view></view
+    ><view class="subtitle">从一则通知开始，找到下一步。</view
+    ><button bindtap="capture">＋ 录入一则通知</button></view
+  >
+  <view class="warn" wx:if="{{error}}"
+    >{{error}}<button class="secondary" bindtap="load">重新连接</button></view
+  >
+  <view class="summary"
+    ><view class="metric"
+      ><view class="number">{{total}}</view
+      ><view class="muted">我的事务</view></view
+    ><view class="metric"
+      ><view class="number">{{pending}}</view
+      ><view class="muted">待完成任务</view></view
+    ></view
+  >
+  <view class="row section"
+    ><text>最近的事务</text
+    ><text class="small link" bindtap="all">查看全部 →</text></view
+  >
+  <view
+    class="card"
+    wx:for="{{affairs}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="detail"
+    ><view class="tag">{{item.status==='completed'?'本人已办结':'进行中'}}</view
+    ><view class="strong">{{item.title}}</view
+    ><view class="muted">截止 {{item.deadline}}</view></view
+  >
+  <view class="empty" wx:if="{{!affairs.length}}"
+    >还没有事务。录入一则真实通知，开始整理办理步骤。</view
+  >
+  <view class="card row" bindtap="messages"
+    ><view
+      ><view class="strong">内部消息</view
+      ><view class="muted">查看执行结果与办理提示</view></view
+    ><text>→</text></view
+  >
+</view>

@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="eyebrow">YOUR CAMPUS COPILOT</view
+  ><view class="title">带着依据，继续提问。</view
+  ><view class="muted">助手只提供建议，执行方案需要本人确认。</view
+  ><view class="label">选择相关事务</view
+  ><picker
+    range="{{affairs}}"
+    range-key="title"
+    value="{{index}}"
+    bindchange="choose"
+    ><view class="card"
+      >{{affairs.length?affairs[index].title:'请先录入一则通知'}} ▾</view
+    ></picker
+  ><textarea
+    value="{{question}}"
+    bindinput="input"
+    maxlength="1500"
+    placeholder="例如：这次报名需要先准备哪些材料？"
+  /><button
+    bindtap="send"
+    loading="{{busy}}"
+    disabled="{{busy||!affairs.length}}"
+  >
+    发送问题</button
+  ><button class="secondary" bindtap="detail">查看事务 / 生成方案</button>
+  <view wx:if="{{reply}}"
+    ><view class="section"
+      >{{reply.mode==='llm'?'模型辅助回答':'规则辅助回答'}}</view
+    ><view class="warn" wx:if="{{reply.warning}}">{{reply.warning}}</view
+    ><view class="card text">{{reply.answer}}</view
+    ><view class="muted">场景 Skill：{{reply.skill}}</view
+    ><view class="section">参考来源</view
+    ><view class="card" wx:for="{{reply.sources}}" wx:key="id"
+      ><view class="strong">{{item.title}}</view
+      ><view class="text small">{{item.excerpt}}</view
+      ><button
+        wx:if="{{item.url}}"
+        class="secondary"
+        bindtap="copy"
+        data-url="{{item.url}}"
+      >
+        复制来源链接
+      </button></view
+    ><view class="section" wx:if="{{reply.memories_used.length}}"
+      >本次参考的偏好</view
+    ><view class="card" wx:for="{{reply.memories_used}}" wx:key="*this"
+      >{{item}}</view
+    ></view
+  >
+</view>

@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/affairs/index",
+    "pages/tasks/index",
+    "pages/assistant/index",
+    "pages/profile/index",
+    "pages/capture/index",
+    "pages/detail/index",
+    "pages/plan/index",
+    "pages/change/index",
+    "pages/messages/index",
+    "pages/admin/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "知办 · 看懂通知，把事办好",
+    "navigationBarBackgroundColor": "#f5f8fc",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f8fc"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "color": "#7a8799",
+    "selectedColor": "#16776f",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-active.png"
+      },
+      {
+        "pagePath": "pages/affairs/index",
+        "text": "事务",
+        "iconPath": "assets/affairs.png",
+        "selectedIconPath": "assets/affairs-active.png"
+      },
+      {
+        "pagePath": "pages/tasks/index",
+        "text": "待办",
+        "iconPath": "assets/tasks.png",
+        "selectedIconPath": "assets/tasks-active.png"
+      },
+      {
+        "pagePath": "pages/assistant/index",
+        "text": "助手",
+        "iconPath": "assets/assistant.png",
+        "selectedIconPath": "assets/assistant-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "assets/profile.png",
+        "selectedIconPath": "assets/profile-active.png"
+      }
+    ]
+  }
+}

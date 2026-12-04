@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="eyebrow">ACTION LIST</view
+  ><view class="title">把下一步，做完。</view
+  ><view class="muted">任务由本人确认的方案生成，点击圆圈切换状态。</view
+  ><view class="warn" wx:if="{{error}}"
+    >{{error}}<button bindtap="load">重试</button></view
+  ><view
+    class="card check"
+    wx:for="{{items}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="toggle"
+    ><view class="dot {{item.done?'done':''}}"></view
+    ><view
+      ><view class="strong">{{item.title}}</view
+      ><view class="muted"
+        >{{item.done?'已完成':'待处理'}} · {{item.due}}</view
+      ></view
+    ></view
+  ><view class="empty" wx:if="{{!items.length}}"
+    >还没有待办。请先在事务中生成并确认办理方案。</view
+  >
+</view>

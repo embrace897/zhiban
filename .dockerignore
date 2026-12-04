@@ -1,0 +1,9 @@
+.git
+**/.env
+**/.env.local
+**/*.key
+**/__pycache__
+server/data
+docs
+miniprogram
+tests

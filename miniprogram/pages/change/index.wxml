@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="title">通知变了，计划跟上。</view
+  ><view class="muted"
+    >先核对新要求，再预览受影响任务。此页面不会直接修改原事务。</view
+  ><view class="label">补充通知原文</view
+  ><textarea
+    value="{{source}}"
+    data-field="source"
+    bindinput="input"
+    maxlength="16000"
+  /><view class="label">新的完整截止时间</view
+  ><input value="{{deadline}}" data-field="deadline" bindinput="input" /><view
+    class="label"
+    >新的地点或平台</view
+  ><input
+    value="{{location}}"
+    data-field="location"
+    bindinput="input"
+    maxlength="300"
+  /><view class="label">新的完整材料清单（保留仍需提交的原材料）</view
+  ><textarea
+    value="{{materialsText}}"
+    data-field="materialsText"
+    bindinput="input"
+    maxlength="6000"
+  /><button bindtap="preview" disabled="{{busy}}" loading="{{busy}}">
+    核对完成，预览变化与影响
+  </button>
+</view>

@@ -1,0 +1,14 @@
+{
+  "description": "知办 Alpha 微信小程序",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "zhiban-alpha",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "libVersion": "3.6.0"
+}
