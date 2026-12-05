@@ -83,7 +83,7 @@
   "scripts/check_templates.js": "01b63cb82e84f8a48a2a02d17d4c67f441857df8b96d87964529a8f6a08d3a26",
   "scripts/create_icons.py": "a0723b4f467cc7cfc98b67a977fcfb8e074f22ac295e9e9c78dc2f427c5d43bb",
   "scripts/demo_alpha.py": "121137871c890e3a33eec21c7f757b8756123099f11771adbeeaddbddf576b13",
-  "scripts/run_checks.py": "af5deabfad9cf3d2a741031d33f25babe8e8936479bf27c5afad7232d779880c",
+  "scripts/run_checks.py": "bbfa31f0494f6e7e97baeec343901096811e4ae228f369df0637b6a31a891813",
   "package.json": "fed10c039f722a030ae8519f363ea5f7b241b50811f5042fac005fc8a22b969d",
   "package-lock.json": "257d4a9c30d74e69ed3380352561db707cfbf50806719a2b4572e5e04e09f0c5"
 }

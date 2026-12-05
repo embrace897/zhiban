@@ -4,3 +4,5 @@
 /tests/** text eol=lf
 /docs/assignment-3/** text eol=lf
 *.png binary
+/package.json text eol=lf
+/package-lock.json text eol=lf
