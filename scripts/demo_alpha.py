@@ -59,7 +59,7 @@ def demonstrate(output):
         for artifact in [result['artifact'], calendar]:
             (output / artifact['filename']).write_bytes(artifact['content'].encode('utf-8'))
         events.append({'step': '变更确认', 'tasks': final['task_count'], 'completed_task_preserved': True})
-        record = {'version': '0.1.0-alpha.2', 'data': 'fictional', 'scope': 'local service, not WeChat device',
+        record = {'version': '0.1.0-alpha.3', 'data': 'fictional', 'scope': 'local service, not WeChat device',
                   'events': events, 'before_deadline': due, 'after_deadline': new_due,
                   'actions': change['payload']['actions'], 'result': 'passed'}
         (output / '演示结果.json').write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding='utf-8')

@@ -20,7 +20,7 @@ from .agent_service import answer, extract, skill_for
 from .planning import build_actions, due_datetime, campus_now
 from .calendar_export import export_tasks
 
-VERSION = '0.1.0-alpha.2'
+VERSION = '0.1.0-alpha.3'
 
 
 def now():

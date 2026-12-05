@@ -12,4 +12,4 @@ date,scope_packages,remaining_packages,evidence
 2026-12-03,12,,unverified
 2026-12-04,12,5,automated-tests-and-source-snapshot
 2026-12-05,12,5,alpha2-source-and-automated-tests
-2026-12-06,12,,unverified
+2026-12-06,12,5,alpha3-template-and-retrieval-checks

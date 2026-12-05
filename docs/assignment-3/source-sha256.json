@@ -1,10 +1,11 @@
 {
   "server/.env.example": "f73f3580476e149162b932549b265e0a07dd54261d7fa4fc91ffd33f6bebc9a4",
   "server/__init__.py": "1d418110fef7f3fc1d812ebbd13d7f41e4b50e1525a7bf6cbd3fc04973665253",
-  "server/agent_service.py": "97b2c147fedddf8eaa2ba1d733c44c374f3e8ce254876154f9b2779f640b3061",
-  "server/app.py": "16029806bc971906de352f71cf306deb93ef5dc0a4ab35acf853c783c3a805cc",
+  "server/agent_service.py": "ecfc3436def74431eb19ac5bfe0aa4d5851b6f6db8d38ce550de670d50f81b8b",
+  "server/app.py": "187f5915aba1f1ef3880ca0abd135952804987e0982a22ed264ec75821aafb49",
   "server/calendar_export.py": "a9c91bcc0fd5c3efe773b45128a2482182189d0d1a32b78a637568682e77fa04",
   "server/planning.py": "561cfbafdb9aae917c5f6f508e98c95a811db1fe9aecf09bb60189432082308c",
+  "server/retrieval.py": "31270ea5ea6f4859a8664b33fb61bec3949ec0e0cf0c7e7fdcb157026180315c",
   "server/schema.sql": "996a23f11b73e3d46cf41a17ac11cf2c18ef4de8682c2d8827ff066249692527",
   "server/skills.json": "c3f4b58f31de19581ed5e0a5fe4b04c9d44018c132a066f9f1c079d3ec3fe698",
   "miniprogram/app.js": "494e781df5342e59201cc89c9dbc1bf19dac5bf86a0b7667c01089e82facf208",
@@ -31,7 +32,7 @@
   "miniprogram/pages/affairs/index.wxss": "1e7231c4a2d5111524aea5c921671a4f87ff739090fe9165bf901ff951165240",
   "miniprogram/pages/assistant/index.js": "e69df65e8fc5a6714f45bdbdf6e2f42301b3ca92a48240a4fe9a9199e11583c1",
   "miniprogram/pages/assistant/index.json": "a88e560f51b9a2c1362e2e814feb6304dc8ba55662b8d3b75deb08a420ab1c83",
-  "miniprogram/pages/assistant/index.wxml": "46793c13ab0297f1b45d79d9dfefda9c1fe245c65463c33e73f25ad28a549130",
+  "miniprogram/pages/assistant/index.wxml": "0ff63841568e8f3adad5e5bce59c1cb64fd0ae8b13cb326494a6849c18b198d1",
   "miniprogram/pages/assistant/index.wxss": "1e7231c4a2d5111524aea5c921671a4f87ff739090fe9165bf901ff951165240",
   "miniprogram/pages/capture/index.js": "e7ad6a96a017b1a8eebdb28df54c8f236b44fd21db21f17c9ebcbf9373a00288",
   "miniprogram/pages/capture/index.json": "3de215fa7eb528a9e41e04541cd336a1a75bd5c2786a63c9fb39375e62aaeb7d",
@@ -77,8 +78,12 @@
   "tests/test_integrations.py": "6cf695d8602360310e43028df6494ab77b9dc9ab9b434a6597600d8ac5ca7d78",
   "tests/test_miniprogram_flow.py": "5915b9366fd0bb75f1b7254d7d279832ce3af2e366769d03f4c7d324eb339bba",
   "tests/test_planning.py": "f509fbb7992e80468ee22f824786c1be2a1a000a638073d0de7578a141f58c3c",
+  "tests/test_retrieval.py": "03a7d196140034fbf9a3aae08c5dc97124ef98da70efe47c111a57e51fba0763",
   "scripts/check_miniprogram.js": "91b65ea6602eb7688154b28d07837a798203fddee848b64d79ca55590140aa72",
+  "scripts/check_templates.js": "01b63cb82e84f8a48a2a02d17d4c67f441857df8b96d87964529a8f6a08d3a26",
   "scripts/create_icons.py": "a0723b4f467cc7cfc98b67a977fcfb8e074f22ac295e9e9c78dc2f427c5d43bb",
-  "scripts/demo_alpha.py": "5b7a33a78e864d28f2af3b998e00e08f12e92768b5ecd5ec5bbdf0ec65eb057e",
-  "scripts/run_checks.py": "66258cdde14c8f767f3514a46f597ba1dccb0a822e73568150b9c073598c9ee4"
+  "scripts/demo_alpha.py": "121137871c890e3a33eec21c7f757b8756123099f11771adbeeaddbddf576b13",
+  "scripts/run_checks.py": "af5deabfad9cf3d2a741031d33f25babe8e8936479bf27c5afad7232d779880c",
+  "package.json": "fed10c039f722a030ae8519f363ea5f7b241b50811f5042fac005fc8a22b969d",
+  "package-lock.json": "257d4a9c30d74e69ed3380352561db707cfbf50806719a2b4572e5e04e09f0c5"
 }

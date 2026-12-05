@@ -32,6 +32,8 @@
     ><view class="section">参考来源</view
     ><view class="card" wx:for="{{reply.sources}}" wx:key="id"
       ><view class="strong">{{item.title}}</view
+      ><view class="muted small" wx:if="{{item.end_char}}"
+        >原文第 {{item.start_char+1}}—{{item.end_char}} 个字符</view
       ><view class="text small">{{item.excerpt}}</view
       ><button
         wx:if="{{item.url}}"

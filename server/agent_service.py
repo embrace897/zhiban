@@ -9,6 +9,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from .planning import CAMPUS_TZ
+from .retrieval import passage, terms
 
 SKILLS = json.loads(Path(__file__).with_name('skills.json').read_text(encoding='utf-8'))
 
@@ -35,15 +36,14 @@ def extract(text):
 
 
 def retrieve(db, query):
-    terms = set(re.findall(r'[a-z0-9]+|[\u4e00-\u9fff]{2}', query.lower()))
-    # 滑动二元词避免长中文串完全不匹配。
-    terms |= {query[i:i+2] for i in range(len(query)-1)
-              if all('\u4e00' <= c <= '\u9fff' for c in query[i:i+2])}
+    tokens = terms(query)
     ranked = []
     for row in db.execute("SELECT * FROM knowledge WHERE status='published' AND valid_until>=?", (datetime.now(CAMPUS_TZ).date().isoformat(),)):
         doc = dict(row)
-        score = sum(t in doc['title'] + doc['content'] for t in terms)
+        found = passage(doc['content'], query)
+        score = found['score'] + 2*sum(t in doc['title'].lower() for t in tokens)
         if score:
+            doc.update(found)
             ranked.append((score, doc))
     return [doc for _, doc in sorted(ranked, key=lambda x: -x[0])[:3]]
 
@@ -52,8 +52,12 @@ def answer(db, uid, affair, question):
     docs = retrieve(db, question + ' ' + affair['title'])
     memories = [r['content'] for r in db.execute('SELECT content FROM memories WHERE user_id=? ORDER BY created DESC LIMIT 10', (uid,))]
     result = {'mode': 'rules', 'skill': skill_for(affair['title'])['name'],
-              'sources': [{'id': 'notice', 'title': '你已核对的通知', 'excerpt': affair['source'][:1200]}] +
-                         [{'id': d['id'], 'title': d['title'], 'url': d['source_url'], 'excerpt': d['content'][:800]} for d in docs],
+              'sources': [{'id': 'notice', 'title': '你已核对的通知', **passage(affair['source'], question)}] +
+                         [{'id': d['id'], 'title': d['title'], 'url': d['source_url'], 'excerpt': d['excerpt'],
+                           'start_char': d['start_char'], 'end_char': d['end_char']} for d in docs],
+              'confirmed_fields': {'title': affair['title'], 'deadline': affair['deadline'],
+                                   'location': affair['location'], 'materials': json.loads(affair['materials']),
+                                   'revision': affair['revision']},
               'memories_used': memories,
               'answer': '当前为规则辅助模式。请先核对原文的条件、截止时间及材料。' +
                         ('检索到的参考资料见下方来源。' if docs else '暂无匹配的有效发布资料，无法据此判断资格，请向通知发布方确认。') +

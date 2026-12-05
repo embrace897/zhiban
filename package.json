@@ -1,0 +1,19 @@
+{
+  "name": "zhiban-alpha-checks",
+  "version": "0.1.0-alpha.3",
+  "private": true,
+  "description": "知办小程序本机模板编译与验证工具；不参与微信上传",
+  "scripts": {
+    "check": "node scripts/check_miniprogram.js",
+    "check:templates": "node scripts/check_templates.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "miniprogram-compiler": "0.2.3"
+  },
+  "overrides": {
+    "glob": "15.0.0"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "checked_at": "2026-12-05T19:48:16.581Z",
+  "tool": "miniprogram-compiler@0.2.3 (bundled WCC/WCSC)",
+  "compiler_version": "v0.5vv_20200413_syb_scopedata",
+  "wxml_files": 11,
+  "wxss_files": 12,
+  "render_cases": 31,
+  "cases": [
+    {
+      "page": "home",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "assistant",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "assistant",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "change",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "change",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "admin",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "admin",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "populated-assertions",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "review-fields",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "overdue",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "soon",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "pending-change",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "executed",
+      "passed": true
+    },
+    {
+      "page": "assistant",
+      "state": "sources",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "student",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "admin",
+      "passed": true
+    }
+  ],
+  "sha256": {
+    "wxml": "e33f7ce74c6b8eead92f7a3755573b6b67528f2241e71e3f88b0501c2b6e3ee9",
+    "wxss": "0cc4279841e0362093f37631cfdcdb93dd56398a7505b296555bde4973b4ffb9"
+  },
+  "scope": "Template compilation and virtual-node rendering only. Not current DevTools, full package, device, WeChat login or production validation."
+}

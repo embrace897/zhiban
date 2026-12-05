@@ -1,4 +1,4 @@
-Checked at 2026-12-05T14:04:41+08:00
+Checked at 2026-12-06T03:48:12+08:00
 Python 3.14.6
 Windows-11-10.0.26200-SP0
 Scope: local source/API/page-JS checks; no WeChat compiler or device verification.
@@ -28,9 +28,12 @@ test_task_change_invalidates_pending_plan_but_noop_is_safe (test_planning.PlanEd
 test_calendar_utf8_folding_escaping_and_timezone (test_planning.SchedulingUnit.test_calendar_utf8_folding_escaping_and_timezone) ... ok
 test_date_only_deadline_and_expired_notice (test_planning.SchedulingUnit.test_date_only_deadline_and_expired_notice) ... ok
 test_staged_order_and_short_deadline_warning (test_planning.SchedulingUnit.test_staged_order_and_short_deadline_warning) ... ok
+test_late_relevant_text_and_source_offsets (test_retrieval.PassageTests.test_late_relevant_text_and_source_offsets) ... ok
+test_short_empty_and_no_match_are_bounded (test_retrieval.PassageTests.test_short_empty_and_no_match_are_bounded) ... ok
+test_knowledge_and_updated_notice_use_relevant_passages (test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 2.622s
+Ran 26 tests in 3.047s
 
 OK
 
@@ -38,6 +41,12 @@ Exit code: 0
 
 $ node scripts/check_miniprogram.js
 PASS: 11 pages, event handlers, 10 PNG icons, JS syntax and app configuration
+
+
+Exit code: 0
+
+$ node scripts/check_templates.js
+PASS: 11 WXML + 12 WXSS compiled; 31 virtual-node render cases
 
 
 Exit code: 0
