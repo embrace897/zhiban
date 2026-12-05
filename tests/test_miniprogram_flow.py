@@ -9,6 +9,11 @@ from server.app import Service,make_handler
 
 
 class MiniProgramFlow(unittest.TestCase):
+    def test_mini_program_dates_and_explicit_file_export(self):
+        result=subprocess.run(['node','tests/miniprogram_helpers.js'],cwd=Path(__file__).resolve().parents[1],
+                              capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
     def test_native_page_js_with_real_http_database(self):
         with tempfile.TemporaryDirectory() as directory:
             service=Service(Path(directory)/'test.db','demo')

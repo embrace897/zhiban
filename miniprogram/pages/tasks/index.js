@@ -1,4 +1,5 @@
 const api = require("../../utils/api");
+const dates = require("../../utils/dates");
 Page({
   data: { items: [], error: "" },
   onShow() {
@@ -6,7 +7,10 @@ Page({
   },
   async load() {
     try {
-      this.setData({ items: await api.request("/api/tasks"), error: "" });
+      this.setData({
+        items: dates.decorate(await api.request("/api/tasks")),
+        error: "",
+      });
     } catch (e) {
       this.setData({ error: e.message });
     }

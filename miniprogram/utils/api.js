@@ -47,8 +47,10 @@ async function request(path, method = "GET", data = {}) {
     return await raw(path, method, data, token);
   } catch (e) {
     if (e.status === 401) {
-      wx.removeStorageSync("zhibanToken");
-      throw { message: "登录已过期，请刷新后重试" };
+      // 并发旧请求的401不能清掉另一请求刚取得的新会话。
+      if (wx.getStorageSync("zhibanToken") === token)
+        wx.removeStorageSync("zhibanToken");
+      throw { status: 401, message: "登录已过期，请刷新后重试" };
     }
     throw e;
   }

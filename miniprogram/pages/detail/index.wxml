@@ -33,6 +33,17 @@
       >{{item.done?'✓':'○'}} {{item.title}}<view class="muted"
         >{{item.due}}</view
       ></view
-    ><view class="muted">任务状态请在“待办”页更新。</view></view
+    ><view class="muted">任务状态请在“待办”页更新。</view>
+    <button
+      wx:if="{{a.tasks.length}}"
+      class="secondary"
+      bindtap="calendar"
+      disabled="{{busy}}"
+    >
+      导出待办日历（ICS）
+    </button>
+    <view class="muted small"
+      >导出为VTODO待办文件，需在支持待办导入的日历应用手动导入；不自动写入微信或手机日历。</view
+    ></view
   >
 </view>

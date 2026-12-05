@@ -1,4 +1,4 @@
-Checked at 2026-12-04T22:13:25+08:00
+Checked at 2026-12-05T14:04:41+08:00
 Python 3.14.6
 Windows-11-10.0.26200-SP0
 Scope: local source/API/page-JS checks; no WeChat compiler or device verification.
@@ -17,10 +17,20 @@ test_persistence_and_expired_session (test_alpha.AlphaTests.test_persistence_and
 test_reused_model_client_answer_and_failure_fallback (test_integrations.ExternalAdapters.test_reused_model_client_answer_and_failure_fallback) ... ok
 test_wechat_error_does_not_issue_session (test_integrations.ExternalAdapters.test_wechat_error_does_not_issue_session) ... ok
 test_wechat_exchange_contract_without_real_credentials (test_integrations.ExternalAdapters.test_wechat_exchange_contract_without_real_credentials) ... ok
+test_mini_program_dates_and_explicit_file_export (test_miniprogram_flow.MiniProgramFlow.test_mini_program_dates_and_explicit_file_export) ... ok
 test_native_page_js_with_real_http_database (test_miniprogram_flow.MiniProgramFlow.test_native_page_js_with_real_http_database) ... ok
+test_bad_dates_and_unknown_tasks_are_atomic (test_planning.PlanEditTests.test_bad_dates_and_unknown_tasks_are_atomic) ... ok
+test_calendar_requires_ownership_and_real_tasks (test_planning.PlanEditTests.test_calendar_requires_ownership_and_real_tasks) ... ok
+test_edit_updates_digest_without_creating_tasks (test_planning.PlanEditTests.test_edit_updates_digest_without_creating_tasks) ... ok
+test_execution_history_stays_available_after_task_or_notice_changes (test_planning.PlanEditTests.test_execution_history_stays_available_after_task_or_notice_changes) ... ok
+test_legacy_pending_plan_can_be_read_but_requires_regeneration (test_planning.PlanEditTests.test_legacy_pending_plan_can_be_read_but_requires_regeneration) ... ok
+test_task_change_invalidates_pending_plan_but_noop_is_safe (test_planning.PlanEditTests.test_task_change_invalidates_pending_plan_but_noop_is_safe) ... ok
+test_calendar_utf8_folding_escaping_and_timezone (test_planning.SchedulingUnit.test_calendar_utf8_folding_escaping_and_timezone) ... ok
+test_date_only_deadline_and_expired_notice (test_planning.SchedulingUnit.test_date_only_deadline_and_expired_notice) ... ok
+test_staged_order_and_short_deadline_warning (test_planning.SchedulingUnit.test_staged_order_and_short_deadline_warning) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 1.910s
+Ran 23 tests in 2.622s
 
 OK
 

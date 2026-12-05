@@ -1,4 +1,5 @@
 const api = require("../../utils/api");
+const files = require("../../utils/files");
 Page({
   data: { a: null, busy: false },
   onLoad(o) {
@@ -37,6 +38,20 @@ Page({
     wx.navigateTo({
       url: "/pages/plan/index?id=" + e.currentTarget.dataset.id,
     });
+  },
+  async calendar() {
+    if (this.data.busy) return;
+    this.setData({ busy: true });
+    try {
+      const artifact = await api.request(
+        "/api/affairs/" + this.id + "/calendar",
+      );
+      await files.exportArtifact(artifact);
+    } catch (e) {
+      api.error(e);
+    } finally {
+      this.setData({ busy: false });
+    }
   },
   async complete() {
     if (

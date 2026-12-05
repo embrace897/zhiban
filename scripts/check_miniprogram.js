@@ -31,9 +31,19 @@ for (const name of app.pages) {
   );
   assert.ok(page && page.data, name + " must register a page");
   const wxml = fs.readFileSync(path.join(root, name + ".wxml"), "utf8");
-  const supported = new Set(["view", "text", "button", "input", "textarea", "picker"]);
+  const supported = new Set([
+    "view",
+    "text",
+    "button",
+    "input",
+    "textarea",
+    "picker",
+  ]);
   for (const tag of wxml.matchAll(/<\/?([a-z][a-z-]*)\b/g))
-    assert.ok(supported.has(tag[1]), name + ": unexpected native component " + tag[1]);
+    assert.ok(
+      supported.has(tag[1]),
+      name + ": unexpected native component " + tag[1],
+    );
   for (const match of wxml.matchAll(/bind(?:tap|input|change)="([^"]+)"/g))
     assert.equal(typeof page[match[1]], "function", name + ": " + match[1]);
   count++;
@@ -46,7 +56,14 @@ for (const item of app.tabBar.list) {
     assert.ok(b.length < 40000);
   }
 }
-for (const f of ["app.js", "utils/api.js", "config.js"])
+for (const f of [
+  "app.js",
+  "config.js",
+  ...fs
+    .readdirSync(path.join(root, "utils"))
+    .filter((f) => f.endsWith(".js"))
+    .map((f) => "utils/" + f),
+])
   new vm.Script(fs.readFileSync(path.join(root, f), "utf8"), { filename: f });
 console.log(
   `PASS: ${count} pages, event handlers, 10 PNG icons, JS syntax and app configuration`,

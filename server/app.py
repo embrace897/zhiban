@@ -17,8 +17,10 @@ import time
 import uuid
 
 from .agent_service import answer, extract, skill_for
+from .planning import build_actions, due_datetime, campus_now
+from .calendar_export import export_tasks
 
-VERSION = '0.1.0-alpha.1'
+VERSION = '0.1.0-alpha.2'
 
 
 def now():
@@ -68,7 +70,7 @@ def deadline(value):
 def materials(data):
     value = data.get('materials', [])
     require(isinstance(value, list) and len(value) <= 30 and all(isinstance(v, str) and 0 < len(v.strip()) <= 200 for v in value), '材料清单格式错误')
-    return [v.strip() for v in value]
+    return list(dict.fromkeys(v.strip() for v in value))
 
 
 class Connection(sqlite3.Connection):
@@ -187,13 +189,17 @@ class Service:
                     self.audit(db, uid, 'affair.create', key)
                     return self.owned(db, 'affairs', uid, key)
             if path == '/api/tasks' and method == 'GET':
-                return [dict(r) for r in db.execute('SELECT * FROM tasks WHERE user_id=? ORDER BY due,title', (uid,))]
+                return [dict(r) for r in db.execute('SELECT t.*,a.title AS affair_title,a.status AS affair_status FROM tasks t JOIN affairs a ON a.id=t.affair_id WHERE t.user_id=? ORDER BY t.due,t.title', (uid,))]
             if re.fullmatch('/api/tasks/[^/]+', path) and method == 'PATCH':
                 key = path.split('/')[3]
                 task = self.owned(db, 'tasks', uid, key)
+                affair = self.owned(db, 'affairs', uid, task['affair_id'])
+                require(affair['status'] == 'active', '事务已办结，不能修改任务', 409)
                 require(isinstance(data.get('done'), bool), '任务状态必须为布尔值')
-                db.execute('UPDATE tasks SET done=? WHERE id=?', (int(data['done']), key))
-                self.audit(db, uid, 'task.update', task['affair_id'])
+                if bool(task['done']) != data['done']:
+                    db.execute('UPDATE tasks SET done=? WHERE id=?', (int(data['done']), key))
+                    db.execute('UPDATE affairs SET revision=revision+1 WHERE id=?', (task['affair_id'],))
+                    self.audit(db, uid, 'task.update', task['affair_id'])
                 return {'ok': True}
             if path == '/api/messages' and method == 'GET':
                 return [dict(r) for r in db.execute('SELECT * FROM messages WHERE user_id=? ORDER BY created DESC', (uid,))]
@@ -240,7 +246,7 @@ class Service:
                     db.execute('UPDATE knowledge SET status=? WHERE id=?', (data['status'], key))
                     self.audit(db, uid, 'knowledge.' + data['status'], key)
                     return {'ok': True}
-            if re.fullmatch('/api/affairs/[^/]+(?:/(?:plans|changes|complete))?', path):
+            if re.fullmatch('/api/affairs/[^/]+(?:/(?:plans|changes|complete|calendar))?', path):
                 key = path.split('/')[3]
                 affair = self.owned(db, 'affairs', uid, key)
                 if len(path.split('/')) == 4 and method == 'GET':
@@ -248,6 +254,10 @@ class Service:
                     affair['tasks'] = [dict(r) for r in db.execute('SELECT * FROM tasks WHERE affair_id=?', (key,))]
                     affair['executions'] = [dict(r) for r in db.execute('SELECT e.id,e.plan_id,e.created FROM executions e JOIN plans p ON p.id=e.plan_id WHERE p.affair_id=? ORDER BY e.created DESC', (key,))]
                     return affair
+                if path.endswith('/calendar') and method == 'GET':
+                    tasks = [dict(r) for r in db.execute('SELECT * FROM tasks WHERE affair_id=? ORDER BY due,title', (key,))]
+                    require(bool(tasks), '请先确认执行方案，再导出待办日历')
+                    return {'filename': '知办待办.ics', 'content': export_tasks(affair, tasks)}
                 require(affair['status'] == 'active', '事务已办结，不能继续规划', 409)
                 if path.endswith('/complete') and method == 'POST':
                     require(data.get('confirmed') is True, '需要本人确认办结')
@@ -272,6 +282,9 @@ class Service:
                                              'location': [affair['location'], new_location]},
                                        affected_tasks=[dict(r) for r in db.execute('SELECT id,title,due,done FROM tasks WHERE affair_id=?', (key,))])
                     plan_id = ident()
+                    tasks = [dict(r) for r in db.execute('SELECT * FROM tasks WHERE affair_id=? ORDER BY due,title', (key,))]
+                    actions, warnings = build_actions(affair, payload, tasks)
+                    payload.update(actions=actions, warnings=warnings, scheduling='staged-v1')
                     # 将事务版本纳入摘要，执行必须同时核对摘要和版本。
                     payload.update(affair_id=key, base_revision=affair['revision'], title=affair['title'])
                     hashed = digest(payload)
@@ -283,7 +296,35 @@ class Service:
                 plan = self.owned(db, 'plans', uid, key)
                 if method == 'GET' and not path.endswith('/execute'):
                     result = db.execute('SELECT result FROM executions WHERE plan_id=?', (key,)).fetchone()
-                    return dict(plan, payload=json.loads(plan['payload']), result=json.loads(result['result']) if result else None)
+                    payload = json.loads(plan['payload'])
+                    affair = self.owned(db, 'affairs', uid, plan['affair_id'])
+                    stale = result is None and ('actions' not in payload or affair['revision'] != plan['base_revision'] or affair['status'] != 'active')
+                    return dict(plan, payload=payload, stale=stale, result=json.loads(result['result']) if result else None)
+                if method == 'PATCH' and not path.endswith('/execute'):
+                    require(plan['status'] == 'pending', '已执行方案不能再编辑', 409)
+                    require(isinstance(data.get('digest'), str) and hmac.compare_digest(data['digest'], plan['digest']), '方案已更新，请刷新后再编辑', 409)
+                    affair = self.owned(db, 'affairs', uid, plan['affair_id'])
+                    require(affair['status'] == 'active' and affair['revision'] == plan['base_revision'], '事务或任务已变化，请重新生成方案', 409)
+                    payload = json.loads(plan['payload'])
+                    require('actions' in payload, '旧版方案需要重新生成', 409)
+                    dates = data.get('dates')
+                    require(isinstance(dates, dict) and 0 < len(dates) <= 100, '请提交待调整的任务日期')
+                    by_key = {a['key']: a for a in payload['actions']}
+                    for action_key, value in dates.items():
+                        require(action_key in by_key, '方案不包含此任务')
+                        action = by_key[action_key]
+                        require(not action['done'], '已完成任务日期不能修改')
+                        value = deadline(value)
+                        require(len(value) == 16, '任务日期需精确到分钟')
+                        require(due_datetime(value) <= due_datetime(payload['deadline']), '任务日期不能晚于通知截止时间')
+                        action['due'] = value
+                    payload['warnings'] = [w for w in payload['warnings'] if w != '存在未完成且日期已过的任务，请在确认前调整。']
+                    if any(not a['done'] and due_datetime(a['due']) < campus_now() for a in payload['actions']):
+                        payload['warnings'].append('存在未完成且日期已过的任务，请在确认前调整。')
+                    hashed = digest(payload)
+                    db.execute('UPDATE plans SET payload=?,digest=? WHERE id=?', (dump(payload), hashed, key))
+                    self.audit(db, uid, 'plan.dates', key)
+                    return {'id': key, 'digest': hashed, 'payload': payload, 'status': 'pending', 'result': None}
                 if method == 'POST' and path.endswith('/execute'):
                     require(data.get('confirmed') is True, '执行前请明确确认')
                     require(isinstance(data.get('digest'), str) and hmac.compare_digest(data['digest'], plan['digest']), '确认摘要不匹配', 409)
@@ -293,17 +334,15 @@ class Service:
                     affair = self.owned(db, 'affairs', uid, plan['affair_id'])
                     require(affair['revision'] == plan['base_revision'] and affair['status'] == 'active', '事务已变化，请重新生成方案', 409)
                     payload = json.loads(plan['payload'])
+                    require('actions' in payload, '此方案来自旧版本，请重新生成后确认', 409)
                     if payload['kind'] == 'change':
                         db.execute('UPDATE affairs SET deadline=?,materials=?,location=?,source=source||?,revision=revision+1 WHERE id=?',
                                    (payload['deadline'], dump(payload['materials']), payload['location'], '\n\n【补充通知】\n' + payload['source'], affair['id']))
-                        # 完成状态保留，已创建任务统一调整到新截止日期。
-                        db.execute('UPDATE tasks SET due=? WHERE affair_id=?', (payload['deadline'], affair['id']))
                     else:
                         db.execute('UPDATE affairs SET revision=revision+1 WHERE id=?', (affair['id'],))
-                    steps = payload['steps'] + ['准备材料：' + m for m in payload['materials']]
-                    for index, title in enumerate(steps):
-                        step = affair['id'] + ':' + sha256(title.encode()).hexdigest()
-                        db.execute('INSERT OR IGNORE INTO tasks VALUES(?,?,?,?,?,?,0)', (ident(), uid, affair['id'], step, title, payload['deadline']))
+                    for action in payload['actions']:
+                        db.execute('INSERT INTO tasks VALUES(?,?,?,?,?,?,0) ON CONFLICT(step_key) DO UPDATE SET due=excluded.due',
+                                   (ident(), uid, affair['id'], action['key'], action['title'], action['due']))
                     outline = '# ' + affair['title'] + ' · 材料提纲\n\n' + '\n'.join('## ' + v + '\n待本人填写\n' for v in payload['outline'])
                     result = {'id': ident(), 'plan_id': key, 'status': 'succeeded', 'replayed': False,
                               'task_count': db.execute('SELECT count(*) FROM tasks WHERE affair_id=?', (affair['id'],)).fetchone()[0],

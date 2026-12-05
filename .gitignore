@@ -45,3 +45,4 @@ server/data/
 node_modules/
 *.db-wal
 *.db-shm
+demo-output/

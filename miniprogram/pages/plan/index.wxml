@@ -17,6 +17,41 @@
         >· {{item}}</view
       ></view
     >
+    <view class="section">逐项办理日期</view>
+    <view class="muted"
+      >按办理顺序分阶段建议，不代表已核对你的课表。修改后先保存，再确认执行。时间均为校园时间（UTC+8）。</view
+    >
+    <view class="warn" wx:for="{{plan.payload.warnings}}" wx:key="*this"
+      >{{item}}</view
+    >
+    <view class="card" wx:for="{{plan.payload.actions}}" wx:key="key">
+      <view class="strong">{{index+1}}. {{item.title}}</view>
+      <view class="muted" wx:if="{{item.old_due}}"
+        >原日期：{{item.old_due}}</view
+      >
+      <view class="tag" wx:if="{{item.done}}">已完成，保留日期</view>
+      <view class="warn" wx:if="{{item.retained}}"
+        >新清单中未包含的旧任务，请人工核实是否仍需办理。</view
+      >
+      <view wx:if="{{result||item.done}}">确认日期：{{item.due}}</view>
+      <input
+        wx:else
+        value="{{item.due}}"
+        data-key="{{item.key}}"
+        bindinput="editDate"
+        maxlength="16"
+        placeholder="YYYY-MM-DD HH:mm"
+      />
+    </view>
+    <button
+      wx:if="{{dirty}}"
+      class="secondary"
+      bindtap="saveDates"
+      loading="{{busy}}"
+      disabled="{{busy}}"
+    >
+      保存任务日期（尚未执行）
+    </button>
     <view wx:if="{{plan.payload.diff}}"
       ><view class="section">变化与影响</view
       ><view class="card"
@@ -36,7 +71,7 @@
           >影响 {{plan.payload.affected_tasks.length}} 项已有任务</view
         ><view wx:for="{{plan.payload.affected_tasks}}" wx:key="id"
           >{{item.title}} ·
-          {{item.done?'已完成状态保留':'截止时间将调整'}}</view
+          {{item.done?'已完成状态和日期保留':'按上述逐项日期调整'}}</view
         ><view class="warn"
           >旧材料任务会保留供你核查；新增材料生成待办，不自动判断旧材料已无效。</view
         ></view
@@ -44,7 +79,15 @@
     >
     <view class="warn"
       >本方案将写入平台任务、内部消息，并生成待本人填写的材料提纲。没有微信主动推送或外部自动提交。</view
-    ><button bindtap="execute" disabled="{{busy}}" loading="{{busy}}">
+    ><view class="warn" wx:if="{{stale}}"
+      >事务、任务或方案已发生变化，请返回事务重新生成，并再次核对。<button
+        class="secondary"
+        bindtap="regenerate"
+      >
+        返回事务重新生成
+      </button></view
+    >
+    <button bindtap="execute" disabled="{{busy||stale}}" loading="{{busy}}">
       {{result?'再次核验执行结果':'确认并执行'}}
     </button>
     <view wx:if="{{result}}"
@@ -57,9 +100,7 @@
       ><button bindtap="tasks">查看待办</button
       ><view class="section">材料提纲</view
       ><view class="card text">{{result.artifact.content}}</view
-      ><button class="secondary" bindtap="export">
-        保存提纲并复制全文
-      </button></view
+      ><button class="secondary" bindtap="export">导出材料提纲</button></view
     ></view
   >
 </view>

@@ -6,8 +6,9 @@ import json
 import os
 import re
 import sys
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from .planning import CAMPUS_TZ
 
 SKILLS = json.loads(Path(__file__).with_name('skills.json').read_text(encoding='utf-8'))
 
@@ -39,7 +40,7 @@ def retrieve(db, query):
     terms |= {query[i:i+2] for i in range(len(query)-1)
               if all('\u4e00' <= c <= '\u9fff' for c in query[i:i+2])}
     ranked = []
-    for row in db.execute("SELECT * FROM knowledge WHERE status='published' AND valid_until>=?", (date.today().isoformat(),)):
+    for row in db.execute("SELECT * FROM knowledge WHERE status='published' AND valid_until>=?", (datetime.now(CAMPUS_TZ).date().isoformat(),)):
         doc = dict(row)
         score = sum(t in doc['title'] + doc['content'] for t in terms)
         if score:

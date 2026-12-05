@@ -13,6 +13,9 @@
     ><view class="dot {{item.done?'done':''}}"></view
     ><view
       ><view class="strong">{{item.title}}</view
+      ><view class="small muted">{{item.affair_title}}</view>
+      <view class="badge" wx:if="{{item.overdue}}">已逾期，请核实办理安排</view>
+      <view class="badge" wx:if="{{item.dueSoon}}">24小时内到期</view
       ><view class="muted"
         >{{item.done?'已完成':'待处理'}} · {{item.due}}</view
       ></view

@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from server.app import Service, ApiError, make_handler, sha256, time
 
 
-class AlphaTests(unittest.TestCase):
+class AlphaFixture:
     def setUp(self):
         self.env=patch.dict(os.environ,{'LLM_API_KEY':'','LLM_BASE_URL':'','LLM_MODEL':'','ZHIBAN_DEMO_ADMIN':''})
         self.env.start()
@@ -43,6 +43,8 @@ class AlphaTests(unittest.TestCase):
             self.call(method,path,data,token)
         self.assertEqual(ctx.exception.code,status)
 
+
+class AlphaTests(AlphaFixture, unittest.TestCase):
     def test_parse_requires_human_review(self):
         parsed = self.call('POST','/api/parse',{'source':self.data['source']})
         self.assertEqual(parsed['deadline'],self.data['deadline'])
@@ -90,7 +92,9 @@ class AlphaTests(unittest.TestCase):
         self.assertEqual(detail['deadline'],'2026-12-21 18:00')
         self.assertEqual(len(detail['tasks']),6)
         self.assertTrue(next(t for t in detail['tasks'] if t['id']==task['id'])['done'])
-        self.assertTrue(all(t['due']=='2026-12-21 18:00' for t in detail['tasks']))
+        expected={a['title']:a['due'] for a in change['payload']['actions']}
+        self.assertTrue(all(t['due']==expected[t['title']] for t in detail['tasks']))
+        self.assertEqual(next(t for t in detail['tasks'] if t['id']==task['id'])['due'],task['due'])
 
     def test_memory_consent_delete_and_user_isolation(self):
         self.assert_api(400,'POST','/api/memories',{'content':'先材料后说明'})
@@ -124,6 +128,7 @@ class AlphaTests(unittest.TestCase):
             self.call('PATCH','/api/tasks/'+t['id'],{'done':True})
         self.call('POST',endpoint,{'confirmed':True})
         self.assert_api(409,'POST','/api/affairs/'+self.affair['id']+'/plans')
+        self.assert_api(409,'PATCH','/api/tasks/'+t['id'],{'done':False})
 
     def test_persistence_and_expired_session(self):
         again=Service(self.s.path,'demo')

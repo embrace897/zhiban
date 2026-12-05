@@ -5,6 +5,7 @@ const path = require("node:path");
 const store = new Map();
 let nav = "";
 let registration;
+let savedFile = "";
 const app = { globalData: {} };
 global.getApp = () => app;
 global.Page = (p) => {
@@ -35,6 +36,14 @@ global.wx = {
     nav = o.url;
   },
   setClipboardData: () => {},
+  showToast: () => {},
+  getFileSystemManager: () => ({
+    writeFile: (o) => {
+      savedFile = o.data;
+      o.success();
+    },
+  }),
+  showActionSheet: () => {},
   env: { USER_DATA_PATH: "/tmp" },
 };
 const root = path.join(__dirname, "../miniprogram");
@@ -71,14 +80,32 @@ async function main() {
   await detail.plan();
   const plan = page("plan");
   await plan.onLoad({ id: nav.split("id=")[1] });
+  const actionKey = plan.data.plan.payload.actions[0].key;
+  const oldDigest = plan.data.plan.digest;
+  plan.editDate({
+    currentTarget: { dataset: { key: actionKey } },
+    detail: { value: "2026-12-10 12:00" },
+  });
+  assert.equal(plan.data.dirty, true);
+  await plan.saveDates();
+  assert.equal(plan.data.dirty, false);
+  assert.notEqual(plan.data.plan.digest, oldDigest);
   await plan.execute();
   assert.equal(plan.data.result.task_count, 5);
   await plan.execute();
   assert.equal(plan.data.result.replayed, true);
   const tasks = page("tasks");
   await tasks.load();
+  assert.ok(tasks.data.items.some((t) => t.due === "2026-12-10 12:00"));
+  await detail.plan();
+  const stalePlan = page("plan");
+  await stalePlan.onLoad({ id: nav.split("id=")[1] });
   await tasks.toggle(event(tasks.data.items[0].id));
   assert.equal(tasks.data.items.filter((t) => t.done).length, 1);
+  await stalePlan.execute();
+  assert.equal(stalePlan.data.stale, true);
+  stalePlan.regenerate();
+  assert.ok(nav.includes("/pages/detail/index?id=" + affairId));
   const change = page("change");
   await change.onLoad({ id: affairId });
   change.setData({
@@ -93,6 +120,11 @@ async function main() {
   await detail.load();
   assert.equal(detail.data.a.deadline, "2026-12-22 18:00");
   assert.equal(detail.data.a.tasks.length, 6);
+  const freshPlan = page("plan");
+  await freshPlan.onLoad({ id: update.data.plan.id });
+  assert.equal(freshPlan.data.result.status, "succeeded");
+  await detail.calendar();
+  assert.equal(savedFile.split("BEGIN:VTODO").length - 1, 6);
   const profile = page("profile");
   profile.setData({ content: "希望先展示材料清单" });
   await profile.save();
