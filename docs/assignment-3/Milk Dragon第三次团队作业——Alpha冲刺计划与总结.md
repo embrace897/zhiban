@@ -10,7 +10,7 @@
 | 项目名称 | 知办——校园事务智能体小程序 |
 | 项目仓库 | [embrace897/zhiban](https://github.com/embrace897/zhiban) |
 | 当前版本 | [v0.1.0-alpha.5](https://github.com/embrace897/zhiban/releases/tag/v0.1.0-alpha.5) |
-| 项目Vlog | 待补充，见下方“项目Vlog”区域 |
+| 项目Vlog | [下载 / 打开Vlog（MP4）](https://github.com/embrace897/zhiban/releases/download/v0.1.0-alpha.5/Milk-Dragon-Zhiban-Alpha-Sprint-Vlog-2026-12-06-web.mp4) |
 | 整理日期 | 2026年12月6日 |
 
 > 看懂通知，把事办好。
@@ -23,17 +23,19 @@
 - **变更结果可核对：**先预览影响、再确认修改，已完成任务保留完成状态。
 - **验证记录可查阅：**Alpha.5通过43项逻辑测试和33组模板断言；此前Alpha.4已取得官方预览构建及手机核心流程反馈。
 
-本文按“计划—实现—验证—复盘”展开。当前成果属于可运行的Alpha，正式部署和未完成项在文末单独列出。原[冲刺计划稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/Milk%20Dragon-冲刺计划.md)和[冲刺总结稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/Milk%20Dragon-冲刺总结.md)保留，便于分别查阅。
+本文按“计划—实现—验证—复盘”展开，视频入口集中放在下方，功能截图与测试证据随正文展示。阅读重点是通知如何形成任务、补充通知如何改变安排，以及这些结果通过了哪些检查。原[冲刺计划稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/Milk%20Dragon-冲刺计划.md)和[冲刺总结稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/Milk%20Dragon-冲刺总结.md)保留，便于分别查阅；正式部署和未完成项在文末单独列出。
 
 ## 项目Vlog
 
-**Vlog地址：**【待补充：Vlog公开播放地址】
+**视频名称：**《Milk Dragon · 知办Alpha冲刺Vlog》
 
-**视频简介：**【待补充：简要介绍视频展示的开发过程、团队协作或功能演示】
+**Vlog地址：**[下载 / 打开视频（MP4压缩播放版，约3.9 MiB）](https://github.com/embrace897/zhiban/releases/download/v0.1.0-alpha.5/Milk-Dragon-Zhiban-Alpha-Sprint-Vlog-2026-12-06-web.mp4)
 
-<!-- 发布视频后，将上方占位文字替换为实际公开链接，并同步更新文末材料表中的Vlog地址。 -->
+**附件页面：**[Alpha.5发布页](https://github.com/embrace897/zhiban/releases/tag/v0.1.0-alpha.5)（在Assets中选择同名MP4文件）
 
-视频可围绕一则竞赛报名通知，展示要求核对、方案确认、任务勾选，以及补充通知调整后完成状态保留的连续过程；开发讨论、联调和团队复盘可结合实际素材补充。当前仅预留展示位置，视频尚未提供。
+**时长：**约1分28秒。**上传文件名：**`Milk-Dragon-Zhiban-Alpha-Sprint-Vlog-2026-12-06-web.mp4`。
+
+本视频包含影视剪辑画面，作为团队选用的Vlog视频材料展示；软件功能与实现成果以正文截图、版本记录和测试报告为依据。公开附件为便于传输而制作的压缩播放版，保留完整时长及音视频，画质有所降低；约160 MiB的原文件仍在本机保留。GitHub Release附件链接可能触发下载，下载后可使用本地播放器观看；当前未另行提供在线视频站点的播放页。视频的提供不替代仍需核实的工时、站会出席和个人贡献记录。
 
 ## 一、项目回顾：从“收到通知”走向“完成事务”
 
@@ -319,6 +321,6 @@ API指应用程序接口；SQLite是本轮采用的单实例数据库；WAL指SQ
 | 部署及工具补全 | [查看文档](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/部署与工具补全记录.md) |
 | 实际协作证据索引 | [查看记录](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/冲刺记录与证据.md) |
 | 原型设计参考 | [即时设计在线预览](https://js.design/v?i=GHij-B&p=WOFdw0OL2p&f=PujeSk_V9qCFzCgrZPzh6) |
-| 项目Vlog | 【待补充：Vlog公开播放地址】 |
+| 项目Vlog | [下载 / 打开《Milk Dragon · 知办Alpha冲刺Vlog》](https://github.com/embrace897/zhiban/releases/download/v0.1.0-alpha.5/Milk-Dragon-Zhiban-Alpha-Sprint-Vlog-2026-12-06-web.mp4) |
 
-原型链接展示设计方案，GitHub版本提供源码与虚构演示产物；二者均不是已经正式公开上线的微信小程序。Vlog发布后应填写无需登录或申请权限即可观看的实际地址；预览二维码、临时访问码、本机AppID和用户数据库不放入公开博客。
+原型链接展示设计方案，GitHub版本提供源码、虚构演示产物及团队提供的Vlog附件；它们不代表微信小程序已正式公开上线。预览二维码、临时访问码、本机AppID和用户数据库不放入公开博客。

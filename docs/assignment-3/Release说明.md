@@ -13,4 +13,10 @@
 
 MCP限定为内置stdio工具与2025-11-25协议子集，不支持任意第三方远程MCP。向量检索、OCR/PDF、课表冲突、微信订阅推送仍未实现。团队工时、成员感想、14天过程和正式博客发布仍需真实材料。未公开访问码、二维码或本机AppID。
 
-运行：`python -m server.app`；检查：`python scripts/run_checks.py`；部署预检：`python scripts/check_production.py`。完整步骤见[部署与工具补全记录](部署与工具补全记录.md)。
+运行：`python -m server.app`；检查：`python scripts/run_checks.py`；部署预检：`python scripts/check_production.py`。完整步骤见[部署与工具补全记录](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/部署与工具补全记录.md)。
+
+## 项目Vlog
+
+[下载《Milk Dragon · 知办Alpha冲刺Vlog》压缩播放版（MP4）](https://github.com/embrace897/zhiban/releases/download/v0.1.0-alpha.5/Milk-Dragon-Zhiban-Alpha-Sprint-Vlog-2026-12-06-web.mp4)。视频约1分28秒、3.9 MiB，含影视剪辑，作为团队选用的Vlog材料；公开附件为压缩副本，原文件保留在本机。
+
+[查看冲刺计划与总结合并博客](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/Milk%20Dragon第三次团队作业——Alpha冲刺计划与总结.md)。

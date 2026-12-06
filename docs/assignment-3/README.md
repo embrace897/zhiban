@@ -4,7 +4,8 @@
 
 | 材料 | 状态 |
 |---|---|
-| [Alpha冲刺计划与总结合并博客](Milk%20Dragon第三次团队作业——Alpha冲刺计划与总结.md) | 统一Alpha.5状态，含截图、计划与结果、验证边界及后续安排；协作资料缺口如实保留 |
+| [Alpha冲刺计划与总结合并博客](Milk%20Dragon第三次团队作业——Alpha冲刺计划与总结.md) | 统一Alpha.5状态，含Vlog附件链接、截图、计划与结果、验证边界及后续安排；协作资料缺口如实保留 |
+| [Alpha冲刺Vlog（MP4）](https://github.com/embrace897/zhiban/releases/download/v0.1.0-alpha.5/Milk-Dragon-Zhiban-Alpha-Sprint-Vlog-2026-12-06-web.mp4) | 团队选用视频的压缩播放版，约1分28秒、3.9 MiB，含影视剪辑；作为Alpha.5的Release附件 |
 | [Milk Dragon-冲刺计划.md](Milk%20Dragon-冲刺计划.md) | 本次整理的补充计划；不能当作11月23日已发布的事前计划 |
 | [Milk Dragon-冲刺总结.md](Milk%20Dragon-冲刺总结.md) | 可发布草稿；实际成员工作量、本人感想和计划博客链接待核实后补全 |
 | [运行与部署.md](运行与部署.md) | 本机运行、微信导入、正式部署、备份与回滚 |
