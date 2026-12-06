@@ -1,4 +1,4 @@
-Checked at 2026-12-06T03:48:12+08:00
+Checked at 2026-12-06T17:04:49+08:00
 Python 3.14.6
 Windows-11-10.0.26200-SP0
 Scope: local source/API/page-JS checks; no WeChat compiler or device verification.
@@ -17,6 +17,11 @@ test_persistence_and_expired_session (test_alpha.AlphaTests.test_persistence_and
 test_reused_model_client_answer_and_failure_fallback (test_integrations.ExternalAdapters.test_reused_model_client_answer_and_failure_fallback) ... ok
 test_wechat_error_does_not_issue_session (test_integrations.ExternalAdapters.test_wechat_error_does_not_issue_session) ... ok
 test_wechat_exchange_contract_without_real_credentials (test_integrations.ExternalAdapters.test_wechat_exchange_contract_without_real_credentials) ... ok
+test_http_gateway_requires_code_before_login (test_lan_demo.LanDemoTests.test_http_gateway_requires_code_before_login) ... ok
+test_lan_access_code_expiry_and_account_isolation (test_lan_demo.LanDemoTests.test_lan_access_code_expiry_and_account_isolation) ... ok
+test_lan_key_is_required_and_never_an_admin_shortcut (test_lan_demo.LanDemoTests.test_lan_key_is_required_and_never_an_admin_shortcut) ... ok
+test_only_private_specific_host_is_allowed (test_lan_demo.LanDemoTests.test_only_private_specific_host_is_allowed) ... ok
+test_lan_connection_configuration (test_miniprogram_flow.MiniProgramFlow.test_lan_connection_configuration) ... ok
 test_mini_program_dates_and_explicit_file_export (test_miniprogram_flow.MiniProgramFlow.test_mini_program_dates_and_explicit_file_export) ... ok
 test_native_page_js_with_real_http_database (test_miniprogram_flow.MiniProgramFlow.test_native_page_js_with_real_http_database) ... ok
 test_bad_dates_and_unknown_tasks_are_atomic (test_planning.PlanEditTests.test_bad_dates_and_unknown_tasks_are_atomic) ... ok
@@ -33,20 +38,20 @@ test_short_empty_and_no_match_are_bounded (test_retrieval.PassageTests.test_shor
 test_knowledge_and_updated_notice_use_relevant_passages (test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 3.047s
+Ran 31 tests in 3.230s
 
 OK
 
 Exit code: 0
 
 $ node scripts/check_miniprogram.js
-PASS: 11 pages, event handlers, 10 PNG icons, JS syntax and app configuration
+PASS: 12 pages, event handlers, 10 PNG icons, JS syntax and app configuration
 
 
 Exit code: 0
 
 $ node scripts/check_templates.js
-PASS: 11 WXML + 12 WXSS compiled; 31 virtual-node render cases
+PASS: 12 WXML + 13 WXSS compiled; 33 virtual-node render cases
 
 
 Exit code: 0

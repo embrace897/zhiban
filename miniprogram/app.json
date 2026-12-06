@@ -10,7 +10,8 @@
     "pages/plan/index",
     "pages/change/index",
     "pages/messages/index",
-    "pages/admin/index"
+    "pages/admin/index",
+    "pages/connection/index"
   ],
   "window": {
     "navigationBarTitleText": "知办 · 看懂通知，把事办好",

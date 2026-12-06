@@ -101,6 +101,7 @@ const result = {
   artifact: { filename: "材料提纲.md", content: "# 模板样例提纲" },
 };
 const data = {
+ connection:{baseUrl:"http://192.168.1.2:8788",key:"fixture-key-only",busy:false,status:"尚未连接"},
   home: { affairs: [affair], pending: 1, total: 1, error: "" },
   affairs: { items: [affair], error: "" },
   tasks: { items: [task], error: "" },

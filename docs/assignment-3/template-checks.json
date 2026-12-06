@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-05T19:48:16.581Z",
+  "checked_at": "2026-12-06T09:04:53.608Z",
   "tool": "miniprogram-compiler@0.2.3 (bundled WCC/WCSC)",
   "compiler_version": "v0.5vv_20200413_syb_scopedata",
-  "wxml_files": 11,
-  "wxss_files": 12,
-  "render_cases": 31,
+  "wxml_files": 12,
+  "wxss_files": 13,
+  "render_cases": 33,
   "cases": [
     {
       "page": "home",
@@ -117,6 +117,16 @@
       "passed": true
     },
     {
+      "page": "connection",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "connection",
+      "state": "populated",
+      "passed": true
+    },
+    {
       "page": "home",
       "state": "populated-assertions",
       "passed": true
@@ -163,8 +173,8 @@
     }
   ],
   "sha256": {
-    "wxml": "e33f7ce74c6b8eead92f7a3755573b6b67528f2241e71e3f88b0501c2b6e3ee9",
-    "wxss": "0cc4279841e0362093f37631cfdcdb93dd56398a7505b296555bde4973b4ffb9"
+    "wxml": "f236d755d8a165237a2d225ba016ef7f43c07dae2e6528b368e325303581e8d7",
+    "wxss": "e2bdda9aa0de97f3c632430adb050e0dc3864bf2505d7fa310327b2ac20dae92"
   },
   "scope": "Template compilation and virtual-node rendering only. Not current DevTools, full package, device, WeChat login or production validation."
 }

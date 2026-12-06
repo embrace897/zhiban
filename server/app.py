@@ -15,12 +15,14 @@ import secrets
 import sqlite3
 import time
 import uuid
+import ipaddress
+import threading
 
 from .agent_service import answer, extract, skill_for
 from .planning import build_actions, due_datetime, campus_now
 from .calendar_export import export_tasks
 
-VERSION = '0.1.0-alpha.3'
+VERSION = '0.1.0-alpha.4'
 
 
 def now():
@@ -82,10 +84,14 @@ class Connection(sqlite3.Connection):
 
 
 class Service:
-    def __init__(self, path=None, mode=None):
+    def __init__(self, path=None, mode=None, lan_key=None):
         self.path = str(path or os.getenv('ZHIBAN_DB', 'server/data/zhiban.db'))
         self.mode = mode or os.getenv('ZHIBAN_MODE', 'demo')
-        require(self.mode in ('demo', 'production'), 'ZHIBAN_MODE配置无效')
+        require(self.mode in ('demo', 'production', 'lan-demo'), 'ZHIBAN_MODE配置无效')
+        self.lan_key = lan_key if lan_key is not None else os.getenv('ZHIBAN_LAN_KEY', '')
+        if self.mode == 'lan-demo':
+            require(isinstance(self.lan_key, str) and bool(re.fullmatch(r'[A-Za-z0-9_-]{24,128}',self.lan_key)), '局域网演示必须配置24至128位英文、数字或横线组成的临时访问码')
+        self.lan_expires = time.time() + 7200
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.executescript(Path(__file__).with_name('schema.sql').read_text(encoding='utf-8'))
@@ -120,7 +126,7 @@ class Service:
         return dict(row)
 
     def login(self, data):
-        if self.mode == 'demo':
+        if self.mode in ('demo', 'lan-demo'):
             # 每次新登录创建隔离身份；令牌由小程序持久保存。禁止公开暴露此模式。
             uid = 'demo_' + ident()
         else:
@@ -154,11 +160,14 @@ class Service:
         require(row is not None, '请重新登录', 401)
         return dict(row)
 
-    def call(self, method, path, data=None, token=''):
+    def call(self, method, path, data=None, token='', demo_key=''):
         data = {} if data is None else data
         require(isinstance(data, dict), '请求体必须为JSON对象')
         if method == 'GET' and path == '/health':
             return {'status': 'ok', 'version': VERSION, 'mode': self.mode}
+        if self.mode == 'lan-demo':
+            require(time.time() < self.lan_expires, '本次局域网演示已到期，请在电脑重新启动', 403)
+            require(isinstance(demo_key, str) and demo_key.isascii() and hmac.compare_digest(demo_key, self.lan_key), '局域网访问码错误或未填写', 403)
         if method == 'POST' and path == '/api/login':
             return self.login(data)
         user = self.authenticate(token)
@@ -369,7 +378,8 @@ def make_handler(service):
                 data = json.loads(self.rfile.read(length)) if length else {}
                 auth = self.headers.get('Authorization', '')
                 token = auth[7:] if auth.startswith('Bearer ') else ''
-                result = service.call(self.command, urlparse(self.path).path, data, token)
+                result = service.call(self.command, urlparse(self.path).path, data, token,
+                                      demo_key=self.headers.get('X-Zhiban-Demo-Key', ''))
                 status = 200
                 payload = {'data': result}
             except ApiError as exc:
@@ -392,12 +402,28 @@ def make_handler(service):
     return Handler
 
 
+def validate_host(mode, host):
+    require(mode != 'demo' or host in ('127.0.0.1', 'localhost', '::1'), '演示模式只允许监听本机；公开部署必须使用production')
+    if mode == 'lan-demo':
+        try:
+            address = ipaddress.ip_address(host)
+            allowed = any(address in ipaddress.ip_network(net) for net in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))
+        except ValueError:
+            allowed = False
+        require(allowed, '局域网演示只能绑定具体RFC1918私有IPv4地址，不能绑定公网或0.0.0.0')
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s')
     service = Service()
     host = os.getenv('ZHIBAN_HOST', '127.0.0.1')
-    require(service.mode != 'demo' or host in ('127.0.0.1', 'localhost', '::1'), '演示模式只允许监听本机；公开部署必须使用production')
+    validate_host(service.mode, host)
     server = ThreadingHTTPServer((host, int(os.getenv('PORT', '8787'))), make_handler(service))
+    mirror = None
+    if service.mode == 'lan-demo':
+        # 同一服务的本机入口供电脑模拟器使用；手机访问上方具体Wi-Fi地址。
+        mirror = ThreadingHTTPServer(('127.0.0.1', server.server_port), make_handler(service))
+        threading.Thread(target=mirror.serve_forever, daemon=True).start()
     logging.info('知办 %s http://%s:%s mode=%s', VERSION, host, server.server_port, service.mode)
     try:
         server.serve_forever()
@@ -405,6 +431,9 @@ def main():
         pass
     finally:
         server.server_close()
+        if mirror:
+            mirror.shutdown()
+            mirror.server_close()
 
 
 if __name__ == '__main__':

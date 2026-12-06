@@ -9,6 +9,11 @@ from server.app import Service,make_handler
 
 
 class MiniProgramFlow(unittest.TestCase):
+    def test_lan_connection_configuration(self):
+        result=subprocess.run(['node','tests/miniprogram_connection.js'],cwd=Path(__file__).resolve().parents[1],
+                              capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
     def test_mini_program_dates_and_explicit_file_export(self):
         result=subprocess.run(['node','tests/miniprogram_helpers.js'],cwd=Path(__file__).resolve().parents[1],
                               capture_output=True,text=True,encoding='utf-8',timeout=15)

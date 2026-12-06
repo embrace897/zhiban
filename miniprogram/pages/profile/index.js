@@ -1,6 +1,14 @@
 const api = require("../../utils/api");
+const config = require("../../config");
 Page({
-  data: { items: [], content: "", role: "student", mode: "", busy: false },
+  data: {
+    items: [],
+    content: "",
+    role: "student",
+    mode: "",
+    busy: false,
+    allowConnection: !!config.demo,
+  },
   onShow() {
     this.load();
   },
@@ -54,6 +62,9 @@ Page({
   },
   admin() {
     wx.navigateTo({ url: "/pages/admin/index" });
+  },
+  connection() {
+    wx.navigateTo({ url: "/pages/connection/index" });
   },
   async logout() {
     if (!(await api.confirm("退出后演示账号无法恢复，请先保存需要的材料。")))

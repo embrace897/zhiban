@@ -1,15 +1,19 @@
 const config = require("../config");
+const connection = require("./connection");
 let pendingLogin = null;
+let pendingConnection = "";
 function raw(path, method, data, token) {
+  const endpoint = connection.requestEndpoint();
   return new Promise((resolve, reject) =>
     wx.request({
-      url: config.baseUrl + path,
+      url: endpoint.baseUrl + path,
       method,
       data,
       timeout: 65000,
       header: {
         "content-type": "application/json",
         Authorization: token ? "Bearer " + token : "",
+        "X-Zhiban-Demo-Key": endpoint.key,
       },
       success: (r) =>
         r.statusCode >= 200 && r.statusCode < 300
@@ -23,7 +27,10 @@ function raw(path, method, data, token) {
   );
 }
 function login() {
-  if (pendingLogin) return pendingLogin;
+  const endpoint = connection.current();
+  const stamp = endpoint.baseUrl + "|" + endpoint.key;
+  if (pendingLogin && pendingConnection === stamp) return pendingLogin;
+  pendingConnection = stamp;
   pendingLogin = (
     config.demo
       ? Promise.resolve({})
@@ -33,11 +40,14 @@ function login() {
   )
     .then((r) => raw("/api/login", "POST", { code: r.code || "" }, ""))
     .then((r) => {
+      const current = connection.current();
+      if (current.baseUrl + "|" + current.key !== stamp)
+        throw { message: "连接已切换，请刷新重试" };
       wx.setStorageSync("zhibanToken", r.token);
       return r.token;
     })
     .finally(() => {
-      pendingLogin = null;
+      if (pendingConnection === stamp) pendingLogin = null;
     });
   return pendingLogin;
 }

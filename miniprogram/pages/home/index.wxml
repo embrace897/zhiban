@@ -40,4 +40,7 @@
       ><view class="muted">查看执行结果与办理提示</view></view
     ><text>→</text></view
   >
+  <button wx:if="{{allowConnection}}" class="secondary" bindtap="connection">
+    同 Wi-Fi 真机联调设置
+  </button>
 </view>

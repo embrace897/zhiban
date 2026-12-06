@@ -27,6 +27,12 @@ manifest={str(p.relative_to(root)).replace('\\','/'):hashlib.sha256(p.read_bytes
           for p in sorted((root/directory).rglob('*'))
           if p.is_file() and '__pycache__' not in p.parts and 'data' not in p.relative_to(root/directory).parts
           and p.suffix not in ['.pyc','.db'] and p.name not in ['.env','project.private.config.json']}
+# 用户的本机AppID配置不覆盖公开仓库模板的发布摘要。
+try:
+    public_project=subprocess.run(['git','show','HEAD:miniprogram/project.config.json'],cwd=root,check=True,capture_output=True).stdout
+    manifest['miniprogram/project.config.json']=hashlib.sha256(public_project).hexdigest()
+except (subprocess.CalledProcessError,FileNotFoundError):
+    pass
 for filename in ['package.json','package-lock.json']:
     # npm可能按Windows环境重写换行；摘要与Git归档的LF规范保持一致。
     manifest[filename]=hashlib.sha256((root/filename).read_bytes().replace(b'\r\n',b'\n')).hexdigest()

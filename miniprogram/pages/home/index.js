@@ -1,6 +1,13 @@
 const api = require("../../utils/api");
+const config = require("../../config");
 Page({
-  data: { affairs: [], pending: 0, total: 0, error: "" },
+  data: {
+    affairs: [],
+    pending: 0,
+    total: 0,
+    error: "",
+    allowConnection: !!config.demo,
+  },
   onShow() {
     this.load();
   },
@@ -33,5 +40,8 @@ Page({
   },
   messages() {
     wx.navigateTo({ url: "/pages/messages/index" });
+  },
+  connection() {
+    wx.navigateTo({ url: "/pages/connection/index" });
   },
 });

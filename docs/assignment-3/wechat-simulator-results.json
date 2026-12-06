@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-06T09:07:46.534Z",
+  "status": "passed",
+  "steps": [
+    {
+      "name": "真实小程序首页及API会话",
+      "passed": true
+    },
+    {
+      "name": "文本输入、解析、核对及真实建档",
+      "passed": true
+    },
+    {
+      "name": "原生输入控件编辑日期并更新确认摘要",
+      "passed": true
+    },
+    {
+      "name": "确认后落库执行及重复确认幂等（确认回调自动化桩）",
+      "passed": true
+    },
+    {
+      "name": "待办真实勾选和完成状态持久化",
+      "passed": true
+    },
+    {
+      "name": "补充通知、影响预览、确认调整及完成状态保留",
+      "passed": true
+    },
+    {
+      "name": "真实小程序文件系统写入ICS（选择面板返回复制正文，未发送文件）",
+      "passed": true
+    },
+    {
+      "name": "真实助手请求、更新后的核对字段及原文来源",
+      "passed": true
+    },
+    {
+      "name": "内部消息与已读更新",
+      "passed": true
+    }
+  ],
+  "exception_count": 0,
+  "environment": {
+    "platform": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "SDKVersion": "3.18.2",
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "mode": "real WeChat DevTools simulator + real configured API + isolated SQLite",
+  "boundaries": [
+    "Not a phone device test",
+    "showModal confirmation callbacks mocked unless ZHIBAN_NATIVE_CONFIRM=1; not manual confirmation UI validation",
+    "Native share target panel suppressed; no file sent",
+    "No WeChat account login API or external model credentials tested"
+  ],
+  "confirmed_task_count": 6,
+  "appId": "not included in report"
+}

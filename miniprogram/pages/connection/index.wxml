@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="eyebrow">LOCAL DEVICE TEST</view
+  ><view class="title">连接同一 Wi-Fi 的电脑</view>
+  <view class="warn"
+    >只用于两小时内的隔离演示，不是正式上线。手机和电脑需在同一局域网。不要录入真实敏感资料。</view
+  >
+  <view class="label">电脑服务地址（含端口）</view>
+  <input
+    value="{{baseUrl}}"
+    data-field="baseUrl"
+    bindinput="input"
+    placeholder="http://192.168.1.100:8788"
+    maxlength="80"
+  />
+  <view class="label">电脑提供的临时访问码</view>
+  <input
+    value="{{key}}"
+    data-field="key"
+    bindinput="input"
+    password="true"
+    maxlength="128"
+    placeholder="粘贴临时访问码"
+  />
+  <button bindtap="save" loading="{{busy}}" disabled="{{busy}}">
+    保存并验证连接
+  </button>
+  <view class="card text" wx:if="{{status}}">{{status}}</view>
+  <button class="secondary" bindtap="home">返回首页继续验证</button>
+  <button class="secondary" bindtap="reset">恢复电脑本机默认连接</button>
+  <view class="card muted small"
+    >配置只保存在这台设备的小程序存储中，切换连接会清除当前登录令牌。访问码到期后需在电脑重启演示服务。外部日历导入与系统通知仍需单独验收。</view
+  >
+</view>
