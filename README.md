@@ -45,6 +45,7 @@ python -m server.app
 - [部署工具、MCP接入与剩余缺口](docs/assignment-3/部署与工具补全记录.md)
 - [第三次团队作业：冲刺计划、总结及证据](docs/assignment-3/)
 - [Alpha冲刺合并博客与项目Vlog](docs/assignment-3/Milk%20Dragon第三次团队作业——Alpha冲刺计划与总结.md)
+- [七分钟答辩演示流程](docs/assignment-3/七分钟答辩演示流程.md)
 - [微信整包、模拟器与手机验证记录](docs/assignment-3/微信编译与真机验证.md)
 - [模板编译与渲染验证](docs/assignment-3/模板编译与渲染验证.md)
 - [测试与验收](docs/assignment-3/测试与验收.md)

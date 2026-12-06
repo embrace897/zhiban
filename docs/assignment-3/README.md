@@ -4,6 +4,7 @@
 
 | 材料 | 状态 |
 |---|---|
+| [七分钟答辩演示流程](七分钟答辩演示流程.md) | 420秒操作与逐段讲解词、可复制通知样例、临场故障处理及二维码刷新说明 |
 | [Alpha冲刺计划与总结合并博客](Milk%20Dragon第三次团队作业——Alpha冲刺计划与总结.md) | 统一Alpha.5状态，含Vlog附件链接、截图、计划与结果、验证边界及后续安排；协作资料缺口如实保留 |
 | [Alpha冲刺Vlog（MP4）](https://github.com/embrace897/zhiban/releases/download/v0.1.0-alpha.5/Milk-Dragon-Zhiban-Alpha-Sprint-Vlog-2026-12-06-web.mp4) | 团队选用视频的压缩播放版，约1分28秒、3.9 MiB，含影视剪辑；作为Alpha.5的Release附件 |
 | [Milk Dragon-冲刺计划.md](Milk%20Dragon-冲刺计划.md) | 本次整理的补充计划；不能当作11月23日已发布的事前计划 |

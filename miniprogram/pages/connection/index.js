@@ -14,8 +14,11 @@ Page({
     this.setData({ busy: true, status: "" });
     try {
       connection.save(this.data.baseUrl, this.data.key);
-      await api.request("/api/me");
-      this.setData({ status: "已连通电脑隔离演示服务。只使用虚构测试资料。" });
+      const result = await api.request("/api/me");
+      const until = result.demo_expires_at
+        ? "有效期至：" + result.demo_expires_at.replace("T", " ").replace("+08:00", "") + "（北京时间）。"
+        : "";
+      this.setData({ status: "已连通电脑隔离演示服务。" + until + "只使用虚构测试资料。" });
     } catch (e) {
       this.setData({ status: e.message || "连接失败" });
     } finally {

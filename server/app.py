@@ -19,7 +19,7 @@ import ipaddress
 import threading
 
 from .agent_service import answer, extract, skill_for
-from .planning import build_actions, due_datetime, campus_now
+from .planning import build_actions, due_datetime, campus_now, CAMPUS_TZ
 from .calendar_export import export_tasks
 from .rate_limit import RateLimiter
 
@@ -50,6 +50,21 @@ class ApiError(Exception):
 def require(condition, message, code=400):
     if not condition:
         raise ApiError(code, message)
+
+
+def lan_expiry(value=None, current=None):
+    """默认两小时；显式截止必须带时区，且在启动时未来24小时内。"""
+    current = time.time() if current is None else current
+    if not value:
+        return current + 7200
+    try:
+        stamp = datetime.fromisoformat(value)
+        require(stamp.tzinfo is not None, '演示截止时间必须包含时区')
+        expires = stamp.timestamp()
+    except (ValueError, TypeError):
+        raise ApiError(400, '演示截止时间格式无效')
+    require(current < expires <= current + 86400, '演示截止时间必须在未来24小时内')
+    return expires
 
 
 def text(data, key, limit=1000, optional=False):
@@ -92,7 +107,7 @@ class Service:
         self.lan_key = lan_key if lan_key is not None else os.getenv('ZHIBAN_LAN_KEY', '')
         if self.mode == 'lan-demo':
             require(isinstance(self.lan_key, str) and bool(re.fullmatch(r'[A-Za-z0-9_-]{24,128}',self.lan_key)), '局域网演示必须配置24至128位英文、数字或横线组成的临时访问码')
-        self.lan_expires = time.time() + 7200
+        self.lan_expires = lan_expiry(os.getenv('ZHIBAN_LAN_EXPIRES_AT')) if self.mode == 'lan-demo' else time.time() + 7200
         self.limiter = RateLimiter()
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
@@ -191,7 +206,10 @@ class Service:
                 return answer(db, uid, affair, text(data, 'question', 1500))
         with self.transaction() as db:
             if path == '/api/me' and method == 'GET':
-                return {'role': user['role'], 'mode': self.mode}
+                result = {'role': user['role'], 'mode': self.mode}
+                if self.mode == 'lan-demo':
+                    result['demo_expires_at'] = datetime.fromtimestamp(self.lan_expires, CAMPUS_TZ).isoformat(timespec='seconds')
+                return result
             if path == '/api/affairs':
                 if method == 'GET':
                     return [dict(r) for r in db.execute('SELECT * FROM affairs WHERE user_id=? ORDER BY created DESC', (uid,))]

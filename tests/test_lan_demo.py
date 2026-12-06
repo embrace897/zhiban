@@ -4,10 +4,12 @@ from unittest.mock import patch
 import tempfile
 import threading
 import json
+import time
+from datetime import datetime,timezone
 from http.server import ThreadingHTTPServer
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
-from server.app import Service, ApiError, validate_host,make_handler
+from server.app import Service, ApiError, validate_host,make_handler,lan_expiry
 
 
 class LanDemoTests(TestCase):
@@ -24,6 +26,10 @@ class LanDemoTests(TestCase):
                 with urlopen(Request(url,data=b'{}',headers={'X-Zhiban-Demo-Key':key})) as response:
                     result=json.load(response)['data']
                 self.assertTrue(result['token']);self.assertEqual(result['mode'],'lan-demo')
+                req=Request(url.rsplit('/',1)[0]+'/me',headers={'X-Zhiban-Demo-Key':key,'Authorization':'Bearer '+result['token']})
+                with urlopen(req) as response:
+                    expires=json.load(response)['data']['demo_expires_at']
+                self.assertAlmostEqual(datetime.fromisoformat(expires).timestamp(),service.lan_expires,delta=1)
             finally:
                 http.shutdown();http.server_close();worker.join()
 
@@ -36,7 +42,19 @@ class LanDemoTests(TestCase):
 
     def test_lan_access_code_expiry_and_account_isolation(self):
         key='test-only-key-1234567890123456'
+        current=time.time()
+        self.assertEqual(lan_expiry(current=1000),8200)
+        target=int(current)+3600
+        fixed=datetime.fromtimestamp(target,timezone.utc).isoformat()
+        self.assertEqual(lan_expiry(fixed,current=current),target)
+        self.assertEqual(lan_expiry(fixed,current=current+60),target)
+        for invalid in ('invalid','2026-12-07T12:00:00',datetime.fromtimestamp(current-1,timezone.utc).isoformat(),
+                        datetime.fromtimestamp(current+86401,timezone.utc).isoformat()):
+            with self.assertRaises(ApiError):lan_expiry(invalid,current=current)
         with tempfile.TemporaryDirectory() as tmp:
+            with patch.dict('os.environ',{'ZHIBAN_LAN_EXPIRES_AT':fixed}):
+                configured=Service(Path(tmp)/'fixed.db','lan-demo',lan_key=key)
+                self.assertEqual(configured.lan_expires,target)
             s=Service(Path(tmp)/'lan.db','lan-demo',lan_key=key)
             self.assertEqual(s.call('GET','/health')['mode'],'lan-demo')
             for bad in ('','wrong'):

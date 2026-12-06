@@ -2,7 +2,7 @@
   <view class="eyebrow">LOCAL DEVICE TEST</view
   ><view class="title">连接同一 Wi-Fi 的电脑</view>
   <view class="warn"
-    >只用于两小时内的隔离演示，不是正式上线。手机和电脑需在同一局域网。不要录入真实敏感资料。</view
+    >只用于临时隔离演示，有效期以连接后显示的时间为准，不是正式上线。手机和电脑需在同一局域网。不要录入真实敏感资料。</view
   >
   <view class="label">电脑服务地址（含端口）</view>
   <input

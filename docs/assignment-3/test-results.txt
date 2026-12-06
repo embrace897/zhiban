@@ -1,4 +1,4 @@
-Checked at 2026-12-06T17:50:18+08:00
+Checked at 2026-12-06T22:23:36+08:00
 Python 3.14.6
 Windows-11-10.0.26200-SP0
 Scope: local source/API/page-JS checks; no WeChat compiler or device verification.
@@ -50,7 +50,7 @@ test_short_empty_and_no_match_are_bounded (test_retrieval.PassageTests.test_shor
 test_knowledge_and_updated_notice_use_relevant_passages (test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages) ... ok
 
 ----------------------------------------------------------------------
-Ran 43 tests in 5.696s
+Ran 43 tests in 5.602s
 
 OK
 
