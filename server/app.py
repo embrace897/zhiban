@@ -21,8 +21,9 @@ import threading
 from .agent_service import answer, extract, skill_for
 from .planning import build_actions, due_datetime, campus_now
 from .calendar_export import export_tasks
+from .rate_limit import RateLimiter
 
-VERSION = '0.1.0-alpha.4'
+VERSION = '0.1.0-alpha.5'
 
 
 def now():
@@ -92,6 +93,7 @@ class Service:
         if self.mode == 'lan-demo':
             require(isinstance(self.lan_key, str) and bool(re.fullmatch(r'[A-Za-z0-9_-]{24,128}',self.lan_key)), '局域网演示必须配置24至128位英文、数字或横线组成的临时访问码')
         self.lan_expires = time.time() + 7200
+        self.limiter = RateLimiter()
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.executescript(Path(__file__).with_name('schema.sql').read_text(encoding='utf-8'))
@@ -172,6 +174,8 @@ class Service:
             return self.login(data)
         user = self.authenticate(token)
         uid = user['id']
+        if self.mode == 'production':
+            require(self.limiter.allow(('user', uid), 120), '请求过于频繁，请稍后再试', 429)
         if method == 'POST' and path == '/api/logout':
             with self.transaction() as db:
                 db.execute('DELETE FROM sessions WHERE token_hash=?', (sha256(token.encode()).hexdigest(),))
@@ -180,6 +184,8 @@ class Service:
             return extract(text(data, 'source', 16000))
         # 模型网络调用放在数据库写事务之外。
         if method == 'POST' and re.fullmatch('/api/affairs/[^/]+/ask', path):
+            if self.mode == 'production':
+                require(self.limiter.allow(('ask', uid), 6), '提问过于频繁，请稍后再试', 429)
             with self.connect() as db:
                 affair = self.owned(db, 'affairs', uid, path.split('/')[3])
                 return answer(db, uid, affair, text(data, 'question', 1500))
@@ -367,12 +373,19 @@ class Service:
 
 def make_handler(service):
     class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            super().setup()
+            self.connection.settimeout(10)
+
         def log_message(self, fmt, *args):
             # 不记录查询、令牌和用户正文。
             logging.info('%s %s', self.command, urlparse(self.path).path)
 
         def handle_api(self):
             try:
+                if service.mode == 'production' and urlparse(self.path).path == '/api/login':
+                    # 不信任任意调用方伪造的X-Forwarded-For；代理后按代理入口合计。
+                    require(service.limiter.allow(('login', self.client_address[0]), 20), '登录请求过于频繁，请稍后再试', 429)
                 length = int(self.headers.get('Content-Length', '0'))
                 require(0 <= length <= 65536, '请求过大', 413)
                 data = json.loads(self.rfile.read(length)) if length else {}
@@ -416,6 +429,8 @@ def validate_host(mode, host):
 def main():
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s')
     service = Service()
+    if service.mode == 'production':
+        require(bool(re.fullmatch(r'wx[a-fA-F0-9]{16}', os.getenv('WX_APPID', ''))) and bool(os.getenv('WX_SECRET')), '正式启动前必须配置有效格式的WX_APPID和WX_SECRET', 503)
     host = os.getenv('ZHIBAN_HOST', '127.0.0.1')
     validate_host(service.mode, host)
     server = ThreadingHTTPServer((host, int(os.getenv('PORT', '8787'))), make_handler(service))

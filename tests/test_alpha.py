@@ -100,7 +100,7 @@ class AlphaTests(AlphaFixture, unittest.TestCase):
         self.assert_api(400,'POST','/api/memories',{'content':'先材料后说明'})
         m=self.call('POST','/api/memories',{'content':'先材料后说明','confirmed':True})
         ask='/api/affairs/'+self.affair['id']+'/ask'
-        r=self.call('POST',ask,{'question':'报名如何准备？'})
+        r=self.call('POST',ask,{'question':'报名材料如何准备？'})
         self.assertIn('先材料后说明',r['memories_used'])
         self.assertEqual(self.call('GET','/api/memories',token=self.other),[])
         self.call('DELETE','/api/memories/'+m['id'])

@@ -5,10 +5,46 @@ import tempfile
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import threading
 from server.app import Service, ApiError
 
 
 class ExternalAdapters(TestCase):
+    def test_model_adapter_over_actual_local_http(self):
+        seen = []
+        class ModelFixture(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+            def do_POST(self):
+                seen.append((self.path, json.loads(self.rfile.read(int(self.headers['Content-Length'])))))
+                raw = json.dumps({'choices': [{'message': {'role': 'assistant', 'content': '请核对报名表。[你已核对的通知]'}}]}).encode()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+        http = ThreadingHTTPServer(('127.0.0.1', 0), ModelFixture)
+        worker = threading.Thread(target=http.serve_forever, daemon=True)
+        worker.start()
+        try:
+            with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
+                'LLM_BASE_URL': 'http://127.0.0.1:'+str(http.server_port)+'/v1',
+                'LLM_API_KEY': 'fixture-only', 'LLM_MODEL': 'fixture', 'AGENT_OFFLINE': '0'}):
+                service = Service(Path(tmp)/'test.db', 'demo')
+                token = service.login({})['token']
+                a = service.call('POST', '/api/affairs', {'title': '竞赛报名', 'source': '虚构通知',
+                                 'deadline': '2099-01-01', 'materials': ['报名表'], 'reviewed': True}, token)
+                result = service.call('POST', '/api/affairs/'+a['id']+'/ask', {'question': '材料？'}, token)
+                self.assertEqual(result['mode'], 'llm')
+                self.assertEqual(seen[0][0], '/v1/chat/completions')
+                self.assertIn('报名表', seen[0][1]['messages'][1]['content'])
+                self.assertEqual(service.call('GET', '/api/tasks', token=token), [])
+        finally:
+            http.shutdown()
+            http.server_close()
+            worker.join()
+
     def test_wechat_exchange_contract_without_real_credentials(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{'WX_APPID':'fixture-app','WX_SECRET':'fixture-secret','ZHIBAN_ADMIN_OPENIDS':'fixture-openid'}):
             service=Service(Path(tmp)/'test.db','production')

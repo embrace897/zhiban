@@ -1,0 +1,12 @@
+# Compose容器网络入口；域名从环境读取，API端口不公开映射。
+{$ZHIBAN_DOMAIN} {
+    request_body {
+        max_size 64KB
+    }
+    reverse_proxy api:8787 {
+        transport http {
+            dial_timeout 5s
+            response_header_timeout 60s
+        }
+    }
+}

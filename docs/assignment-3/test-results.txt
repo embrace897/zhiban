@@ -1,4 +1,4 @@
-Checked at 2026-12-06T17:04:49+08:00
+Checked at 2026-12-06T17:50:18+08:00
 Python 3.14.6
 Windows-11-10.0.26200-SP0
 Scope: local source/API/page-JS checks; no WeChat compiler or device verification.
@@ -14,6 +14,7 @@ test_memory_consent_delete_and_user_isolation (test_alpha.AlphaTests.test_memory
 test_ownership_and_roles (test_alpha.AlphaTests.test_ownership_and_roles) ... ok
 test_parse_requires_human_review (test_alpha.AlphaTests.test_parse_requires_human_review) ... ok
 test_persistence_and_expired_session (test_alpha.AlphaTests.test_persistence_and_expired_session) ... ok
+test_model_adapter_over_actual_local_http (test_integrations.ExternalAdapters.test_model_adapter_over_actual_local_http) ... ok
 test_reused_model_client_answer_and_failure_fallback (test_integrations.ExternalAdapters.test_reused_model_client_answer_and_failure_fallback) ... ok
 test_wechat_error_does_not_issue_session (test_integrations.ExternalAdapters.test_wechat_error_does_not_issue_session) ... ok
 test_wechat_exchange_contract_without_real_credentials (test_integrations.ExternalAdapters.test_wechat_exchange_contract_without_real_credentials) ... ok
@@ -21,9 +22,18 @@ test_http_gateway_requires_code_before_login (test_lan_demo.LanDemoTests.test_ht
 test_lan_access_code_expiry_and_account_isolation (test_lan_demo.LanDemoTests.test_lan_access_code_expiry_and_account_isolation) ... ok
 test_lan_key_is_required_and_never_an_admin_shortcut (test_lan_demo.LanDemoTests.test_lan_key_is_required_and_never_an_admin_shortcut) ... ok
 test_only_private_specific_host_is_allowed (test_lan_demo.LanDemoTests.test_only_private_specific_host_is_allowed) ... ok
+test_actual_stdio_initialize_discover_and_call_filter_sources (test_mcp.CampusMCP.test_actual_stdio_initialize_discover_and_call_filter_sources) ... ok
+test_normal_answer_records_real_mcp_trace_without_automatic_writes (test_mcp.CampusMCP.test_normal_answer_records_real_mcp_trace_without_automatic_writes) ... ok
+test_relevant_memories_scoped_and_tool_failure_falls_back (test_mcp.CampusMCP.test_relevant_memories_scoped_and_tool_failure_falls_back) ... ok
+test_unregistered_tools_and_calls_before_initialization_rejected (test_mcp.CampusMCP.test_unregistered_tools_and_calls_before_initialization_rejected) ... ok
 test_lan_connection_configuration (test_miniprogram_flow.MiniProgramFlow.test_lan_connection_configuration) ... ok
 test_mini_program_dates_and_explicit_file_export (test_miniprogram_flow.MiniProgramFlow.test_mini_program_dates_and_explicit_file_export) ... ok
 test_native_page_js_with_real_http_database (test_miniprogram_flow.MiniProgramFlow.test_native_page_js_with_real_http_database) ... ok
+test_invalid_backup_and_existing_target_never_overwritten (test_operations.DatabaseOperations.test_invalid_backup_and_existing_target_never_overwritten) ... ok
+test_live_wal_backup_and_restore_revoke_sessions_preserve_tasks (test_operations.DatabaseOperations.test_live_wal_backup_and_restore_revoke_sessions_preserve_tasks) ... ok
+test_https_rejects_placeholders_and_credentials (test_operations.ProductionReadiness.test_https_rejects_placeholders_and_credentials) ... ok
+test_matching_configuration_passes_only_configuration_scope (test_operations.ProductionReadiness.test_matching_configuration_passes_only_configuration_scope) ... ok
+test_missing_configuration_redacts_values_and_does_not_probe (test_operations.ProductionReadiness.test_missing_configuration_redacts_values_and_does_not_probe) ... ok
 test_bad_dates_and_unknown_tasks_are_atomic (test_planning.PlanEditTests.test_bad_dates_and_unknown_tasks_are_atomic) ... ok
 test_calendar_requires_ownership_and_real_tasks (test_planning.PlanEditTests.test_calendar_requires_ownership_and_real_tasks) ... ok
 test_edit_updates_digest_without_creating_tasks (test_planning.PlanEditTests.test_edit_updates_digest_without_creating_tasks) ... ok
@@ -33,12 +43,14 @@ test_task_change_invalidates_pending_plan_but_noop_is_safe (test_planning.PlanEd
 test_calendar_utf8_folding_escaping_and_timezone (test_planning.SchedulingUnit.test_calendar_utf8_folding_escaping_and_timezone) ... ok
 test_date_only_deadline_and_expired_notice (test_planning.SchedulingUnit.test_date_only_deadline_and_expired_notice) ... ok
 test_staged_order_and_short_deadline_warning (test_planning.SchedulingUnit.test_staged_order_and_short_deadline_warning) ... ok
+test_production_question_rate_limit_keeps_normal_reads_available (test_rate_limit.RateLimitTests.test_production_question_rate_limit_keeps_normal_reads_available) ... ok
+test_window_expiry_capacity_and_independent_keys (test_rate_limit.RateLimitTests.test_window_expiry_capacity_and_independent_keys) ... ok
 test_late_relevant_text_and_source_offsets (test_retrieval.PassageTests.test_late_relevant_text_and_source_offsets) ... ok
 test_short_empty_and_no_match_are_bounded (test_retrieval.PassageTests.test_short_empty_and_no_match_are_bounded) ... ok
 test_knowledge_and_updated_notice_use_relevant_passages (test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 3.230s
+Ran 43 tests in 5.696s
 
 OK
 

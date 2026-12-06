@@ -45,4 +45,7 @@ server/data/
 node_modules/
 *.db-wal
 *.db-shm
+*.db
+*.db-journal
+backups/
 demo-output/

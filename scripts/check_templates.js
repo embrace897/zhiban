@@ -113,6 +113,7 @@ const data = {
     reply: {
       mode: "rules",
       answer: "请核对报名表格式",
+      tool_trace: [{name: "查询校园资料", status: "completed", detail: "本地MCP只读检索，命中1条"}],
       sources: [
         {
           id: "notice",
@@ -257,6 +258,8 @@ render("assistant", "sources", data.assistant, [
   "通知来源",
   "报名表格式",
   "先看材料",
+  "本次处理步骤",
+  "本地MCP只读检索，命中1条",
 ]);
 render(
   "profile",

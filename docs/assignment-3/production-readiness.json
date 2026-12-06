@@ -1,0 +1,80 @@
+{
+  "ready_for_next_validation": false,
+  "scope": "configuration-and-optional-https-health-only",
+  "checks": [
+    {
+      "name": "production_mode",
+      "status": "missing",
+      "required": true,
+      "detail": "服务端应设置ZHIBAN_MODE=production"
+    },
+    {
+      "name": "wechat_credentials",
+      "status": "missing",
+      "required": true,
+      "detail": "仅检查微信凭证格式和是否存在，未调用微信"
+    },
+    {
+      "name": "demo_admin_disabled",
+      "status": "pass",
+      "required": true,
+      "detail": "正式环境不启用演示管理员"
+    },
+    {
+      "name": "persistent_database",
+      "status": "missing",
+      "required": true,
+      "detail": "使用持久卷中的绝对路径；需另行验证卷和权限"
+    },
+    {
+      "name": "python_version",
+      "status": "pass",
+      "required": true,
+      "detail": "需要Python 3.11+"
+    },
+    {
+      "name": "sqlite_version",
+      "status": "pass",
+      "required": true,
+      "detail": "需要SQLite UPSERT支持"
+    },
+    {
+      "name": "client_production",
+      "status": "missing",
+      "required": true,
+      "detail": "小程序config.js需demo:false"
+    },
+    {
+      "name": "client_https",
+      "status": "missing",
+      "required": true,
+      "detail": "小程序应配置实际HTTPS根域名，不接受占位地址"
+    },
+    {
+      "name": "client_appid_matches",
+      "status": "missing",
+      "required": true,
+      "detail": "检查小程序和服务端AppID一致，不输出实际值"
+    },
+    {
+      "name": "model_configuration",
+      "status": "missing",
+      "required": false,
+      "detail": "未配置则保留规则辅助，配置齐备也需真实模型验收"
+    },
+    {
+      "name": "docker_available",
+      "status": "missing",
+      "required": false,
+      "detail": "仅检测命令可用，不代表镜像构建通过"
+    }
+  ],
+  "not_verified": [
+    "真实微信登录",
+    "真实模型效果",
+    "真机多账号及多机型",
+    "合法域名配置",
+    "服务器备份恢复",
+    "微信审核"
+  ]
+}

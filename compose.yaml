@@ -1,0 +1,56 @@
+name: zhiban
+services:
+  api:
+    build: .
+    image: zhiban:0.1.0-alpha.5
+    restart: unless-stopped
+    env_file:
+      - ${ZHIBAN_ENV_FILE:-./server/.env}
+    environment:
+      ZHIBAN_MODE: production
+      ZHIBAN_HOST: 0.0.0.0
+      PORT: "8787"
+      ZHIBAN_DB: /data/zhiban.db
+      ZHIBAN_DEMO_ADMIN: ""
+    volumes:
+      - zhiban-data:/data
+    expose:
+      - "8787"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      ZHIBAN_DOMAIN: ${ZHIBAN_DOMAIN:?Set the owned HTTPS hostname in server/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile.container:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+volumes:
+  zhiban-data:
+  caddy-data:
+  caddy-config:

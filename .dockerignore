@@ -8,3 +8,10 @@ docs
 miniprogram
 tests
 node_modules
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.db-journal
+backups
+demo-output
+3124004444/data

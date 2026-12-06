@@ -29,6 +29,10 @@
     ><view class="warn" wx:if="{{reply.warning}}">{{reply.warning}}</view
     ><view class="card text">{{reply.answer}}</view
     ><view class="muted">场景 Skill：{{reply.skill}}</view
+    ><view class="section" wx:if="{{reply.tool_trace.length}}">本次处理步骤</view
+    ><view class="card small" wx:for="{{reply.tool_trace}}" wx:key="name"
+      ><view class="strong">{{item.name}}</view
+      ><view class="muted">{{item.detail}}</view></view
     ><view class="section">参考来源</view
     ><view class="card" wx:for="{{reply.sources}}" wx:key="id"
       ><view class="strong">{{item.title}}</view

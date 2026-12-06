@@ -23,7 +23,7 @@ for command in [[sys.executable,'-m','unittest','discover','-s','tests','-v'],
     ok=ok and result.returncode==0
 (output/'test-results.txt').write_text('\n'.join(record),encoding='utf-8')
 manifest={str(p.relative_to(root)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest()
-          for directory in ['server','miniprogram','tests','scripts']
+          for directory in ['server','miniprogram','tests','scripts','deploy']
           for p in sorted((root/directory).rglob('*'))
           if p.is_file() and '__pycache__' not in p.parts and 'data' not in p.relative_to(root/directory).parts
           and p.suffix not in ['.pyc','.db'] and p.name not in ['.env','project.private.config.json']}
@@ -33,7 +33,7 @@ try:
     manifest['miniprogram/project.config.json']=hashlib.sha256(public_project).hexdigest()
 except (subprocess.CalledProcessError,FileNotFoundError):
     pass
-for filename in ['package.json','package-lock.json']:
+for filename in ['package.json','package-lock.json','Dockerfile','compose.yaml']:
     # npm可能按Windows环境重写换行；摘要与Git归档的LF规范保持一致。
     manifest[filename]=hashlib.sha256((root/filename).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 (output/'source-sha256.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
