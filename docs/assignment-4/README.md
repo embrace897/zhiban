@@ -11,7 +11,7 @@
 | [测试报告JSON](test-report.json) / [原始输出](test-results.txt) / [HTML报告](test-report.html) | 50项逻辑/集成、12页源码及36组模板断言通过 |
 | [测试报告截图](screenshots/test-report.png) | 实际HTML报告的浏览器截图；来源见report-screenshot-info.json |
 | [源码摘要](source-sha256.json) | 对照本阶段实际源文件 |
-| [模拟器状态](simulator-status.json) | 新界面截图未完成，保留连接失败及用户停止桌面控制的边界 |
+| [模拟器结果](simulator-results.json) / [状态](simulator-status.json) | 官方模拟器8项流程通过、0运行异常，10张真实Beta界面；确认弹窗使用测试桩，不等于手机与真人验收 |
 
 ## 开发与复核
 
@@ -29,7 +29,7 @@ python -m server.app
 ## 发布前仍需完成
 
 - 五位成员各自确认不少于100字的体会，补本人提交、评审、测试和会议记录。
-- Beta手机、多机型、新界面截图和两名真实同学试用记录。
+- Beta手机、多机型和两名真实同学试用记录；电脑官方模拟器及新界面截图已完成。
 - 在本次Codex对话打开已完成的10页云端演示稿，导出PPTX或设置分享权限，实际打开并彩排；仓库中的Markdown是配套内容稿。
 - 取得资源后验证正式微信登录、HTTPS和真实模型。
 - 队长发布Beta博客并提交课程平台；仓库文件不等于博客已发表。

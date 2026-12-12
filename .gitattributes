@@ -3,7 +3,6 @@
 /scripts/** text eol=lf
 /tests/** text eol=lf
 /docs/assignment-3/** text eol=lf
-*.png binary
 /package.json text eol=lf
 /package-lock.json text eol=lf
 /deploy/** text eol=lf
@@ -13,3 +12,4 @@
 /.gitignore text eol=lf
 
 /docs/assignment-4/** text eol=lf
+*.png binary

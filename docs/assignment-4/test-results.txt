@@ -50,7 +50,7 @@ test_short_empty_and_no_match_are_bounded (test_retrieval.PassageTests.test_shor
 test_knowledge_and_updated_notice_use_relevant_passages (test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 6.788s
+Ran 50 tests in 5.605s
 
 OK
 

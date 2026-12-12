@@ -1,9 +1,11 @@
 {
-  "status": "not_completed",
-  "reason": "Official simulator automation endpoint not connected; subsequent desktop control stopped by user.",
-  "new_beta_screenshots": false,
+  "status": "passed",
+  "reason": "Official DevTools connected on retry; eight isolated simulator checks passed with zero runtime exceptions.",
+  "new_beta_screenshots": true,
   "phone_verified": false,
   "real_participants_verified": false,
-  "previous_evidence": "Alpha.4 screenshots remain historical; not reclassified as Beta validation",
+  "previous_evidence": "Earlier failure is retained in simulator-failure.json; Alpha.4 remains historical.",
+  "result": "simulator-results.json",
+  "scope": "DevTools simulator only; showModal confirmation callbacks mocked; no phone or real participant acceptance",
   "retry_script": "scripts/check_beta_simulator.js"
 }

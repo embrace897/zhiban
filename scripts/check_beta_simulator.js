@@ -97,6 +97,7 @@ async function main() {
   page=await route("pages/change/index");
   await until(async () => (await page.data()).canSample,"sample eligibility");
   await tap(page,"填入补充通知样例");
+  await until(async () => (await page.data()).deadline !== affair.deadline,"sample fields applied");
   const changed=(await page.data()).deadline;
   await shot("beta-change-input");
   await tap(page,"核对完成");
@@ -112,6 +113,10 @@ async function main() {
   await until(async () => (await page.data()).items.length===6,"six tasks");
   assert.equal((await page.data()).items.find((t) => t.id===done.id).done,1);
   await shot("beta-tasks-after-change");
+  const completedElement=await page.$('[data-id="'+done.id+'"]');
+  const completedOffset=await completedElement.offset();
+  await mini.pageScrollTo(Math.max(0,Number(await page.scrollTop())+completedOffset.top-160));
+  await shot("beta-completed-task-retained");
   pass("变更后六项任务，原已完成状态保留");
   page=await mini.navigateTo("/pages/detail/index?id="+affair.id);
   await until(async () => !!(await page.data()).a,"updated detail");

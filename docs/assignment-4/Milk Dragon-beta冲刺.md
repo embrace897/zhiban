@@ -47,13 +47,13 @@ Alpha已经跑通通知核对、方案执行和补充通知调整。Beta面对�
 
 发布会案例中，先完成报名表，再处理截止提前、平台变化、新增承诺书的补充通知。体验者可以直接检查：报名表状态没有被重置，新任务已经出现，旧方案不能覆盖新状态，重复执行也不会重复创建任务。
 
-![通知变更差异与影响](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-3/screenshots/wechat-change.png)
+![Beta通知变更差异与影响](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/beta-change-preview.png)
 
-*图1：Alpha.4实际模拟器截图，展示本轮继续保留的核心功能；不是Beta新增界面截图。补充字段当前仍需人工核对，不宣称任意文本语义差异识别已经实现。*
+*图1：2026-12-12官方微信开发者工具采集的Beta实际模拟器截图，展示截止、平台和材料变化，以及已完成任务的保留说明。补充字段仍需人工核对，不宣称任意文本语义差异识别已经实现。*
 
-![执行结果与材料](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-3/screenshots/wechat-executed.png)
+![Beta已完成任务状态保留](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/beta-completed-task-retained.png)
 
-*图2：此前实际模拟器执行记录。材料提纲是待本人填写的辅助框架，内部消息不等于微信主动推送。*
+*图2：本轮Beta变更后的待办，新增诚信承诺书，报名表仍显示已完成；模拟器脚本同时核对任务数量为六项。材料提纲是待本人填写的辅助框架，内部消息不等于微信主动推送。*
 
 ### 2.3 新增独立嘉宾体验
 
@@ -61,7 +61,11 @@ Alpha已经跑通通知核对、方案执行和补充通知调整。Beta面对�
 
 第一轮结束后退出恢复原账户，第二位同学再从新身份开始。两轮记录互相隔离，也不显示原账户事务。体验会话最长两小时，局域网窗口更短时按更短值，且不继承演示管理员权限。正式模式关闭该入口。
 
-两轮独立会话已经通过页面与服务端集成验证，但这不等于两位真实同学已经试用。Beta新界面官方模拟器截图仍待补采。
+两轮独立会话已通过页面与服务端集成、官方模拟器验证，但这不等于两位真实同学已经试用。
+
+![Beta独立体验首页](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/beta-second-guest.png)
+
+*第二轮从新临时身份开始，事务和待办均为零，首页明确显示独立体验及退出入口。*
 
 ### 2.4 有来源的建议与工具步骤
 
@@ -97,7 +101,7 @@ python scripts/run_beta_checks.py
 python scripts/render_beta_report.py
 ```
 
-模板检查不代替微信整包或手机验收。新模拟器采集尚未取得成功连接，随后桌面控制由用户停止，因此不写为已通过；此前Alpha手机反馈也不直接覆盖Beta改动。
+模板检查不代替手机验收。本轮恢复官方模拟器连接，使用独立本机HTTP/SQLite虚构数据完成8项检查，运行异常为0，采集10张真实Beta界面。检查覆盖核对、确认执行、勾选、通知变更、状态保留、最新字段问答、两轮独立身份及账户恢复，见[模拟器结果](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/simulator-results.json)。确认弹窗回调使用明确测试桩，不能代替本人点击确认的真机体验，也未验证正式微信登录或外部模型。此前连接失败记录保留；Alpha手机反馈不直接覆盖Beta改动。
 
 ## 四、发布会与两位同学体验
 

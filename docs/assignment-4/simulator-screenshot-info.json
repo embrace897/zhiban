@@ -1,0 +1,18 @@
+{
+  "result": "simulator-results.json",
+  "source": "official miniprogram-automator screenshot API",
+  "checked_at": "2026-12-12T22:07:20+08:00",
+  "scope": "DevTools only; fictional isolated records; showModal confirmation callback mocked",
+  "screenshots": {
+    "screenshots/beta-assistant.png": "b6cc06e48dfe05f86db66befed8e6c946fc4d306f97ff2ca8c26feae71c192e7",
+    "screenshots/beta-change-input.png": "45b232ad45562bd8860c0a4bf6ad44a6926c602b12a794e5d11ee47787d2e2a6",
+    "screenshots/beta-change-preview.png": "0b1eac453308e38abb39ad6fc31ef7a1629c511477bea9d7bf6b0c051a212e98",
+    "screenshots/beta-completed-task-retained.png": "7245848794316c6bbd67ee8abd4fb4aed0e2818bbb0c3153db48d6edd155f9ce",
+    "screenshots/beta-executed.png": "4f7d428edc70a7b042e3accc085a981bc75ae844b415252691de246cb3c7e4f4",
+    "screenshots/beta-home.png": "7890e7a3eddf437fb7e894d9e785c50fc5a6a46f6d88d1bfe0fde91e08802701",
+    "screenshots/beta-plan.png": "ba908ebc68acf54d7a911496ce213d7607b31ba9256d2e7db3ebb01a437cb1bd",
+    "screenshots/beta-review.png": "b65924d325877f58faa6d977d72f56cb157773e17a9b561993d05ba7251347f6",
+    "screenshots/beta-second-guest.png": "ba3ea58ac647bea07f03a23bf9a8609afb0058f16c18263f400d3ecaceec6965",
+    "screenshots/beta-tasks-after-change.png": "8947f070a249ae5ef49fea913275e928730eb7d21be4d330118d53ac3ce588fd"
+  }
+}
