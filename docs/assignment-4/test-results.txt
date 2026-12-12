@@ -28,6 +28,7 @@ test_guest_experience_client_state_and_stale_responses (test_miniprogram_flow.Mi
 test_lan_connection_configuration (test_miniprogram_flow.MiniProgramFlow.test_lan_connection_configuration) ... ok
 test_mini_program_dates_and_explicit_file_export (test_miniprogram_flow.MiniProgramFlow.test_mini_program_dates_and_explicit_file_export) ... ok
 test_native_page_js_with_real_http_database (test_miniprogram_flow.MiniProgramFlow.test_native_page_js_with_real_http_database) ... ok
+test_network_failures_and_malformed_responses (test_miniprogram_flow.MiniProgramFlow.test_network_failures_and_malformed_responses) ... ok
 test_rolling_demo_dates_and_change_samples (test_miniprogram_flow.MiniProgramFlow.test_rolling_demo_dates_and_change_samples) ... ok
 test_invalid_backup_and_existing_target_never_overwritten (test_operations.DatabaseOperations.test_invalid_backup_and_existing_target_never_overwritten) ... ok
 test_live_wal_backup_and_restore_revoke_sessions_preserve_tasks (test_operations.DatabaseOperations.test_live_wal_backup_and_restore_revoke_sessions_preserve_tasks) ... ok
@@ -50,7 +51,7 @@ test_short_empty_and_no_match_are_bounded (test_retrieval.PassageTests.test_shor
 test_knowledge_and_updated_notice_use_relevant_passages (test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 5.605s
+Ran 51 tests in 5.603s
 
 OK
 

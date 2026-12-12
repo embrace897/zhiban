@@ -13,6 +13,20 @@ function isExperience() {
   return !!(config.demo && saved && saved.connection === connectionStamp() &&
     saved.token === wx.getStorageSync("zhibanToken"));
 }
+function networkMessage(error, method) {
+  const detail = String((error && error.errMsg) || "").toLowerCase();
+  if (/url not in domain list|not in domain|合法域名/.test(detail))
+    return "请求域名未获微信配置许可，请联系管理员核对服务器域名。";
+  if (/ssl|certificate|cert_|tls/.test(detail))
+    return "服务器安全连接失败，请联系管理员检查HTTPS证书和有效期。";
+  if (/timeout|timed out/.test(detail))
+    return method === "GET"
+      ? "连接超时，请检查网络及后端是否运行，再重新连接。"
+      : "请求超时，操作结果尚未确认。请先刷新查看结果，避免重复提交。";
+  return config.demo
+    ? "无法连接服务。请确认后端已启动；手机联调请检查同一Wi-Fi、服务器地址及临时访问码。"
+    : "无法连接服务，请检查网络，稍后重试或联系管理员。";
+}
 function raw(path, method, data, token) {
   const endpoint = connection.requestEndpoint();
   return new Promise((resolve, reject) =>
@@ -20,20 +34,25 @@ function raw(path, method, data, token) {
       url: endpoint.baseUrl + path,
       method,
       data,
-      timeout: 65000,
+      timeout: /\/ask$/.test(path) ? 65000 : 15000,
       header: {
         "content-type": "application/json",
         Authorization: token ? "Bearer " + token : "",
         "X-Zhiban-Demo-Key": endpoint.key,
       },
-      success: (r) =>
-        r.statusCode >= 200 && r.statusCode < 300
-          ? resolve(r.data.data)
-          : reject({
-              status: r.statusCode,
-              message: r.data.error || "请求失败",
-            }),
-      fail: () => reject({ message: "无法连接服务，请检查网络和服务器地址" }),
+      success: (r) => {
+        const body = r.data;
+        const object = body && typeof body === "object" && !Array.isArray(body);
+        if (r.statusCode >= 200 && r.statusCode < 300) {
+          if (object && Object.prototype.hasOwnProperty.call(body, "data")) resolve(body.data);
+          else reject({ status: r.statusCode, message: "服务器响应格式异常，请联系管理员检查接口或代理配置。" });
+        } else reject({
+          status: r.statusCode,
+          message: object && typeof body.error === "string" && body.error
+            ? body.error : "服务请求失败（HTTP " + r.statusCode + "），请稍后重试或联系管理员。",
+        });
+      },
+      fail: (error) => reject({ message: networkMessage(error, method) }),
     }),
   );
 }

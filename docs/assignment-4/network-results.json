@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-12T17:38:34.597Z",
+  "status": "passed",
+  "checks": [
+    "real backend unavailable and recovery guidance",
+    "failure does not show empty fetched records",
+    "connection settings reachable",
+    "real backend start and retry restores homepage"
+  ],
+  "exception_count": 0,
+  "SDKVersion": "3.18.2",
+  "platform": "devtools",
+  "scope": "Official DevTools simulator; real refused TCP then isolated HTTP/SQLite; no network or confirmation mocks; not phone or real participants"
+}

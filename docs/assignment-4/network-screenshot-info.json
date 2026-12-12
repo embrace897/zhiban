@@ -1,0 +1,9 @@
+{
+  "source": "official miniprogram-automator screenshot API",
+  "result": "network-results.json",
+  "scope": "real local connection failure and isolated backend recovery; no phone acceptance",
+  "screenshots": {
+    "screenshots/network-restored.png": "0502ae6a5c27757d122ec473455976730f6afdca0c8a9b275228c60d82f6b015",
+    "screenshots/network-unavailable.png": "baa2e1bce2e76deecd193cc728a560ccf988bd957085388a4aadd721097b76f9"
+  }
+}

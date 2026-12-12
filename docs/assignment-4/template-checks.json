@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T14:06:14.540Z",
+  "checked_at": "2026-12-12T17:37:02.179Z",
   "tool": "miniprogram-compiler@0.2.3 (bundled WCC/WCSC)",
   "compiler_version": "v0.5vv_20200413_syb_scopedata",
   "wxml_files": 12,
@@ -188,7 +188,7 @@
     }
   ],
   "sha256": {
-    "wxml": "20b21f137156229e7e56d6d7598cab2eb8a891e1b1bd05c4e96365fee3cb7ab3",
+    "wxml": "c7edf723a10c98ef48eabf1ed73ed6ae6ee9e8482551b112e8d998356fbacdbc",
     "wxss": "4e05a8e3130b801ba209cf526c96ed411c1145c40720ecdcfeb18af92b5738cc"
   },
   "scope": "Template compilation and virtual-node rendering only. Not current DevTools, full package, device, WeChat login or production validation."

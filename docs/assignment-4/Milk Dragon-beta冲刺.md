@@ -75,7 +75,19 @@ Alpha已经跑通通知核对、方案执行和补充通知调整。Beta面对�
 
 ## 三、关键模块自动化测试与截图
 
-本轮实际执行50项逻辑/集成测试、12页源码检查、12份WXML和13份WXSS编译、36组模板渲染断言。50项是逻辑和集成合计，不全部称为单元测试。
+### 12月13日：连接故障与恢复
+
+开发工具中后端未启动时，原界面只给出笼统的连接失败；首页零条统计还可能让体验者误以为已经加载成功。本轮将普通请求等待上限调整为15秒，助手问答保留65秒，区分网络不可达、超时、域名许可与HTTPS证书错误；不输出底层错误中可能夹带的地址或凭据。写入超时提示先刷新核对结果，不自动重试写入。
+
+代理返回HTML、空内容或非约定JSON时，也会明确拒绝响应，避免访问空对象或将undefined当作成功数据。首页错误区域提供连接设置入口，连接失败时隐藏零条统计和空事务说明。
+
+![后端不可用时的恢复指引](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/network-unavailable.png)
+
+![启动隔离后端并重连后的首页](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/network-restored.png)
+
+以上两图来自官方模拟器：先实际访问未启动的本机测试端口，再启动独立虚构数据库服务，点击“重新连接”恢复。4项检查通过，0运行异常，没有模拟网络回调；见[实际结果](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/network-results.json)。它不代替手机或正式HTTPS验收。基础库配置已对齐，CLI临时环境仍报告3.18.2，灰度提示尚未宣称消失，见[开发工具排查](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/开发工具警告排查.md)。
+
+本轮实际执行51项逻辑/集成测试、12页源码检查、12份WXML和13份WXSS编译、36组模板渲染断言。51项是逻辑和集成合计，不全部称为单元测试。
 
 | 关键模块 | 测试断言 | 测试文件 |
 |---|---|---|

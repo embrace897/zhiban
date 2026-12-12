@@ -1,9 +1,9 @@
 {
   "source": "test-report.html",
   "data_source": "test-report.json",
-  "checked_at": "2026-12-12T22:06:14+08:00",
-  "tests_run": 50,
-  "passed": 50,
+  "checked_at": "2026-12-13T01:37:02+08:00",
+  "tests_run": 51,
+  "passed": 51,
   "renderer": "Microsoft Edge headless; isolated local profile; local file only",
   "screenshot": "screenshots/test-report.png",
   "scope": "Screenshot of an actual rendered test report, not a fabricated terminal or phone screenshot"

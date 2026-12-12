@@ -8,10 +8,12 @@
 | [发布会流程与两位同学体验](发布会流程与两位同学体验.md) | 七分钟介绍、两轮体验步骤、应急与问答 |
 | [发布会PPT逐页文案](发布会PPT逐页文案.md) / [演示稿交付记录](发布会演示稿交付.md) | 10页可编辑云端演示稿已完成；公开分享、PPTX导出与实际彩排待完成 |
 | [协作记录与成员体会](协作记录与成员体会.md) | 实际交付记录、后续计划、每人不少于100字的填写区 |
-| [测试报告JSON](test-report.json) / [原始输出](test-results.txt) / [HTML报告](test-report.html) | 50项逻辑/集成、12页源码及36组模板断言通过 |
+| [测试报告JSON](test-report.json) / [原始输出](test-results.txt) / [HTML报告](test-report.html) | 51项逻辑/集成、12页源码及36组模板断言通过 |
 | [测试报告截图](screenshots/test-report.png) | 实际HTML报告的浏览器截图；来源见report-screenshot-info.json |
 | [源码摘要](source-sha256.json) | 对照本阶段实际源文件 |
 | [模拟器结果](simulator-results.json) / [状态](simulator-status.json) | 官方模拟器8项流程通过、0运行异常，10张真实Beta界面；确认弹窗使用测试桩，不等于手机与真人验收 |
+| [网络恢复模拟器结果](network-results.json) | 12月13日新增4项检查通过，真实连接失败与后端启动恢复，未模拟网络回调 |
+| [开发工具警告排查](开发工具警告排查.md) | 配置已对齐；CLI临时运行版本仍为3.18.2，不宣称灰度提示已消失 |
 
 ## 开发与复核
 

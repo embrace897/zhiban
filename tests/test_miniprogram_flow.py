@@ -9,6 +9,10 @@ from server.app import Service,make_handler
 
 
 class MiniProgramFlow(unittest.TestCase):
+    def test_network_failures_and_malformed_responses(self):
+        result=subprocess.run(['node','tests/miniprogram_network.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
     def test_capture_review_snapshot_and_duplicate_confirmation(self):
         result=subprocess.run(['node','tests/miniprogram_capture.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)

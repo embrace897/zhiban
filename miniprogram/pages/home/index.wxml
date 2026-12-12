@@ -21,9 +21,10 @@
     </view>
   </view>
   <view class="warn" wx:if="{{error}}"
-    >{{error}}<button class="secondary" bindtap="load">重新连接</button></view
+    >{{error}}<button class="secondary" bindtap="load">重新连接</button>
+    <button wx:if="{{allowConnection}}" class="secondary" bindtap="connection">检查联调连接设置</button></view
   >
-  <view class="summary"
+  <view class="summary" wx:if="{{!error}}"
     ><view class="metric"
       ><view class="number">{{total}}</view
       ><view class="muted">我的事务</view></view
@@ -46,7 +47,7 @@
     ><view class="strong">{{item.title}}</view
     ><view class="muted">截止 {{item.deadline}}</view></view
   >
-  <view class="empty" wx:if="{{!affairs.length}}"
+  <view class="empty" wx:if="{{!error&&!affairs.length}}"
     >还没有事务。录入一则真实通知，开始整理办理步骤。</view
   >
   <view class="card row" bindtap="messages"
