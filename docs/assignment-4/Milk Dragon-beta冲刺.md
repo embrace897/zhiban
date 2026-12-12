@@ -110,7 +110,7 @@ python scripts/render_beta_report.py
 | 第二位 | 从新身份重复关键步骤，并向助手提问 | 是否依赖口头指导，依据是否清楚 |
 | 体验后 | 提出一个不清楚的地方及一个想继续使用的理由 | 记录原话及问题，不预填满意率 |
 
-若仍用测试号或不能让任意微信扫码，两位同学可轮流使用已连通演示机，并明确说明，不能称作正式体验版。详见[发布会流程](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会流程与两位同学体验.md)与[PPT逐页内容稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会PPT逐页文案.md)。内容稿尚不是成品PPT。
+若仍用测试号或不能让任意微信扫码，两位同学可轮流使用已连通演示机，并明确说明，不能称作正式体验版。详见[发布会流程](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会流程与两位同学体验.md)与[PPT逐页内容稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会PPT逐页文案.md)。已制作10页可编辑云端演示稿，含七分钟讲者备注并逐页检查；公开共享、PPTX导出和现场彩排待完成，见[演示稿交付记录](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会演示稿交付.md)。
 
 ## 五、协作记录与后续安排
 
