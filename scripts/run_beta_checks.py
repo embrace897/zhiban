@@ -111,7 +111,8 @@ def main():
         public = subprocess.run(['git','show','HEAD:miniprogram/project.config.json'],cwd=ROOT,capture_output=True,check=True).stdout
         manifest['miniprogram/project.config.json'] = hashlib.sha256(public).hexdigest()
     except (FileNotFoundError,subprocess.CalledProcessError):
-        pass  # 解压的源码包没有.git；使用包内公开模板的摘要。
+        # 无法读取Git公开模板时，不把可能含本机AppID的配置当成发布基线。
+        manifest.pop('miniprogram/project.config.json', None)
     for name in ('package.json','package-lock.json','Dockerfile','compose.yaml'):
         manifest[name] = hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     (out/'source-sha256.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
