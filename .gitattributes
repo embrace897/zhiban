@@ -11,3 +11,5 @@
 /compose.yaml text eol=lf
 /.dockerignore text eol=lf
 /.gitignore text eol=lf
+
+/docs/assignment-4/** text eol=lf

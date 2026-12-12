@@ -48,6 +48,9 @@ global.wx = {
 };
 const root = path.join(__dirname, "../miniprogram");
 const config = require(path.join(root, "config"));
+const api = require(path.join(root, "utils/api"));
+const { campusTimestamp } = require(path.join(root, "utils/dates"));
+const campusDay = (value) => new Date(value+8*3600000).toISOString().slice(0,10);
 config.baseUrl = process.env.TEST_BASE_URL;
 function page(name) {
   const file = path.join(root, "pages", name, "index.js");
@@ -82,9 +85,10 @@ async function main() {
   await plan.onLoad({ id: nav.split("id=")[1] });
   const actionKey = plan.data.plan.payload.actions[0].key;
   const oldDigest = plan.data.plan.digest;
+  const editedDue = campusDay(Date.now()+86400000)+" 12:00";
   plan.editDate({
     currentTarget: { dataset: { key: actionKey } },
-    detail: { value: "2026-12-10 12:00" },
+    detail: { value: editedDue },
   });
   assert.equal(plan.data.dirty, true);
   await plan.saveDates();
@@ -96,7 +100,7 @@ async function main() {
   assert.equal(plan.data.result.replayed, true);
   const tasks = page("tasks");
   await tasks.load();
-  assert.ok(tasks.data.items.some((t) => t.due === "2026-12-10 12:00"));
+  assert.ok(tasks.data.items.some((t) => t.due === editedDue));
   await detail.plan();
   const stalePlan = page("plan");
   await stalePlan.onLoad({ id: nav.split("id=")[1] });
@@ -108,17 +112,18 @@ async function main() {
   assert.ok(nav.includes("/pages/detail/index?id=" + affairId));
   const change = page("change");
   await change.onLoad({ id: affairId });
+  const changedDeadline = campusDay(campusTimestamp(detail.data.a.deadline)+86400000)+" 18:00";
   change.setData({
-    source: "补充通知：截止改为2026-12-22，增加承诺书",
-    deadline: "2026-12-22 18:00",
-    materialsText: "报名表、项目说明书、承诺书",
+    source: "虚构补充通知：截止改为"+changedDeadline+"，增加承诺书",
+    deadline: changedDeadline,
+    materialsText: detail.data.a.materials.join("、")+"、承诺书",
   });
   await change.preview();
   const update = page("plan");
   await update.onLoad({ id: nav.split("id=")[1] });
   await update.execute();
   await detail.load();
-  assert.equal(detail.data.a.deadline, "2026-12-22 18:00");
+  assert.equal(detail.data.a.deadline, changedDeadline);
   assert.equal(detail.data.a.tasks.length, 6);
   const freshPlan = page("plan");
   await freshPlan.onLoad({ id: update.data.plan.id });
@@ -148,8 +153,49 @@ async function main() {
   assert.equal(messages.data.items.length, 2);
   await messages.read(event(messages.data.items[0].id));
   assert.equal(messages.data.items[0].is_read, 1);
+
+  const mainToken = store.get("zhibanToken");
+  await home.startExperience();
+  assert.equal(api.isExperience(), true);
+  assert.equal((await api.request("/api/affairs")).length, 0);
+  const guestCapture = page("capture");
+  guestCapture.onLoad({ experience: "1" });
+  assert.ok(guestCapture.data.source.includes("虚构体验"));
+  await guestCapture.parse();
+  await guestCapture.save();
+  const guestId = nav.split("id=")[1];
+  const guestDetail = page("detail");
+  guestDetail.onLoad({ id: guestId });
+  await guestDetail.load();
+  await guestDetail.plan();
+  const guestPlan = page("plan");
+  await guestPlan.onLoad({ id: nav.split("id=")[1] });
+  await guestPlan.execute();
+  const guestTasks = page("tasks");
+  await guestTasks.load();
+  const doneId = guestTasks.data.items[0].id;
+  await guestTasks.toggle(event(doneId));
+  const guestChange = page("change");
+  await guestChange.onLoad({ id: guestId });
+  assert.equal(guestChange.data.canSample, true);
+  guestChange.sampleChange();
+  await guestChange.preview();
+  const guestUpdate = page("plan");
+  await guestUpdate.onLoad({ id: nav.split("id=")[1] });
+  await guestUpdate.execute();
+  await guestTasks.load();
+  assert.equal(guestTasks.data.items.length, 6);
+  assert.equal(guestTasks.data.items.find((t) => t.id === doneId).done, 1);
+  await home.stopExperience();
+  assert.equal(store.get("zhibanToken"), mainToken);
+  assert.equal(home.data.total, 1);
+  await home.startExperience();
+  assert.equal((await api.request("/api/affairs")).length, 0);
+  await assert.rejects(api.request("/api/affairs/"+guestId), (e) => e.status === 404);
+  await home.stopExperience();
+  assert.equal(home.data.total, 1);
   console.log(
-    "PASS: native page JS → real HTTP → SQLite: capture, plan, replay, tasks, change, memory, assistant, home, messages",
+    "PASS: native page JS → real HTTP → SQLite: capture, plan, replay, tasks, change, memory, assistant, home, messages, two isolated guest experiences and owner restoration",
   );
 }
 main().catch((e) => {

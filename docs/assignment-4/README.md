@@ -1,0 +1,35 @@
+# 第四次团队作业：Beta冲刺
+
+发布会日期：**2026-12-21**（用户确认，具体时段与博客提交时间以课程通知为准）。本轮交付是v0.2.0-beta.1阶段版本，不是全部课程验收的最终版本。
+
+| 材料 | 状态 |
+|---|---|
+| [Milk Dragon-beta冲刺](Milk%20Dragon-beta冲刺.md) | 问题、探索、实现、特色与测试；个人体会和真实协作材料待本人补充 |
+| [发布会流程与两位同学体验](发布会流程与两位同学体验.md) | 七分钟介绍、两轮体验步骤、应急与问答 |
+| [发布会PPT逐页文案](发布会PPT逐页文案.md) | 幻灯片内容稿；尚不是成品PPTX |
+| [协作记录与成员体会](协作记录与成员体会.md) | 实际交付记录、后续计划、每人不少于100字的填写区 |
+| [测试报告JSON](test-report.json) / [原始输出](test-results.txt) / [HTML报告](test-report.html) | 50项逻辑/集成、12页源码及36组模板断言通过 |
+| [测试报告截图](screenshots/test-report.png) | 实际HTML报告的浏览器截图；来源见report-screenshot-info.json |
+| [源码摘要](source-sha256.json) | 对照本阶段实际源文件 |
+| [模拟器状态](simulator-status.json) | 新界面截图未完成，保留连接失败及用户停止桌面控制的边界 |
+
+## 开发与复核
+
+```powershell
+npm ci --ignore-scripts
+python scripts/run_beta_checks.py
+python scripts/render_beta_report.py
+python -m server.app
+```
+
+截图命令需要本机已安装Edge，也可用--browser指定兼容Chromium浏览器。截图对象为实际测试报告页面，不是伪造终端图片。
+
+可选官方模拟器验证：在仓库外安装miniprogram-automator，启动独立本机demo API至8791端口，用官方cli auto启用9420端口，再设置ZHIBAN_AUTOMATOR_MODULE运行scripts/check_beta_simulator.js。脚本暂存并恢复模拟器原连接和会话，只使用虚构数据库；确认框回调为测试桩。没有成功的simulator-results.json就不声称该轮模拟器通过。
+
+## 发布前仍需完成
+
+- 五位成员各自确认不少于100字的体会，补本人提交、评审、测试和会议记录。
+- Beta手机、多机型、新界面截图和两名真实同学试用记录。
+- 将PPT内容稿制作成实际幻灯片并彩排，不能把Markdown算作PPT成品。
+- 取得资源后验证正式微信登录、HTTPS和真实模型。
+- 队长发布Beta博客并提交课程平台；仓库文件不等于博客已发表。

@@ -8,7 +8,8 @@
     data-field="source"
     bindinput="input"
     placeholder="粘贴通知，保留截止、材料等原文"
-  /><button class="secondary" bindtap="sample">填入演示通知</button
+    disabled="{{busy&&parsed}}"
+  /><button class="secondary" bindtap="sample" disabled="{{busy}}">填入演示通知</button
   ><button bindtap="parse" loading="{{busy}}" disabled="{{busy}}">
     辅助提取 / 重新提取
   </button>
@@ -21,24 +22,28 @@
       data-field="title"
       bindinput="input"
       maxlength="100"
+      disabled="{{busy}}"
     /><view class="label">截止时间（校园本地时间）</view
     ><input
       value="{{deadline}}"
       data-field="deadline"
       bindinput="input"
       placeholder="2026-12-20 18:00"
+      disabled="{{busy}}"
     /><view class="label">地点或平台</view
     ><input
       value="{{location}}"
       data-field="location"
       bindinput="input"
       maxlength="300"
+      disabled="{{busy}}"
     /><view class="label">材料（用顿号分隔）</view
     ><textarea
       value="{{materialsText}}"
       data-field="materialsText"
       bindinput="input"
       maxlength="6000"
+      disabled="{{busy}}"
     /><button bindtap="save" disabled="{{busy}}">已核对，创建事务</button></view
   >
 </view>

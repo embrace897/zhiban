@@ -1,5 +1,6 @@
 const api = require("../../utils/api");
 const config = require("../../config");
+const connection = require("../../utils/connection");
 Page({
   data: {
     affairs: [],
@@ -7,16 +8,25 @@ Page({
     total: 0,
     error: "",
     allowConnection: !!config.demo,
+    experience: false,
+    busyExperience: false,
   },
   onShow() {
     this.load();
   },
   async load() {
+    const experience = api.isExperience();
+    const token = wx.getStorageSync("zhibanToken");
+    const origin = JSON.stringify(connection.current());
+    const current = () => experience === api.isExperience() && origin === JSON.stringify(connection.current()) &&
+      (!token || token === wx.getStorageSync("zhibanToken"));
+    this.setData({ experience });
     try {
       const [a, t] = await Promise.all([
         api.request("/api/affairs"),
         api.request("/api/tasks"),
       ]);
+      if (!current()) return;
       this.setData({
         affairs: a.slice(0, 3),
         pending: t.filter((x) => !x.done).length,
@@ -24,8 +34,32 @@ Page({
         error: "",
       });
     } catch (e) {
+      if (!current()) return;
       this.setData({ error: e.message });
     }
+  },
+  async startExperience() {
+    if (this.data.busyExperience) return;
+    this.setData({ busyExperience: true });
+    try {
+      if (!(await api.confirm("将使用独立的虚构体验身份，不显示你的原账户事务。退出体验后可返回原账户；不会向校外提交。"))) return;
+      await api.beginExperience();
+      this.setData({ experience: true, affairs: [], total: 0, pending: 0 });
+      wx.navigateTo({ url: "/pages/capture/index?experience=1" });
+    } catch (e) { api.error(e); }
+    finally { this.setData({ busyExperience: false }); }
+  },
+  async stopExperience() {
+    if (this.data.busyExperience) return;
+    this.setData({ busyExperience: true });
+    try {
+      const result = await api.endExperience();
+      this.setData({ affairs: [], total: 0, pending: 0, experience: false });
+      await this.load();
+      wx.showToast({ title: "已返回原账户", icon: "none" });
+      if (result && !result.revoked) api.error({message:"已返回原账户；网络异常，体验会话未能立即注销，将按短期有效期自动失效。"});
+    } catch (e) { api.error(e); }
+    finally { this.setData({ busyExperience: false }); }
   },
   capture() {
     wx.navigateTo({ url: "/pages/capture/index" });

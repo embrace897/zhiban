@@ -34,10 +34,12 @@ function save(baseUrl, key) {
     };
   wx.setStorageSync(storageKey, { baseUrl, key });
   wx.removeStorageSync("zhibanToken");
+  wx.removeStorageSync("zhibanExperience");
 }
 function reset() {
   wx.removeStorageSync(storageKey);
   wx.removeStorageSync("zhibanToken");
+  wx.removeStorageSync("zhibanExperience");
 }
 function requestEndpoint(){
   const endpoint=current();

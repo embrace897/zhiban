@@ -23,7 +23,7 @@ from .planning import build_actions, due_datetime, campus_now, CAMPUS_TZ
 from .calendar_export import export_tasks
 from .rate_limit import RateLimiter
 
-VERSION = '0.1.0-alpha.5'
+VERSION = '0.2.0-beta.1'
 
 
 def now():
@@ -142,7 +142,8 @@ class Service:
         require(row is not None, '记录不存在或无权访问', 404)
         return dict(row)
 
-    def login(self, data):
+    def login(self, data, *, guest=False):
+        require(not guest or self.mode in ('demo', 'lan-demo'), '正式环境不提供演示身份', 404)
         if self.mode in ('demo', 'lan-demo'):
             # 每次新登录创建隔离身份；令牌由小程序持久保存。禁止公开暴露此模式。
             uid = 'demo_' + ident()
@@ -161,14 +162,17 @@ class Service:
             except Exception:
                 raise ApiError(503, '微信登录服务暂不可用')
         role = 'admin' if uid in os.getenv('ZHIBAN_ADMIN_OPENIDS', '').split(',') else 'student'
-        if self.mode == 'demo' and os.getenv('ZHIBAN_DEMO_ADMIN') == '1':
+        if self.mode == 'demo' and os.getenv('ZHIBAN_DEMO_ADMIN') == '1' and not guest:
             role = 'admin'
+        if guest:
+            role = 'student'
+        ttl = min(7200, max(1, int(self.lan_expires-time.time()))) if guest and self.mode == 'lan-demo' else (7200 if guest else 86400*7)
         token = secrets.token_urlsafe(32)
         with self.transaction() as db:
             db.execute('INSERT INTO users VALUES(?,?) ON CONFLICT(id) DO UPDATE SET role=excluded.role', (uid, role))
             db.execute('DELETE FROM sessions WHERE expires<?', (int(time.time()),))
-            db.execute('INSERT INTO sessions VALUES(?,?,?)', (sha256(token.encode()).hexdigest(), uid, int(time.time()) + 86400*7))
-        return {'token': token, 'role': role, 'mode': self.mode, 'expires_in': 86400*7}
+            db.execute('INSERT INTO sessions VALUES(?,?,?)', (sha256(token.encode()).hexdigest(), uid, int(time.time()) + ttl))
+        return {'token': token, 'role': role, 'mode': self.mode, 'expires_in': ttl}
 
     def authenticate(self, token):
         with self.connect() as db:
@@ -195,6 +199,10 @@ class Service:
             with self.transaction() as db:
                 db.execute('DELETE FROM sessions WHERE token_hash=?', (sha256(token.encode()).hexdigest(),))
             return {'ok': True}
+        if method == 'POST' and path == '/api/demo/experience':
+            require(self.mode in ('demo', 'lan-demo'), '正式环境不提供演示身份', 404)
+            require(data.get('confirmed') is True, '请确认使用独立的虚构体验身份')
+            return dict(self.login({}, guest=True), experience=True)
         if method == 'POST' and path == '/api/parse':
             return extract(text(data, 'source', 16000))
         # 模型网络调用放在数据库写事务之外。

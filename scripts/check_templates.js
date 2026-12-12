@@ -102,7 +102,7 @@ const result = {
 };
 const data = {
  connection:{baseUrl:"http://192.168.1.2:8788",key:"fixture-key-only",busy:false,status:"尚未连接"},
-  home: { affairs: [affair], pending: 1, total: 1, error: "" },
+  home: { affairs: [affair], pending: 1, total: 1, error: "", allowConnection: true, experience: false, busyExperience: false },
   affairs: { items: [affair], error: "" },
   tasks: { items: [task], error: "" },
   assistant: {
@@ -226,6 +226,9 @@ for (const pagePath of app.pages) {
   render(name, "populated", data[name], []);
 }
 render("home", "populated-assertions", data.home, [affair.title]);
+render("home", "guest-entry", data.home, ["先用虚构样例体验", "核对通知", "跟进变化"], ["退出体验，返回原账户"]);
+render("home", "active-guest", {...data.home, experience:true}, ["独立体验身份", "退出体验，返回原账户"], ["先用虚构样例体验"]);
+render("change", "guest-change-sample", {...data.change, canSample:true}, ["填入补充通知样例", "新增承诺书"]);
 render("capture", "review-fields", data.capture, ["标题", "材料"]);
 render(
   "tasks",
@@ -286,7 +289,7 @@ const report = {
     "Template compilation and virtual-node rendering only. Not current DevTools, full package, device, WeChat login or production validation.",
 };
 fs.writeFileSync(
-  path.join(__dirname, "../docs/assignment-3/template-checks.json"),
+  process.env.ZHIBAN_CHECK_OUTPUT || path.join(__dirname, "../docs/assignment-3/template-checks.json"),
   JSON.stringify(report, null, 2) + "\n",
 );
 console.log(

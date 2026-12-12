@@ -1,0 +1,5 @@
+{
+  "at": "2026-12-12T02:28:57.458Z",
+  "error": "Error: Failed connecting to ws://127.0.0.1:9420, check if target project window is opened with automation enabled",
+  "steps": []
+}

@@ -1,4 +1,5 @@
 const api = require("../../utils/api");
+const demo = require("../../utils/demo");
 Page({
   data: {
     source: "",
@@ -9,23 +10,37 @@ Page({
     parsed: false,
     busy: false,
   },
+  onLoad(o) {
+    if (o && o.experience === "1" && api.isExperience()) this.sample();
+  },
   input(e) {
-    this.setData({ [e.currentTarget.dataset.field]: e.detail.value });
+    const field = e.currentTarget.dataset.field;
+    if (field === "source" && e.detail.value !== this.data.source) {
+      this.sourceRevision = (this.sourceRevision || 0) + 1;
+      this.setData({ source: e.detail.value, parsed: false });
+    } else this.setData({ [field]: e.detail.value });
   },
   sample() {
+    if (this.data.busy) return;
+    this.sourceRevision = (this.sourceRevision || 0) + 1;
     this.setData({
-      source:
-        "校园创新竞赛报名通知（演示）\n截止时间：2026-12-20 18:00\n提交平台：学院教学平台\n材料：报名表、项目说明书\n请参赛学生核对参赛资格后自行提交。",
+      source: demo.notice(),
       parsed: false,
     });
   },
   async parse() {
     if (this.data.busy) return;
+    const source = this.data.source;
+    const revision = this.sourceRevision || 0;
     this.setData({ busy: true });
     try {
       const p = await api.request("/api/parse", "POST", {
-        source: this.data.source,
+        source,
       });
+      if (source !== this.data.source || revision !== (this.sourceRevision || 0)) {
+        wx.showToast({ title: "通知已修改，请重新提取", icon: "none" });
+        return;
+      }
       this.setData({
         ...p,
         materialsText: p.materials.join("、"),
@@ -38,16 +53,12 @@ Page({
     }
   },
   async save() {
-    if (
-      this.data.busy ||
-      !(await api.confirm(
-        "我已核对原文中的标题、截止时间、地点和全部材料；未识别内容已补全。",
-      ))
-    )
+    if (this.data.busy) return;
+    if (!this.data.parsed) {
+      api.error({ message: "请先提取并核对当前通知，修改原文后需重新提取。" });
       return;
-    this.setData({ busy: true });
-    try {
-      const a = await api.request("/api/affairs", "POST", {
+    }
+    const reviewed = {
         source: this.data.source,
         title: this.data.title,
         deadline: this.data.deadline,
@@ -57,7 +68,12 @@ Page({
           .map((x) => x.trim())
           .filter(Boolean),
         reviewed: true,
-      });
+      };
+    // 先占用提交状态，避免确认框尚未返回时重复点击创建两份事务。
+    this.setData({ busy: true });
+    try {
+      if (!(await api.confirm("我已核对原文中的标题、截止时间、地点和全部材料；未识别内容已补全。"))) return;
+      const a = await api.request("/api/affairs", "POST", reviewed);
       wx.redirectTo({ url: "/pages/detail/index?id=" + a.id });
     } catch (e) {
       api.error(e);

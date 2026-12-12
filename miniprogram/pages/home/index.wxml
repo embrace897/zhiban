@@ -5,6 +5,21 @@
     ><view class="subtitle">从一则通知开始，找到下一步。</view
     ><button bindtap="capture">＋ 录入一则通知</button></view
   >
+  <view class="onboarding">
+    <view class="tag">从通知到行动</view>
+    <view class="guide-steps">
+      <view><text class="step-number">1</text>核对通知</view>
+      <view><text class="step-number">2</text>确认执行</view>
+      <view><text class="step-number">3</text>跟进变化</view>
+    </view>
+    <view class="muted small">通知修改时，先看影响再调整；已经完成的任务会保留。</view>
+    <button wx:if="{{allowConnection&&!experience}}" class="secondary" bindtap="startExperience" loading="{{busyExperience}}" disabled="{{busyExperience}}">先用虚构样例体验 →</button>
+    <view wx:if="{{experience}}" class="experience-banner">
+      <view class="strong">正在使用独立体验身份</view>
+      <view class="small">仅处理虚构样例。下一位同学体验前请先退出，再重新开始。</view>
+      <button class="secondary" bindtap="stopExperience" loading="{{busyExperience}}" disabled="{{busyExperience}}">退出体验，返回原账户</button>
+    </view>
+  </view>
   <view class="warn" wx:if="{{error}}"
     >{{error}}<button class="secondary" bindtap="load">重新连接</button></view
   >

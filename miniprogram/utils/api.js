@@ -2,6 +2,17 @@ const config = require("../config");
 const connection = require("./connection");
 let pendingLogin = null;
 let pendingConnection = "";
+let changingExperience = false;
+const experienceKey = "zhibanExperience";
+function connectionStamp() {
+  const e = connection.current();
+  return e.baseUrl + "|" + e.key;
+}
+function isExperience() {
+  const saved = wx.getStorageSync(experienceKey);
+  return !!(config.demo && saved && saved.connection === connectionStamp() &&
+    saved.token === wx.getStorageSync("zhibanToken"));
+}
 function raw(path, method, data, token) {
   const endpoint = connection.requestEndpoint();
   return new Promise((resolve, reject) =>
@@ -57,6 +68,15 @@ async function request(path, method = "GET", data = {}) {
     return await raw(path, method, data, token);
   } catch (e) {
     if (e.status === 401) {
+      const saved = wx.getStorageSync(experienceKey);
+      if (config.demo && saved && saved.token === token && saved.connection === connectionStamp() &&
+          wx.getStorageSync("zhibanToken") === token) {
+        if (saved.previousToken) wx.setStorageSync("zhibanToken", saved.previousToken);
+        else wx.removeStorageSync("zhibanToken");
+        wx.removeStorageSync(experienceKey);
+        getApp().globalData.selectedAffair = "";
+        throw { status: 401, message: "体验已过期，已返回原账户，请刷新后重试" };
+      }
       // 并发旧请求的401不能清掉另一请求刚取得的新会话。
       if (wx.getStorageSync("zhibanToken") === token)
         wx.removeStorageSync("zhibanToken");
@@ -82,4 +102,38 @@ function confirm(content) {
     }),
   );
 }
-module.exports = { request, error, confirm };
+async function beginExperience() {
+  if (!config.demo) throw { message: "正式模式不提供临时演示身份" };
+  if (changingExperience || isExperience()) throw { message: "请先退出当前体验再邀请下一位同学" };
+  changingExperience = true;
+  const stamp = connectionStamp();
+  try {
+    const result = await request("/api/demo/experience", "POST", { confirmed: true });
+    if (stamp !== connectionStamp()) throw { message: "连接已切换，请重新开始体验" };
+    const previousToken = wx.getStorageSync("zhibanToken") || "";
+    wx.setStorageSync(experienceKey, { previousToken, token: result.token, connection: stamp });
+    wx.setStorageSync("zhibanToken", result.token);
+    getApp().globalData.selectedAffair = "";
+  } finally {
+    changingExperience = false;
+  }
+}
+async function endExperience() {
+  if (!isExperience()) return;
+  const saved = wx.getStorageSync(experienceKey);
+  let revoked = false;
+  try {
+    await raw("/api/logout", "POST", {}, saved.token);
+    revoked = true;
+  } catch (_) {
+    // 即使离线也能返回原身份；失败的服务端注销由短期会话到期兜底。
+  }
+  if (saved.connection === connectionStamp() && wx.getStorageSync("zhibanToken") === saved.token) {
+    if (saved.previousToken) wx.setStorageSync("zhibanToken", saved.previousToken);
+    else wx.removeStorageSync("zhibanToken");
+    wx.removeStorageSync(experienceKey);
+    getApp().globalData.selectedAffair = "";
+  }
+  return { revoked };
+}
+module.exports = { request, error, confirm, beginExperience, endExperience, isExperience };

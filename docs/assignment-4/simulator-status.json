@@ -1,0 +1,9 @@
+{
+  "status": "not_completed",
+  "reason": "Official simulator automation endpoint not connected; subsequent desktop control stopped by user.",
+  "new_beta_screenshots": false,
+  "phone_verified": false,
+  "real_participants_verified": false,
+  "previous_evidence": "Alpha.4 screenshots remain historical; not reclassified as Beta validation",
+  "retry_script": "scripts/check_beta_simulator.js"
+}
