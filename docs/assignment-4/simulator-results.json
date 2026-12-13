@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T14:07:20.200Z",
+  "checked_at": "2026-12-13T07:02:24.315Z",
   "status": "passed",
   "steps": [
     {
@@ -39,7 +39,7 @@
   "environment": {
     "platform": "devtools",
     "model": "iPhone 12/13 (Pro)",
-    "SDKVersion": "3.18.2",
+    "SDKVersion": "3.18.1",
     "screenWidth": 390,
     "screenHeight": 844
   },

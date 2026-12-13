@@ -49,7 +49,7 @@ Alpha已经跑通通知核对、方案执行和补充通知调整。Beta面对�
 
 ![Beta通知变更差异与影响](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/beta-change-preview.png)
 
-*图1：2026-12-12官方微信开发者工具采集的Beta实际模拟器截图，展示截止、平台和材料变化，以及已完成任务的保留说明。补充字段仍需人工核对，不宣称任意文本语义差异识别已经实现。*
+*图1：2026-12-13在3.18.1非灰度基础库下重新采集的Beta.2实际模拟器截图，展示截止、平台和材料变化，以及已完成任务的保留说明。补充字段仍需人工核对，不宣称任意文本语义差异识别已经实现。*
 
 ![Beta已完成任务状态保留](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/beta-completed-task-retained.png)
 
@@ -85,7 +85,7 @@ Alpha已经跑通通知核对、方案执行和补充通知调整。Beta面对�
 
 ![启动隔离后端并重连后的首页](https://raw.githubusercontent.com/embrace897/zhiban/main/docs/assignment-4/screenshots/network-restored.png)
 
-以上两图来自官方模拟器：先实际访问未启动的本机测试端口，再启动独立虚构数据库服务，点击“重新连接”恢复。4项检查通过，0运行异常，没有模拟网络回调；见[实际结果](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/network-results.json)。它不代替手机或正式HTTPS验收。基础库配置已对齐，CLI临时环境仍报告3.18.2，灰度提示尚未宣称消失，见[开发工具排查](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/开发工具警告排查.md)。
+以上两图来自官方模拟器：先实际访问未启动的本机测试端口，再启动独立虚构数据库服务，点击“重新连接”恢复。4项检查通过，0运行异常，没有模拟网络回调；见[实际结果](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/network-results.json)。基础库已在普通工作区切换为非灰度3.18.1，实际SDKVersion核验与两组流程重跑均通过，见[开发工具排查](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/开发工具警告排查.md)。它不代替手机或正式HTTPS验收。
 
 本轮实际执行51项逻辑/集成测试、12页源码检查、12份WXML和13份WXSS编译、36组模板渲染断言。51项是逻辑和集成合计，不全部称为单元测试。
 

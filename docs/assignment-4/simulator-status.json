@@ -7,5 +7,7 @@
   "previous_evidence": "Earlier failure is retained in simulator-failure.json; Alpha.4 remains historical.",
   "result": "simulator-results.json",
   "scope": "DevTools simulator only; showModal confirmation callbacks mocked; no phone or real participant acceptance",
-  "retry_script": "scripts/check_beta_simulator.js"
+  "retry_script": "scripts/check_beta_simulator.js",
+  "SDKVersion": "3.18.1",
+  "checked_at": "2026-12-13T07:02:24.315Z"
 }

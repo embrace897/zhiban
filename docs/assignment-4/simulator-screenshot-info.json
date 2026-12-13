@@ -1,18 +1,18 @@
 {
-  "result": "simulator-results.json",
   "source": "official miniprogram-automator screenshot API",
-  "checked_at": "2026-12-12T22:07:20+08:00",
-  "scope": "DevTools only; fictional isolated records; showModal confirmation callback mocked",
+  "result": "simulator-results.json",
+  "checked_at": "2026-12-13T07:02:24.315Z",
+  "scope": "real WeChat DevTools simulator + isolated loopback HTTP/SQLite; showModal callbacks mocked; no phone, real participants, real WeChat login or external model validation",
   "screenshots": {
-    "screenshots/beta-assistant.png": "b6cc06e48dfe05f86db66befed8e6c946fc4d306f97ff2ca8c26feae71c192e7",
-    "screenshots/beta-change-input.png": "45b232ad45562bd8860c0a4bf6ad44a6926c602b12a794e5d11ee47787d2e2a6",
-    "screenshots/beta-change-preview.png": "0b1eac453308e38abb39ad6fc31ef7a1629c511477bea9d7bf6b0c051a212e98",
-    "screenshots/beta-completed-task-retained.png": "7245848794316c6bbd67ee8abd4fb4aed0e2818bbb0c3153db48d6edd155f9ce",
-    "screenshots/beta-executed.png": "4f7d428edc70a7b042e3accc085a981bc75ae844b415252691de246cb3c7e4f4",
-    "screenshots/beta-home.png": "7890e7a3eddf437fb7e894d9e785c50fc5a6a46f6d88d1bfe0fde91e08802701",
-    "screenshots/beta-plan.png": "ba908ebc68acf54d7a911496ce213d7607b31ba9256d2e7db3ebb01a437cb1bd",
-    "screenshots/beta-review.png": "b65924d325877f58faa6d977d72f56cb157773e17a9b561993d05ba7251347f6",
-    "screenshots/beta-second-guest.png": "ba3ea58ac647bea07f03a23bf9a8609afb0058f16c18263f400d3ecaceec6965",
-    "screenshots/beta-tasks-after-change.png": "8947f070a249ae5ef49fea913275e928730eb7d21be4d330118d53ac3ce588fd"
+    "screenshots/beta-assistant.png": "95c265a8ac1510c74fe5cc59ed596f7a0a90575f5eceb0571695e095a31ff82a",
+    "screenshots/beta-change-input.png": "8af77de6cb1a4820c2a03c6dccc2e86e07bf0983f4ced7990530e32e33ef10b9",
+    "screenshots/beta-change-preview.png": "0c14a3eacf2a384a0e77d48e11db0171451416a706d11afe87b9c211eac967ba",
+    "screenshots/beta-completed-task-retained.png": "e83568c2bb11b3961fec1ad03a855abf82d009db563ada7008c11703acd0da7a",
+    "screenshots/beta-executed.png": "8a5ba14c8ad0d27d73c383ddbb6e295fc0cd24c336c43871ac4a78dd54cd1d7c",
+    "screenshots/beta-home.png": "695b96e9a36993dda52a91d231936f01e7e9688cba05d68b1977eeee8d9d6aac",
+    "screenshots/beta-plan.png": "da14fa1c3db33fb14bd6a399cd8c222dc08520b1f99399817af66c844ab8cf95",
+    "screenshots/beta-review.png": "2622f65f035a6531d6aca4a7a4a8ccf4df1a0515872603e0a7170130b232a679",
+    "screenshots/beta-second-guest.png": "c6274f449db7ebf5885509cb66434d38abc76449f18e67ed73f5302687e74789",
+    "screenshots/beta-tasks-after-change.png": "09c728bd5514ac1a112da75e6b9099ad4f8ef3428f26154f0b2a1fa09c34ac66"
   }
 }

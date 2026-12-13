@@ -1,9 +1,10 @@
 {
   "source": "official miniprogram-automator screenshot API",
   "result": "network-results.json",
-  "scope": "real local connection failure and isolated backend recovery; no phone acceptance",
+  "checked_at": "2026-12-13T07:03:01.648Z",
+  "scope": "Official DevTools simulator; real refused TCP then isolated HTTP/SQLite; no network or confirmation mocks; not phone or real participants",
   "screenshots": {
-    "screenshots/network-restored.png": "0502ae6a5c27757d122ec473455976730f6afdca0c8a9b275228c60d82f6b015",
-    "screenshots/network-unavailable.png": "baa2e1bce2e76deecd193cc728a560ccf988bd957085388a4aadd721097b76f9"
+    "screenshots/network-restored.png": "ca47705d660db60f0368e433afc9ad7644be09ec78f58f2b3ca44ba736833272",
+    "screenshots/network-unavailable.png": "74dcaef76f97cc872f078b7eda33d90e6690793ac7012dc0bd84cda2c1d87184"
   }
 }
