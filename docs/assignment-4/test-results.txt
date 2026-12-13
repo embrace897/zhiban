@@ -19,6 +19,8 @@ test_http_gateway_requires_code_before_login (test_lan_demo.LanDemoTests.test_ht
 test_lan_access_code_expiry_and_account_isolation (test_lan_demo.LanDemoTests.test_lan_access_code_expiry_and_account_isolation) ... ok
 test_lan_key_is_required_and_never_an_admin_shortcut (test_lan_demo.LanDemoTests.test_lan_key_is_required_and_never_an_admin_shortcut) ... ok
 test_only_private_specific_host_is_allowed (test_lan_demo.LanDemoTests.test_only_private_specific_host_is_allowed) ... ok
+test_defaults_saved_port_and_invalid_public_target (test_local_demo.LocalDemoStartup.test_defaults_saved_port_and_invalid_public_target) ... ok
+test_health_checks_real_envelope_version_and_malformed_responses (test_local_demo.LocalDemoStartup.test_health_checks_real_envelope_version_and_malformed_responses) ... ok
 test_actual_stdio_initialize_discover_and_call_filter_sources (test_mcp.CampusMCP.test_actual_stdio_initialize_discover_and_call_filter_sources) ... ok
 test_normal_answer_records_real_mcp_trace_without_automatic_writes (test_mcp.CampusMCP.test_normal_answer_records_real_mcp_trace_without_automatic_writes) ... ok
 test_relevant_memories_scoped_and_tool_failure_falls_back (test_mcp.CampusMCP.test_relevant_memories_scoped_and_tool_failure_falls_back) ... ok
@@ -52,7 +54,7 @@ test_short_empty_and_no_match_are_bounded (test_retrieval.PassageTests.test_shor
 test_knowledge_and_updated_notice_use_relevant_passages (test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages) ... ok
 
 ----------------------------------------------------------------------
-Ran 52 tests in 5.514s
+Ran 54 tests in 6.400s
 
 OK
 
@@ -61,7 +63,7 @@ PASS: 12 pages, event handlers, 10 PNG icons, JS syntax and app configuration
 
 Exit code: 0
 $ node scripts/check_templates.js
-PASS: 12 WXML + 13 WXSS compiled; 40 virtual-node render cases
+PASS: 12 WXML + 13 WXSS compiled; 44 virtual-node render cases
 
 Exit code: 0
 $ D:\Python\python.exe -m compileall -q server scripts

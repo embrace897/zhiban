@@ -5,7 +5,11 @@
     ><view class="subtitle">从一则通知开始，找到下一步。</view
     ><button bindtap="capture">＋ 录入一则通知</button></view
   >
-  <view class="onboarding">
+  <view class="quick-entry" wx:if="{{!loading&&total&&!experience}}">
+    <button class="secondary inline" bindtap="guide">{{guideOpen?'收起使用指引':'使用指引'}}</button>
+    <button wx:if="{{allowConnection&&!guideOpen}}" class="secondary inline" bindtap="startExperience" disabled="{{busyExperience}}">先用虚构样例体验 →</button>
+  </view>
+  <view class="onboarding" wx:if="{{experience||(!loading&&(!total||guideOpen))}}">
     <view class="tag">从通知到行动</view>
     <view class="guide-steps">
       <view><text class="step-number">1</text>核对通知</view>
@@ -20,11 +24,12 @@
       <button class="secondary" bindtap="stopExperience" loading="{{busyExperience}}" disabled="{{busyExperience}}">退出体验，返回原账户</button>
     </view>
   </view>
+  <view class="card small muted" wx:if="{{loading}}">正在同步你的事务和待办…</view>
   <view class="warn" wx:if="{{error}}"
     >{{error}}<button class="secondary" bindtap="load">重新连接</button>
     <button wx:if="{{allowConnection}}" class="secondary" bindtap="connection">检查联调连接设置</button></view
   >
-  <view class="summary" wx:if="{{!error}}"
+  <view class="summary" wx:if="{{!error&&!loading}}"
     ><view class="metric" bindtap="all"
       ><view class="number">{{total}}</view
       ><view class="muted">我的事务</view></view
@@ -34,12 +39,21 @@
     ></view
   >
   <view class="row section"
+    wx:if="{{nextTask&&!error&&!loading}}"><text>下一件要办的事</text><text class="small link" bindtap="tasks">查看待办 →</text></view>
+  <view class="card next-task" wx:if="{{nextTask&&!error&&!loading}}" bindtap="tasks">
+    <view class="badge" wx:if="{{nextTask.overdue}}">已逾期，请先核实办理安排</view>
+    <view class="tag" wx:elif="{{nextTask.dueSoon}}">24小时内到期</view>
+    <view class="strong">{{nextTask.title}}</view><view class="small muted">{{nextTask.affair_title}}</view>
+    <view class="muted">截止 {{nextTask.due}}</view>
+  </view>
+  <view class="row section" wx:if="{{!loading}}"
     ><text>最近的事务</text
     ><text class="small link" bindtap="all">查看全部 →</text></view
   >
   <view
     class="card"
     wx:for="{{affairs}}"
+    wx:if="{{!loading}}"
     wx:key="id"
     data-id="{{item.id}}"
     bindtap="detail"
@@ -47,7 +61,7 @@
     ><view class="strong">{{item.title}}</view
     ><view class="muted">截止 {{item.deadline}}</view></view
   >
-  <view class="empty" wx:if="{{!error&&!affairs.length}}"
+  <view class="empty" wx:if="{{!loading&&!error&&!affairs.length}}"
     >还没有事务。录入一则真实通知，开始整理办理步骤。</view
   >
   <view class="card row" bindtap="messages"

@@ -1,0 +1,16 @@
+{
+  "source": "official miniprogram-automator screenshot API",
+  "results": [
+    "ux-simulator-results.json",
+    "home-results.json"
+  ],
+  "scope": "isolated fictional HTTP/SQLite; actual simulator only; not phone or real participants",
+  "screenshots": {
+    "screenshots/ux-answer-summary.png": "40536e34eb4655400c4d8595864739e5af65f3df2a9b80029872cfa96aedc38c",
+    "screenshots/ux-completed-filter.png": "24ae17f40d829d4db2a889e884dd1f3feb2d6eb8dd8d242cbf76bf027fae1c19",
+    "screenshots/ux-pending-filter.png": "0a322deb4fc400871b6052f6bf2e86fa0a40d57d15308c71d569ed58b2037869",
+    "screenshots/ux-question-suggestions.png": "ed615b550a890765b0e61286bfd9da16ae06d5cdbbc6048882a9b7f1ce13c6c3",
+    "screenshots/home-guide-expanded.png": "3609843b965f5b0887ef3d44a19cda00fbf663cd07cf7344483e642d417a17ae",
+    "screenshots/home-returning.png": "40ab6acb87ba215b925b41f1625373ef72224dce5f1b67e0edd54385d3d7d97a"
+  }
+}

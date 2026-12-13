@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-13T12:35:44.539Z",
+  "status": "passed",
+  "steps": [
+    {
+      "name": "真实首页与三步首次使用引导",
+      "passed": true
+    },
+    {
+      "name": "独立嘉宾身份、滚动样例与真实核对页面",
+      "passed": true
+    },
+    {
+      "name": "确认后实际创建五项任务及材料提纲",
+      "passed": true
+    },
+    {
+      "name": "待办筛选、完成计数与勾选后的列表即时更新",
+      "passed": true
+    },
+    {
+      "name": "原生待办控件勾选并写入数据库",
+      "passed": true
+    },
+    {
+      "name": "补充通知样例与执行前差异预览",
+      "passed": true
+    },
+    {
+      "name": "变更后六项任务，原已完成状态保留",
+      "passed": true
+    },
+    {
+      "name": "常用问题填入输入框，由用户继续编辑并确认发送",
+      "passed": true
+    },
+    {
+      "name": "真实问答、更新字段、MCP处理步骤与来源",
+      "passed": true
+    },
+    {
+      "name": "两次独立体验会话与原账户恢复（自动化，非真实同学试用）",
+      "passed": true
+    }
+  ],
+  "exception_count": 0,
+  "environment": {
+    "platform": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "SDKVersion": "3.18.1",
+    "screenWidth": 390,
+    "screenHeight": 844
+  },
+  "scope": "real WeChat DevTools simulator + isolated loopback HTTP/SQLite; showModal callbacks mocked; no phone, real participants, real WeChat login or external model validation"
+}

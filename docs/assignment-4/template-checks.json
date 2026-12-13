@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-13T07:34:42.105Z",
+  "checked_at": "2026-12-13T12:46:11.964Z",
   "tool": "miniprogram-compiler@0.2.3 (bundled WCC/WCSC)",
   "compiler_version": "v0.5vv_20200413_syb_scopedata",
   "wxml_files": 12,
   "wxss_files": 13,
-  "render_cases": 40,
+  "render_cases": 44,
   "cases": [
     {
       "page": "home",
@@ -138,7 +138,27 @@
     },
     {
       "page": "home",
+      "state": "returning-user-next-task",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "expanded-guide",
+      "passed": true
+    },
+    {
+      "page": "home",
       "state": "active-guest",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "loading",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "loading-guest-exit",
       "passed": true
     },
     {
@@ -208,8 +228,8 @@
     }
   ],
   "sha256": {
-    "wxml": "ed40b0588685d4822fd71c9460f8c0b046385dd5e404ab37be24f2a3465386ff",
-    "wxss": "b9c5c5ec4163d266d33301b240b4aa3acbf4caf5f355552b88f32f0422a1f30b"
+    "wxml": "9e47dd82b21d1a40bdad9417d9a5ab86c7102981eda68433a9818139129a0b77",
+    "wxss": "c31c4430abf2a38fa3bdb1d1617792781b5be6a15cc11119ea2ef6b1f4ff7f44"
   },
   "scope": "Template compilation and virtual-node rendering only. Not current DevTools, full package, device, WeChat login or production validation."
 }

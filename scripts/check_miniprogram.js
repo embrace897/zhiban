@@ -9,6 +9,7 @@ const project = JSON.parse(
   fs.readFileSync(path.join(root, "project.config.json")),
 );
 assert.equal(project.compileType, "miniprogram");
+assert.equal(app.lazyCodeLoading, "requiredComponents");
 let count = 0;
 for (const name of app.pages) {
   for (const ext of ["js", "json", "wxml", "wxss"])

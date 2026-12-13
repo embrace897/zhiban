@@ -20,6 +20,7 @@
     "backgroundColor": "#f5f8fc"
   },
   "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json",
   "tabBar": {
     "color": "#7a8799",

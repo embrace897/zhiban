@@ -4,6 +4,8 @@
   "private": true,
   "description": "知办小程序本机模板编译与验证工具；不参与微信上传",
   "scripts": {
+    "start:local": "python scripts/start_local_demo.py --background",
+    "start:local:saved": "python scripts/start_local_demo.py --saved-connection --background",
     "check": "node scripts/check_miniprogram.js",
     "check:templates": "node scripts/check_templates.js"
   },

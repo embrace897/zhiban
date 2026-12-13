@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-13T12:46:58.727Z",
+  "status": "passed",
+  "checks": [
+    "returning-user guide collapsed and pending task prioritized",
+    "priority task opens actual task list",
+    "guide can be expanded on demand",
+    "assistant quick question and revised answer layout"
+  ],
+  "exception_count": 0,
+  "SDKVersion": "3.18.1",
+  "scope": "Official simulator; fictional plan seeded through isolated HTTP/SQLite with explicit test confirmation; not phone or real users"
+}

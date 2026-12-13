@@ -1,4 +1,7 @@
 /* 全局视觉样式见 app.wxss */
+.quick-entry { display: flex; align-items: center; gap: 16rpx; margin: 20rpx 0; }
+.quick-entry button { margin: 0; }
+.next-task { border-left: 8rpx solid #16776f; }
 .onboarding { padding: 28rpx; background: #fff; border: 1rpx solid #d7e6e2; border-radius: 24rpx; margin: 24rpx 0; }
 .guide-steps { display: flex; justify-content: space-between; margin: 24rpx 0; font-size: 24rpx; color: #24433e; }
 .step-number { display: inline-block; width: 36rpx; height: 36rpx; line-height: 36rpx; text-align: center; border-radius: 50%; margin-right: 8rpx; background: #e5f2ee; color: #16776f; font-weight: 700; }

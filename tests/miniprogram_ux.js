@@ -48,6 +48,17 @@ async function main(){
   const selected=assistant.data.index;assistant.choose({detail:{value:"1"}});assert.equal(assistant.data.index,selected,"selection locked during answer");
   store.set("zhibanToken","guest");handler=async()=>[];await assistant.onShow();assert.equal(assistant.data.affairs.length,0);
   finishAnswer({answer:"private owner response"});await pending;assert.equal(assistant.data.reply,null,"owner answer never shown after identity switch");
+  const home=page("home");
+  handler=async url=>url.endsWith("/api/affairs")?[{id:"a",title:"Notice"}]:[
+    {id:"done",done:1,due:"2098-01-01"},{id:"later",done:0,due:"2099-02-01"},{id:"first",done:0,due:"2099-01-01"}];
+  await home.load();assert.equal(home.data.nextTask.id,"first");assert.equal(home.data.pending,2);
+  home.guide();assert.equal(home.data.guideOpen,true);
+  const oldReads=[];
+  handler=()=>new Promise(r=>oldReads.push(r));
+  const oldHome=home.load();assert.equal(home.data.loading,true);
+  handler=async()=>[];await home.load();
+  oldReads[0]([{id:"stale",title:"Old"}]);oldReads[1]([{id:"stale-task",done:0,due:"2099-01-01"}]);await oldHome;
+  assert.equal(home.data.total,0);assert.equal(home.data.nextTask,null);assert.equal(home.data.loading,false);
   console.log("PASS: clipboard intent/races, filters and counts, stale refresh, suggested questions, context retention and identity isolation");
 }
 main().catch(e=>{console.error(e);process.exit(1)});

@@ -44,7 +44,7 @@
     ><view class="card small" wx:for="{{reply.tool_trace}}" wx:key="name"
       ><view class="strong">{{item.name}}</view
       ><view class="muted">{{item.detail}}</view></view></view>
-    ><view class="section">参考来源</view
+    <view class="section">参考来源</view
     ><view class="card" wx:for="{{reply.sources}}" wx:key="id"
       ><view class="strong">{{item.title}}</view
       ><view class="muted small" wx:if="{{item.end_char}}"

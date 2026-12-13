@@ -199,8 +199,10 @@ function render(pageName, label, state, expected, absent = []) {
   const tree = renderer("pages/" + pageName + "/index.wxml")(state);
   assert.ok(tree && tree.tag === "wx-page", pageName + " render root");
   function flatten(node) {
-    if (typeof node === "string" || typeof node === "number")
+    if (typeof node === "string" || typeof node === "number") {
+      assert.notEqual(String(node).trim(), ">", pageName + "/" + label + " has dangling markup text");
       return String(node);
+    }
     return (node.children || []).map(flatten).join(" ");
   }
   const visible = flatten(tree);
@@ -227,8 +229,12 @@ for (const pagePath of app.pages) {
   render(name, "populated", data[name], []);
 }
 render("home", "populated-assertions", data.home, [affair.title]);
-render("home", "guest-entry", data.home, ["先用虚构样例体验", "核对通知", "跟进变化"], ["退出体验，返回原账户"]);
+render("home", "guest-entry", {...data.home,total:0}, ["先用虚构样例体验", "核对通知", "跟进变化"], ["退出体验，返回原账户"]);
+render("home", "returning-user-next-task", {...data.home,nextTask:{...task,overdue:false,dueSoon:true}}, ["下一件要办的事",task.title,"24小时内到期","使用指引"], ["核对通知","跟进变化"]);
+render("home", "expanded-guide", {...data.home,guideOpen:true}, ["收起使用指引","核对通知","跟进变化"]);
 render("home", "active-guest", {...data.home, experience:true}, ["独立体验身份", "退出体验，返回原账户"], ["先用虚构样例体验"]);
+render("home", "loading", {...data.home,loading:true,nextTask:task}, ["正在同步你的事务和待办"], ["下一件要办的事",affair.title,"我的事务"]);
+render("home", "loading-guest-exit", {...data.home,loading:true,experience:true}, ["退出体验，返回原账户"], ["我的事务"]);
 render("change", "guest-change-sample", {...data.change, canSample:true}, ["填入补充通知样例", "新增承诺书"]);
 render("capture", "review-fields", data.capture, ["标题", "材料"]);
 render(
