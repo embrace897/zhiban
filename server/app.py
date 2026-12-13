@@ -23,7 +23,7 @@ from .planning import build_actions, due_datetime, campus_now, CAMPUS_TZ
 from .calendar_export import export_tasks
 from .rate_limit import RateLimiter
 
-VERSION = '0.2.0-beta.1'
+VERSION = '0.2.0-beta.2'
 
 
 def now():
