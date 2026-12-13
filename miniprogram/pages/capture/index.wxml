@@ -1,6 +1,7 @@
 <view class="page">
   <view class="title">先把通知看清楚。</view
-  ><view class="muted">Alpha 支持粘贴文本。截图和 PDF 自动识别尚未接入。</view
+  ><view class="muted">粘贴老师或学院发布的通知文字，帮你整理截止、材料和办理要求。</view
+  ><view class="small muted">目前支持文字录入。图片或PDF请先复制其中的文字，并保留原通知供核对。</view
   ><view class="label">通知原文</view
   ><textarea
     maxlength="16000"
@@ -9,7 +10,8 @@
     bindinput="input"
     placeholder="粘贴通知，保留截止、材料等原文"
     disabled="{{busy&&parsed}}"
-  /><button class="secondary" bindtap="sample" disabled="{{busy}}">填入演示通知</button
+  /><button class="secondary" bindtap="paste" disabled="{{busy}}">粘贴通知文字</button
+  ><button class="secondary" bindtap="sample" disabled="{{busy}}">填入演示通知</button
   ><button bindtap="parse" loading="{{busy}}" disabled="{{busy}}">
     辅助提取 / 重新提取
   </button>
@@ -28,7 +30,7 @@
       value="{{deadline}}"
       data-field="deadline"
       bindinput="input"
-      placeholder="2026-12-20 18:00"
+      placeholder="格式：年-月-日 时:分"
       disabled="{{busy}}"
     /><view class="label">地点或平台</view
     ><input

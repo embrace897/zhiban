@@ -1,12 +1,19 @@
 <view class="page">
   <view class="eyebrow">ACTION LIST</view
   ><view class="title">把下一步，做完。</view
-  ><view class="muted">任务由本人确认的方案生成，点击圆圈切换状态。</view
+  ><view class="muted">先做临近截止的事，完成后点击圆圈打勾。</view
+  ><view class="card" wx:if="{{!error&&items.length}}"><view class="strong">还有 {{pending}} 项待办 · 已完成 {{completed}} 项</view><view class="small muted">完成状态会在通知调整后保留。</view></view
+  ><view class="task-filters">
+    <button class="inline {{filter==='all'?'':'secondary'}}" data-filter="all" bindtap="filter">全部</button>
+    <button class="inline {{filter==='pending'?'':'secondary'}}" data-filter="pending" bindtap="filter">待完成</button>
+    <button class="inline {{filter==='done'?'':'secondary'}}" data-filter="done" bindtap="filter">已完成</button>
+  </view>
+  <view class="muted small" wx:if="{{loading}}">正在更新待办…</view
   ><view class="warn" wx:if="{{error}}"
     >{{error}}<button bindtap="load">重试</button></view
   ><view
     class="card check"
-    wx:for="{{items}}"
+    wx:for="{{visibleItems}}"
     wx:key="id"
     data-id="{{item.id}}"
     bindtap="toggle"
@@ -20,7 +27,9 @@
         >{{item.done?'已完成':'待处理'}} · {{item.due}}</view
       ></view
     ></view
-  ><view class="empty" wx:if="{{!items.length}}"
-    >还没有待办。请先在事务中生成并确认办理方案。</view
+  ><view class="empty" wx:if="{{!loading&&!error&&!items.length}}"
+    >还没有待办。选择一件事务，确认办理计划后就会显示在这里。<button class="secondary" bindtap="affairs">去看看我的事务</button></view
+  >
+  <view class="empty" wx:if="{{!loading&&!error&&items.length&&!visibleItems.length}}">{{filter==='pending'?'当前待办都完成了，做得不错。':'还没有已完成的任务，完成一项后在这里查看。'}}</view
   >
 </view>

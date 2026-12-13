@@ -18,5 +18,5 @@
     ><view class="strong">{{item.title}}</view
     ><view class="muted">截止 {{item.deadline}}</view
     ><view class="small">{{item.location||'办理地点待核对'}} →</view></view
-  ><view class="empty" wx:if="{{!items.length}}">暂无事务</view>
+  ><view class="empty" wx:if="{{!error&&!items.length}}">还没有事务，点击“新建事务”，从一则通知开始。</view>
 </view>

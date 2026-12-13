@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-13T15:03:20+08:00",
+  "checked_at": "2026-12-13T15:34:42+08:00",
   "python": "3.14.6",
   "node": "v24.15.0",
-  "tests_run": 51,
-  "passed": 51,
+  "tests_run": 52,
+  "passed": 52,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
@@ -11,82 +11,82 @@
     {
       "id": "test_alpha.AlphaTests.test_change_is_preview_then_atomic_and_stale_rejected",
       "status": "passed",
-      "seconds": 0.078
+      "seconds": 0.07
     },
     {
       "id": "test_alpha.AlphaTests.test_complete_prevents_new_plans",
       "status": "passed",
-      "seconds": 0.084
+      "seconds": 0.076
     },
     {
       "id": "test_alpha.AlphaTests.test_confirmation_and_idempotent_concurrent_execution",
       "status": "passed",
-      "seconds": 0.112
+      "seconds": 0.084
     },
     {
       "id": "test_alpha.AlphaTests.test_http_contract_and_errors",
       "status": "passed",
-      "seconds": 0.595
+      "seconds": 0.565
     },
     {
       "id": "test_alpha.AlphaTests.test_knowledge_filters_and_admin_audit",
       "status": "passed",
-      "seconds": 0.2
+      "seconds": 0.168
     },
     {
       "id": "test_alpha.AlphaTests.test_memory_consent_delete_and_user_isolation",
       "status": "passed",
-      "seconds": 0.233
+      "seconds": 0.231
     },
     {
       "id": "test_alpha.AlphaTests.test_ownership_and_roles",
       "status": "passed",
-      "seconds": 0.048
+      "seconds": 0.038
     },
     {
       "id": "test_alpha.AlphaTests.test_parse_requires_human_review",
       "status": "passed",
-      "seconds": 0.041
+      "seconds": 0.035
     },
     {
       "id": "test_alpha.AlphaTests.test_persistence_and_expired_session",
       "status": "passed",
-      "seconds": 0.041
+      "seconds": 0.035
     },
     {
       "id": "test_demo_experience.GuestExperience.test_confirmation_required_and_production_entry_disabled",
       "status": "passed",
-      "seconds": 0.033
+      "seconds": 0.028
     },
     {
       "id": "test_demo_experience.GuestExperience.test_guest_logout_keeps_main_session_and_data",
       "status": "passed",
-      "seconds": 0.041
+      "seconds": 0.039
     },
     {
       "id": "test_demo_experience.GuestExperience.test_guest_session_expires_within_two_hours_and_lan_window",
       "status": "passed",
-      "seconds": 0.062
+      "seconds": 0.058
     },
     {
       "id": "test_demo_experience.GuestExperience.test_two_guests_are_independent_students_without_owner_records",
       "status": "passed",
-      "seconds": 0.06
+      "seconds": 0.055
     },
     {
       "id": "test_integrations.ExternalAdapters.test_model_adapter_over_actual_local_http",
       "status": "passed",
-      "seconds": 0.641
+      "seconds": 0.639
     },
     {
       "id": "test_integrations.ExternalAdapters.test_reused_model_client_answer_and_failure_fallback",
       "status": "passed",
-      "seconds": 0.232
+      "seconds": 0.201
     },
     {
       "id": "test_integrations.ExternalAdapters.test_wechat_error_does_not_issue_session",
       "status": "passed",
-      "seconds": 0.019
+      "seconds": 0.017
     },
     {
       "id": "test_integrations.ExternalAdapters.test_wechat_exchange_contract_without_real_credentials",
@@ -96,12 +96,12 @@
     {
       "id": "test_lan_demo.LanDemoTests.test_http_gateway_requires_code_before_login",
       "status": "passed",
-      "seconds": 0.534
+      "seconds": 0.535
     },
     {
       "id": "test_lan_demo.LanDemoTests.test_lan_access_code_expiry_and_account_isolation",
       "status": "passed",
-      "seconds": 0.053
+      "seconds": 0.048
     },
     {
       "id": "test_lan_demo.LanDemoTests.test_lan_key_is_required_and_never_an_admin_shortcut",
@@ -116,67 +116,72 @@
     {
       "id": "test_mcp.CampusMCP.test_actual_stdio_initialize_discover_and_call_filter_sources",
       "status": "passed",
-      "seconds": 0.183
+      "seconds": 0.167
     },
     {
       "id": "test_mcp.CampusMCP.test_normal_answer_records_real_mcp_trace_without_automatic_writes",
       "status": "passed",
-      "seconds": 0.134
+      "seconds": 0.124
     },
     {
       "id": "test_mcp.CampusMCP.test_relevant_memories_scoped_and_tool_failure_falls_back",
       "status": "passed",
-      "seconds": 0.066
+      "seconds": 0.062
     },
     {
       "id": "test_mcp.CampusMCP.test_unregistered_tools_and_calls_before_initialization_rejected",
       "status": "passed",
-      "seconds": 0.033
+      "seconds": 0.03
     },
     {
       "id": "test_miniprogram_flow.MiniProgramFlow.test_capture_review_snapshot_and_duplicate_confirmation",
       "status": "passed",
-      "seconds": 0.064
+      "seconds": 0.057
     },
     {
       "id": "test_miniprogram_flow.MiniProgramFlow.test_guest_experience_client_state_and_stale_responses",
       "status": "passed",
-      "seconds": 0.064
+      "seconds": 0.06
     },
     {
       "id": "test_miniprogram_flow.MiniProgramFlow.test_lan_connection_configuration",
       "status": "passed",
-      "seconds": 0.062
+      "seconds": 0.054
     },
     {
       "id": "test_miniprogram_flow.MiniProgramFlow.test_mini_program_dates_and_explicit_file_export",
       "status": "passed",
-      "seconds": 0.062
+      "seconds": 0.056
     },
     {
       "id": "test_miniprogram_flow.MiniProgramFlow.test_native_page_js_with_real_http_database",
       "status": "passed",
-      "seconds": 1.098
+      "seconds": 1.094
     },
     {
       "id": "test_miniprogram_flow.MiniProgramFlow.test_network_failures_and_malformed_responses",
       "status": "passed",
-      "seconds": 0.055
+      "seconds": 0.056
     },
     {
       "id": "test_miniprogram_flow.MiniProgramFlow.test_rolling_demo_dates_and_change_samples",
       "status": "passed",
-      "seconds": 0.068
+      "seconds": 0.069
+    },
+    {
+      "id": "test_miniprogram_flow.MiniProgramFlow.test_user_facing_clipboard_filters_and_assistant_context",
+      "status": "passed",
+      "seconds": 0.054
     },
     {
       "id": "test_operations.DatabaseOperations.test_invalid_backup_and_existing_target_never_overwritten",
       "status": "passed",
-      "seconds": 0.025
+      "seconds": 0.021
     },
     {
       "id": "test_operations.DatabaseOperations.test_live_wal_backup_and_restore_revoke_sessions_preserve_tasks",
       "status": "passed",
-      "seconds": 0.075
+      "seconds": 0.058
     },
     {
       "id": "test_operations.ProductionReadiness.test_https_rejects_placeholders_and_credentials",
@@ -186,42 +191,42 @@
     {
       "id": "test_operations.ProductionReadiness.test_matching_configuration_passes_only_configuration_scope",
       "status": "passed",
-      "seconds": 0.008
+      "seconds": 0.006
     },
     {
       "id": "test_operations.ProductionReadiness.test_missing_configuration_redacts_values_and_does_not_probe",
       "status": "passed",
-      "seconds": 0.006
+      "seconds": 0.005
     },
     {
       "id": "test_planning.PlanEditTests.test_bad_dates_and_unknown_tasks_are_atomic",
       "status": "passed",
-      "seconds": 0.063
+      "seconds": 0.054
     },
     {
       "id": "test_planning.PlanEditTests.test_calendar_requires_ownership_and_real_tasks",
       "status": "passed",
-      "seconds": 0.055
+      "seconds": 0.046
     },
     {
       "id": "test_planning.PlanEditTests.test_edit_updates_digest_without_creating_tasks",
       "status": "passed",
-      "seconds": 0.062
+      "seconds": 0.055
     },
     {
       "id": "test_planning.PlanEditTests.test_execution_history_stays_available_after_task_or_notice_changes",
       "status": "passed",
-      "seconds": 0.059
+      "seconds": 0.051
     },
     {
       "id": "test_planning.PlanEditTests.test_legacy_pending_plan_can_be_read_but_requires_regeneration",
       "status": "passed",
-      "seconds": 0.067
+      "seconds": 0.057
     },
     {
       "id": "test_planning.PlanEditTests.test_task_change_invalidates_pending_plan_but_noop_is_safe",
       "status": "passed",
-      "seconds": 0.07
+      "seconds": 0.061
     },
     {
       "id": "test_planning.SchedulingUnit.test_calendar_utf8_folding_escaping_and_timezone",
@@ -241,7 +246,7 @@
     {
       "id": "test_rate_limit.RateLimitTests.test_production_question_rate_limit_keeps_normal_reads_available",
       "status": "passed",
-      "seconds": 0.049
+      "seconds": 0.042
     },
     {
       "id": "test_rate_limit.RateLimitTests.test_window_expiry_capacity_and_independent_keys",
@@ -261,7 +266,7 @@
     {
       "id": "test_retrieval.RetrievalIntegration.test_knowledge_and_updated_notice_use_relevant_passages",
       "status": "passed",
-      "seconds": 0.252
+      "seconds": 0.212
     }
   ],
   "checks": [
@@ -278,6 +283,6 @@
       "exit_code": 0
     }
   ],
-  "template_cases": 36,
+  "template_cases": 40,
   "scope": "local unit/integration/template checks; no phone or real participant validation"
 }

@@ -2,12 +2,16 @@
   <view class="eyebrow">YOUR CAMPUS COPILOT</view
   ><view class="title">带着依据，继续提问。</view
   ><view class="muted">助手只提供建议，执行方案需要本人确认。</view
+  ><view class="muted small" wx:if="{{loading}}">正在读取你的事务…</view
+  ><view class="warn" wx:if="{{error}}">{{error}}</view
+  ><view class="empty" wx:if="{{!loading&&!error&&!affairs.length}}">先添加一则通知，助手才能结合具体要求回答。<button class="secondary" bindtap="capture">添加我的第一则通知</button></view
   ><view class="label">选择相关事务</view
   ><picker
     range="{{affairs}}"
     range-key="title"
     value="{{index}}"
     bindchange="choose"
+    disabled="{{busy||loading||!affairs.length}}"
     ><view class="card"
       >{{affairs.length?affairs[index].title:'请先录入一则通知'}} ▾</view
     ></picker
@@ -16,23 +20,30 @@
     bindinput="input"
     maxlength="1500"
     placeholder="例如：这次报名需要先准备哪些材料？"
-  /><button
+    disabled="{{busy||loading}}"
+  />
+  <view class="suggestions" wx:if="{{affairs.length}}">
+    <view class="small muted">不知道怎么问？选一个问题，再点击发送。</view>
+    <button wx:for="{{suggestions}}" wx:key="*this" class="secondary inline" data-question="{{item}}" bindtap="suggest" disabled="{{busy||loading}}">{{item}}</button>
+  </view>
+  <button
     bindtap="send"
     loading="{{busy}}"
-    disabled="{{busy||!affairs.length}}"
+    disabled="{{busy||loading||!affairs.length}}"
   >
-    发送问题</button
-  ><button class="secondary" bindtap="detail">查看事务 / 生成方案</button>
+    {{busy?'正在查找依据并整理回答…':'发送问题'}}</button
+  ><button class="secondary" bindtap="detail" disabled="{{!affairs.length}}">查看事务 / 生成方案</button>
   <view wx:if="{{reply}}"
     ><view class="section"
       >{{reply.mode==='llm'?'模型辅助回答':'规则辅助回答'}}</view
     ><view class="warn" wx:if="{{reply.warning}}">{{reply.warning}}</view
     ><view class="card text">{{reply.answer}}</view
-    ><view class="muted">场景 Skill：{{reply.skill}}</view
-    ><view class="section" wx:if="{{reply.tool_trace.length}}">本次处理步骤</view
+    ><view class="muted">办理场景：{{reply.skill}}</view
+    ><button wx:if="{{reply.tool_trace.length}}" class="secondary inline" bindtap="process">{{showProcess?'收起处理过程':'查看处理过程'}}</button>
+    <view wx:if="{{showProcess}}"><view class="section">本次处理步骤</view
     ><view class="card small" wx:for="{{reply.tool_trace}}" wx:key="name"
       ><view class="strong">{{item.name}}</view
-      ><view class="muted">{{item.detail}}</view></view
+      ><view class="muted">{{item.detail}}</view></view></view>
     ><view class="section">参考来源</view
     ><view class="card" wx:for="{{reply.sources}}" wx:key="id"
       ><view class="strong">{{item.title}}</view

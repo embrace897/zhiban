@@ -28,9 +28,25 @@ Page({
       parsed: false,
     });
   },
+  paste() {
+    if (this.data.busy) return;
+    const original = this.data.source;
+    const revision = this.sourceRevision || 0;
+    wx.getClipboardData({
+      success: (result) => {
+        if (this.data.busy || original !== this.data.source || revision !== (this.sourceRevision || 0)) return;
+        const value = String(result.data || "").trim();
+        if (!value) { wx.showToast({title: "剪贴板里还没有通知文字", icon: "none"}); return; }
+        if (value.length > 16000) { api.error({message: "通知超过16000字，请先截取本次需要办理的完整要求。"}); return; }
+        this.input({currentTarget: {dataset: {field: "source"}}, detail: {value}});
+      },
+      fail: () => wx.showToast({title: "未能粘贴，可长按输入框粘贴", icon: "none"}),
+    });
+  },
   async parse() {
     if (this.data.busy) return;
     const source = this.data.source;
+    if (!source.trim()) { wx.showToast({title: "请先粘贴或输入通知文字", icon: "none"}); return; }
     const revision = this.sourceRevision || 0;
     this.setData({ busy: true });
     try {

@@ -25,12 +25,12 @@
     <button wx:if="{{allowConnection}}" class="secondary" bindtap="connection">检查联调连接设置</button></view
   >
   <view class="summary" wx:if="{{!error}}"
-    ><view class="metric"
+    ><view class="metric" bindtap="all"
       ><view class="number">{{total}}</view
       ><view class="muted">我的事务</view></view
-    ><view class="metric"
+    ><view class="metric" bindtap="tasks"
       ><view class="number">{{pending}}</view
-      ><view class="muted">待完成任务</view></view
+      ><view class="muted">待完成任务 →</view></view
     ></view
   >
   <view class="row section"

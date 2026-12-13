@@ -4,8 +4,7 @@
   ><view class="muted"
     >只有你明确确认的偏好才会保存，删除后不再用于新问答。</view
   ><view class="warn" wx:if="{{mode==='demo'||mode==='lan-demo'}}"
-    >隔离演示模式：数据保存在验证服务
-    SQLite，退出后将创建新身份。尚未正式上线。</view
+    >当前为试用环境，尚未正式上线。请使用虚构通知；退出当前身份前，请保存需要的材料。</view
   ><view class="label">新增长期偏好</view
   ><textarea
     value="{{content}}"

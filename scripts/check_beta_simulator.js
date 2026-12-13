@@ -7,7 +7,7 @@ const output = path.resolve(process.env.ZHIBAN_BETA_OUTPUT || "docs/assignment-4
 fs.mkdirSync(path.join(output, "screenshots"), { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const steps = [], exceptions = [];
-let mini, saved;
+let mini, saved, modalMocked = false;
 async function until(check, name) {
   const end = Date.now()+25000;
   while (Date.now()<end) { if (await check()) return; await sleep(200); }
@@ -43,6 +43,10 @@ function pass(name) { steps.push({name,passed:true}); console.log("PASS:",name);
 async function main() {
   mini=await automator.connect({wsEndpoint:process.env.ZHIBAN_AUTOMATION_WS || "ws://127.0.0.1:9420"});
   mini.on("exception", (e) => exceptions.push(String(e.message || e.description || e)));
+  await until(async () => {
+    try { return await mini.evaluate(() => typeof getApp === "function" && !!getApp() && typeof wx.showModal === "function" && typeof wx.getStorageSync === "function"); }
+    catch (_) { return false; }
+  }, "app initialized");
   saved=await mini.evaluate(() => {
     const data={};
     for (const k of ["zhibanToken","zhibanDevConnection","zhibanExperience"]) data[k]=wx.getStorageSync(k)||null;
@@ -50,6 +54,7 @@ async function main() {
     return data;
   });
   await mini.mockWxMethod("showModal",{confirm:true,cancel:false});
+  modalMocked = true;
   await mini.evaluate((port) => {
     wx.removeStorageSync("zhibanToken"); wx.removeStorageSync("zhibanExperience");
     wx.setStorageSync("zhibanDevConnection",{baseUrl:"http://10.0.0.1:"+port,key:"isolated-simulator-fixture-code"});
@@ -87,9 +92,19 @@ async function main() {
   await tap(page,"查看待办");
   page=await route("pages/tasks/index");
   await until(async () => (await page.data()).items.length===5,"tasks");
+  await tap(page,"待完成");
+  await until(async () => (await page.data()).filter==="pending","pending filter");
   const done=(await page.data()).items.find((t) => t.title.includes("准备材料：报名表"));
   await (await page.$('[data-id="'+done.id+'"]')).tap();
   await until(async () => (await page.data()).items.find((t) => t.id===done.id).done,"checked task");
+  await until(async () => (await page.data()).visibleItems.length===4,"pending task removed after completion");
+  await shot("ux-pending-filter");
+  await tap(page,"已完成");
+  await until(async () => (await page.data()).visibleItems.length===1 && (await page.data()).completed===1,"completed filter");
+  await shot("ux-completed-filter");
+  await tap(page,"全部");
+  await until(async () => (await page.data()).visibleItems.length===5,"all filter restored");
+  pass("待办筛选、完成计数与勾选后的列表即时更新");
   pass("原生待办控件勾选并写入数据库");
   page=await mini.navigateTo("/pages/detail/index?id="+affair.id);
   await until(async () => !!(await page.data()).a,"reload affair");
@@ -123,12 +138,20 @@ async function main() {
   await tap(page,"继续提问");
   page=await route("pages/assistant/index");
   await until(async () => (await page.data()).affairs.length>0,"assistant context");
+  await tap(page,"这件事需要准备哪些材料");
+  await until(async () => (await page.data()).question.includes("准备哪些材料"),"suggestion filled");
+  assert.equal((await page.data()).reply,null,"suggestion does not send automatically");
+  await shot("ux-question-suggestions");
+  pass("常用问题填入输入框，由用户继续编辑并确认发送");
   await (await page.$("textarea")).input("最新截止时间、提交平台和材料是什么？");
   await tap(page,"发送问题");
   await until(async () => !!(await page.data()).reply,"answer");
   const reply=(await page.data()).reply;
   assert.equal(reply.confirmed_fields.deadline,changed);
   assert.equal(reply.tool_trace[1].status,"completed");
+  assert.equal((await page.data()).showProcess,false);
+  await section(page,"规则辅助回答","ux-answer-summary");
+  await tap(page,"查看处理过程");
   await section(page,"本次处理步骤","beta-assistant");
   pass("真实问答、更新字段、MCP处理步骤与来源");
   page=await mini.switchTab("/pages/home/index");
@@ -164,7 +187,7 @@ main().catch((e) => {
       }
       getApp().globalData.selectedAffair=data.selectedAffair;
     },saved).catch(() => {});
-    await mini.restoreWxMethod("showModal").catch(() => {});
+    if (modalMocked) await mini.restoreWxMethod("showModal").catch(() => {});
     await mini.disconnect();
   }
 });

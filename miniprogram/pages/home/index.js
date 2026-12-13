@@ -67,6 +67,7 @@ Page({
   all() {
     wx.switchTab({ url: "/pages/affairs/index" });
   },
+  tasks() { wx.switchTab({url: "/pages/tasks/index"}); },
   detail(e) {
     wx.navigateTo({
       url: "/pages/detail/index?id=" + e.currentTarget.dataset.id,

@@ -1,1 +1,3 @@
 /* 全局视觉样式见 app.wxss */
+.task-filters { display: flex; gap: 16rpx; margin: 12rpx 0 24rpx; }
+.task-filters button { flex: 1; margin: 0; }

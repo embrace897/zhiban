@@ -104,12 +104,13 @@ const data = {
  connection:{baseUrl:"http://192.168.1.2:8788",key:"fixture-key-only",busy:false,status:"尚未连接"},
   home: { affairs: [affair], pending: 1, total: 1, error: "", allowConnection: true, experience: false, busyExperience: false },
   affairs: { items: [affair], error: "" },
-  tasks: { items: [task], error: "" },
+  tasks: { items: [task], visibleItems: [task], filter: "all", pending: 1, completed: 0, error: "" },
   assistant: {
     affairs: [affair],
     index: 0,
     question: "准备什么？",
     busy: false,
+    showProcess: true,
     reply: {
       mode: "rules",
       answer: "请核对报名表格式",
@@ -240,7 +241,7 @@ render(
 render(
   "tasks",
   "soon",
-  { items: [{ ...task, overdue: false, dueSoon: true }] },
+  { items: [{ ...task, overdue: false, dueSoon: true }], visibleItems: [{ ...task, overdue: false, dueSoon: true }] },
   ["24小时内到期"],
   ["已逾期"],
 );
@@ -264,6 +265,10 @@ render("assistant", "sources", data.assistant, [
   "本次处理步骤",
   "本地MCP只读检索，命中1条",
 ]);
+render("tasks", "pending-filter-empty", {items: [{...task,done:1}], visibleItems: [], filter:"pending"}, ["当前待办都完成了"], [task.title]);
+render("tasks", "done-filter-empty", {items: [task], visibleItems: [], filter:"done"}, ["还没有已完成的任务"], [task.title]);
+render("assistant", "collapsed-process", {...data.assistant,showProcess:false}, ["查看处理过程","通知来源"], ["本次处理步骤","本地MCP只读检索，命中1条"]);
+render("tasks", "failed-load", {items:[],visibleItems:[],error:"无法连接",loading:false}, ["无法连接"], ["还没有待办"]);
 render(
   "profile",
   "student",
