@@ -1,19 +1,27 @@
 const api = require("../../utils/api");
 const files = require("../../utils/files");
 Page({
-  data: { a: null, busy: false },
+  data: { a: null, busy: false, loading: false, error: "" },
   onLoad(o) {
     this.id = o.id;
   },
   onShow() {
-    this.load();
+    return this.load();
   },
   async load() {
+    const revision = this.loadRevision = (this.loadRevision || 0) + 1;
+    this.setData({ a: null, loading: true, error: "" });
     try {
-      this.setData({ a: await api.request("/api/affairs/" + this.id) });
+      const a = await api.request("/api/affairs/" + this.id);
+      if (revision === this.loadRevision) this.setData({ a });
     } catch (e) {
-      api.error(e);
+      if (revision === this.loadRevision) this.setData({ error: e.message });
+    } finally {
+      if (revision === this.loadRevision) this.setData({ loading: false });
     }
+  },
+  tasks() {
+    wx.switchTab({ url: "/pages/tasks/index" });
   },
   ask() {
     getApp().globalData.selectedAffair = this.id;
@@ -54,19 +62,18 @@ Page({
     }
   },
   async complete() {
-    if (
-      !(await api.confirm(
-        "确认本人已经完成准备或提交？平台办结不代表外部审批通过。",
-      ))
-    )
-      return;
+    if (this.data.busy || this.data.loading || !this.data.a || this.data.a.status !== "active") return;
+    this.setData({ busy: true });
     try {
+      if (!(await api.confirm("确认本人已经完成准备或提交？平台办结不代表外部审批通过。"))) return;
       await api.request("/api/affairs/" + this.id + "/complete", "POST", {
         confirmed: true,
       });
       await this.load();
     } catch (e) {
       api.error(e);
+    } finally {
+      this.setData({ busy: false });
     }
   },
 });

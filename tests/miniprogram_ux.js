@@ -4,6 +4,7 @@ const app={globalData:{selectedAffair:"a"}};
 const toasts=[],errors=[];
 let clipboard, calls=[], handler=async()=>[];
 const wx={getStorageSync:k=>store.get(k),showToast:o=>toasts.push(o.title),navigateTo:()=>{},switchTab:()=>{},getClipboardData:o=>{clipboard=o;}};
+wx.requirePrivacyAuthorize=o=>o.success();
 const api={request:(...args)=>{calls.push(args);return handler(...args);},error:e=>errors.push(e.message),isExperience:()=>store.get("zhibanToken")==="guest"};
 function page(name){
   let definition;
@@ -22,6 +23,17 @@ async function main(){
   capture.paste();clipboard.success({data:"new clipboard notice"});assert.equal(capture.data.parsed,false);
   capture.data.source=" ";await capture.parse();assert.equal(calls.length,0);assert.ok(toasts.at(-1).includes("通知文字"));
   capture.paste();clipboard.success({data:"x".repeat(16001)});assert.ok(errors.at(-1).includes("16000"));
+  let privacy;
+  wx.requirePrivacyAuthorize=o=>{privacy=o;};
+  clipboard=null;capture.paste();assert.equal(clipboard,null);
+  privacy.fail({errMsg:"requirePrivacyAuthorize:fail fixture",errCode:123});assert.equal(clipboard,null,"refusing privacy authorization must not read clipboard");
+  assert.ok(capture.data.privacyError.includes("错误码 123"));
+  capture.paste();capture.input(field("source","typed while permission pending"));privacy.success();
+  assert.equal(clipboard,null,"late authorization must not read after source changes");
+  capture.paste();privacy.success();assert.ok(clipboard);
+  delete wx.requirePrivacyAuthorize;
+  clipboard=null;capture.paste();assert.equal(clipboard,null,"unsupported authorization cannot silently read clipboard");
+  assert.ok(capture.data.privacyError.includes("请升级微信"));
 
   const tasks=page("tasks");
   let list=[{id:"one",done:0,due:"2099-01-01"},{id:"two",done:1,due:"2099-01-02"}];

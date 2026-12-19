@@ -1,9 +1,21 @@
 const config = require("../config");
 const connection = require("./connection");
+const privacyDiagnostics = require("./privacyDiagnostics");
 let pendingLogin = null;
 let pendingConnection = "";
 let changingExperience = false;
+let pendingPrivacy = null;
 const experienceKey = "zhibanExperience";
+function authorizePrivacy() {
+  if (config.demo) return Promise.resolve();
+  if (!pendingPrivacy) pendingPrivacy = new Promise((resolve, reject) => {
+    if (typeof wx.requirePrivacyAuthorize !== "function") {
+      reject({message: "当前微信版本不支持隐私授权，请升级微信；仍可查看本地数据处理说明。"}); return;
+    }
+    wx.requirePrivacyAuthorize({success: resolve, fail: error => reject({message: "尚未完成微信隐私授权，未登录或发送业务请求。" + privacyDiagnostics.describe(error) + "。可先在数据处理说明中检查状态，之后重新连接。"})});
+  }).finally(() => { pendingPrivacy = null; });
+  return pendingPrivacy;
+}
 function connectionStamp() {
   const e = connection.current();
   return e.baseUrl + "|" + e.key;
@@ -52,7 +64,8 @@ function raw(path, method, data, token) {
             ? body.error : "服务请求失败（HTTP " + r.statusCode + "），请稍后重试或联系管理员。",
         });
       },
-      fail: (error) => reject({ message: networkMessage(error, method) }),
+      fail: (error) => reject({ message: networkMessage(error, method),
+        ...(config.demo ? {diagnostic: privacyDiagnostics.describe(error, [endpoint.key, token])} : {}) }),
     }),
   );
 }
@@ -82,6 +95,12 @@ function login() {
   return pendingLogin;
 }
 async function request(path, method = "GET", data = {}) {
+  // 已有会话可继续管理数据权利，不能以重新同意可选处理为删除/退出前提。
+  const managingExistingAccount = wx.getStorageSync("zhibanToken") && (
+    (method === "GET" && ["/api/me", "/api/memories", "/api/account/export"].includes(path)) ||
+    (method === "DELETE" && (path === "/api/account" || /^\/api\/memories\/[^/]+$/.test(path))) ||
+    (method === "POST" && path === "/api/logout"));
+  if (!config.demo && !managingExistingAccount) await authorizePrivacy();
   const token = wx.getStorageSync("zhibanToken") || (await login());
   try {
     return await raw(path, method, data, token);
@@ -111,12 +130,14 @@ function error(e) {
     showCancel: false,
   });
 }
-function confirm(content) {
+function confirm(content, labels = {}) {
   return new Promise((resolve) =>
     wx.showModal({
-      title: "请确认",
+      title: labels.title || "请确认",
+      confirmText: labels.confirmText || "确定",
+      cancelText: labels.cancelText || "取消",
       content,
-      success: (r) => resolve(r.confirm),
+      success: (r) => resolve(!!r && r.confirm === true && r.cancel !== true),
       fail: () => resolve(false),
     }),
   );

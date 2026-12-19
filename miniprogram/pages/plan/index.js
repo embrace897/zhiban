@@ -19,19 +19,14 @@ Page({
     }
   },
   async execute() {
-    if (this.data.busy || !this.data.plan) return;
+    if (this.data.busy || this.data.stale || !this.data.plan) return;
     if (this.data.dirty) {
       api.error({ message: "任务日期有未保存修改，请先保存日期再确认执行。" });
       return;
     }
-    if (
-      !(await api.confirm(
-        "确认按页面所示方案创建或调整平台任务，并生成材料提纲？不会代你向校外提交。",
-      ))
-    )
-      return;
     this.setData({ busy: true });
     try {
+      if (!(await api.confirm("确认按页面所示方案创建或调整平台任务，并生成材料提纲？不会代你向校外提交。"))) return;
       const p = this.data.plan;
       const r = await api.request("/api/plans/" + p.id + "/execute", "POST", {
         confirmed: true,
@@ -46,6 +41,7 @@ Page({
     }
   },
   editDate(e) {
+    if (this.data.busy || this.data.stale || this.data.result || !this.data.plan) return;
     const key = e.currentTarget.dataset.key;
     const edits = { ...this.data.edits, [key]: e.detail.value };
     const plan = {

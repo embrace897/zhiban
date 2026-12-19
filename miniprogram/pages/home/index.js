@@ -74,6 +74,7 @@ Page({
   capture() {
     wx.navigateTo({ url: "/pages/capture/index" });
   },
+  dataPolicy() { wx.navigateTo({url: "/pages/privacy/index"}); },
   all() {
     wx.switchTab({ url: "/pages/affairs/index" });
   },

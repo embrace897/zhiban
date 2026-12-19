@@ -1,4 +1,6 @@
 <view class="page">
+  <view class="empty" wx:if="{{loading}}">正在加载事务详情…</view>
+  <view class="warn" wx:if="{{error}}">{{error}}<button bindtap="load">重新加载</button></view>
   <view wx:if="{{a}}"
     ><view class="row"
       ><view class="tag">{{a.status==='completed'?'本人已办结':'进行中'}}</view
@@ -17,10 +19,11 @@
     ><view wx:if="{{a.status==='active'}}"
       ><button bindtap="plan" disabled="{{busy}}" loading="{{busy}}">
         生成待确认办理方案</button
-      ><button class="secondary" bindtap="change">收到补充通知？分析变化</button
-      ><button class="secondary" bindtap="complete">本人确认办结</button></view
+      ><button class="secondary" bindtap="change" disabled="{{busy}}">收到补充通知？分析变化</button
+      ><button class="secondary" bindtap="complete" disabled="{{busy}}">本人确认办结</button></view
     ><view class="section">历史执行与材料</view
-    ><view
+    ><view class="muted small" wx:if="{{!a.executions.length}}">还没有执行记录，确认办理方案后会在这里保留结果。</view>
+    <view
       class="card"
       wx:for="{{a.executions}}"
       wx:key="id"
@@ -33,7 +36,8 @@
       >{{item.done?'✓':'○'}} {{item.title}}<view class="muted"
         >{{item.due}}</view
       ></view
-    ><view class="muted">任务状态请在“待办”页更新。</view>
+    ><view class="muted" wx:if="{{!a.tasks.length}}">还没有任务，确认并执行办理方案后会显示在这里。</view>
+    <button class="secondary" wx:if="{{a.tasks.length}}" bindtap="tasks" disabled="{{busy}}">去待办页更新任务状态</button>
     <button
       wx:if="{{a.tasks.length}}"
       class="secondary"

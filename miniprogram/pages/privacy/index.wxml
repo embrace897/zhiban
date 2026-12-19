@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="title">隐私与数据处理</view>
+  <view class="warn">当前功能说明；运营资料与正式规则尚待补齐，不代表已经发布完整隐私保护指引。</view>
+  <view class="card small">
+    <view>运营者姓名：{{operator||'____'}}</view>
+    <view>支持邮箱：{{supportEmail||'____'}}</view>
+    <view>隐私邮箱：{{privacyEmail||'____'}}</view>
+    <view>生效日期：{{effectiveDate||'____'}}</view>
+  </view>
+  <view class="card small">
+    <view class="policy-title">微信隐私授权检查</view>
+    <view>此处只检查微信接口状态，不读取剪贴板、不登录、不向知办服务端上传，也不清除原授权。</view>
+    <button class="secondary" bindtap="checkPrivacy" disabled="{{checking||authorizing}}" loading="{{checking}}">检查微信隐私状态</button>
+    <view>状态：{{privacyNeed}}</view><view wx:if="{{privacyContract}}">平台指引：{{privacyContract}}</view>
+    <view class="muted" wx:if="{{privacyStateNote}}">{{privacyStateNote}}</view>
+    <view wx:if="{{wechatVersion}}">微信版本：{{wechatVersion}}</view><view wx:if="{{sdkVersion}}">基础库：{{sdkVersion}}</view>
+    <view class="warn" wx:if="{{privacyDiagnostic}}">{{privacyDiagnostic}}</view>
+    <button class="secondary" bindtap="testAuthorization" disabled="{{checking||authorizing}}" loading="{{authorizing}}">测试授权流程（不读取剪贴板）</button>
+    <view wx:if="{{authorizationResult}}">{{authorizationResult}}</view>
+    <view class="muted">先检查状态，再测试授权。如有弹窗可选择拒绝；不弹窗或接口失败都需记录，不能当作已同意或已拒绝。仅在本人点击后调用，不会自动替你同意。</view>
+  </view>
+  <view class="card small" wx:if="{{fileTestAllowed}}">
+    <view class="policy-title">文件分享验收（仅虚构内容）</view>
+    <view>本地生成zhiban-share-check.json，标记为ZHIBAN_FILE_SHARE_CHECK_V1。无账号数据、个人资料或服务请求，不切换原身份。使用与正式导出相同的复制／分享流程。</view>
+    <view>先测试分享面板取消，再测试实际发送；接收方由你手动选择，可使用自己的“文件传输助手”。只有接收端收到并核对文件后才计送达通过。</view>
+    <button class="secondary" bindtap="testFile" disabled="{{fileTestBusy}}" loading="{{fileTestBusy}}">生成虚构文件并选择导出方式</button>
+    <button class="secondary" bindtap="testFile" data-kind="material" disabled="{{fileTestBusy}}">生成虚构材料文件（MD）</button>
+    <button class="secondary" bindtap="testFile" data-kind="calendar" disabled="{{fileTestBusy}}">生成虚构日历文件（ICS）</button>
+    <view class="muted">材料文件标记为ZHIBAN_MATERIAL_CHECK_V1；日历标记为ZHIBAN_CALENDAR_CHECK_V1，虚构截止为2030年1月15日18:00（UTC+8）。日历与实际导出一样使用VTODO格式，接收端支持情况需实测，不会自动添加待办。若微信不能预览MD或ICS，可先复制正文核对；不能预览不等于文件未生成。</view>
+    <view wx:if="{{fileTestResult}}">{{fileTestResult}}</view>
+  </view>
+  <view class="card" wx:for="{{sections}}" wx:key="title">
+    <view class="policy-title">{{item.title}}</view><view class="policy-body small">{{item.body}}</view>
+  </view>
+  <button class="secondary" bindtap="platformPrivacy">查看微信平台隐私保护指引</button>
+  <button class="secondary" bindtap="manage">前往“我的”管理数据</button>
+</view>

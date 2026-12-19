@@ -22,6 +22,12 @@ async function main() {
   const write=api.request("/api/plans/example/execute","POST",{});
   pending.fail({errMsg:"request:fail timeout"});
   await assert.rejects(write,e => e.message.includes("先刷新查看结果"));
+  const privateKey="fictional-local-code-123456789";
+  store.set("zhibanDevConnection",{baseUrl:"http://192.168.1.2:8792",key:privateKey});
+  const detailed=api.request("/api/me");
+  pending.fail({errMsg:"request:fail fixture-token "+privateKey+" http://192.168.1.2:8792/api/me",errno:600001});
+  await assert.rejects(detailed,e=>e.diagnostic.includes("errno 600001")&&!e.diagnostic.includes(privateKey)&&!e.diagnostic.includes("fixture-token")&&!e.diagnostic.includes("http://"));
+  store.delete("zhibanDevConnection");
   const question=api.request("/api/affairs/example/ask","POST",{});
   assert.equal(pending.timeout,65000);
   pending.success({statusCode:200,data:{data:{mode:"rules"}}});
@@ -37,9 +43,11 @@ async function main() {
     await assert.rejects(invalid,e => e.status===502 && e.message.includes("HTTP 502") && !e.message.includes("fixture-secret"));
   }
   config.demo=false;
+  wx.requirePrivacyAuthorize=o=>o.success();
   const production=api.request("/api/tasks");
+  await new Promise(setImmediate);
   pending.fail({errMsg:"connect refused"});
-  await assert.rejects(production,e => !e.message.includes("临时访问码"));
+  await assert.rejects(production,e => !e.message.includes("临时访问码") && !Object.hasOwn(e,"diagnostic"));
   config.demo=true;
   console.log("PASS: network causes, uncertain write result, timeout budgets and malformed proxy responses");
 }

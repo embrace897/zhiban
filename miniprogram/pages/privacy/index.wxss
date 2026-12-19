@@ -1,0 +1,2 @@
+.policy-body { line-height: 1.8; white-space: pre-wrap; }
+.policy-title { font-weight: 600; margin-bottom: 14rpx; }

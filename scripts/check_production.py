@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+import subprocess
 import sys
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -20,9 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 def public_https(value):
     try:
         u = urlsplit(value)
-        return bool(u.scheme == 'https' and u.hostname and '.' in u.hostname and
+        hostname = u.hostname or ''
+        labels = hostname.split('.')
+        dns_name = len(hostname) <= 253 and len(labels) >= 2 and all(
+            re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label) for label in labels)
+        example = any(hostname == domain or hostname.endswith('.'+domain)
+                      for domain in ('example.com', 'example.net', 'example.org'))
+        return bool(u.scheme == 'https' and dns_name and not example and
                     not re.fullmatch(r'[\d.]+', u.hostname) and u.hostname != 'localhost' and
-                    not u.hostname.endswith(('.localhost', '.local', '.invalid', '.example')) and
+                    not u.hostname.endswith(('.localhost', '.local', '.invalid', '.example', '.test')) and
                     not u.username and not u.password and not u.query and not u.fragment and
                     u.path in ('', '/') and u.port in (None, 443) and u.hostname != 'api.example.com')
     except ValueError:
@@ -47,13 +54,29 @@ def inspect(env=None, root=ROOT, probe=False):
     add('persistent_database', bool(db and Path(db).is_absolute()), '使用持久卷中的绝对路径；需另行验证卷和权限')
     add('python_version', sys.version_info >= (3, 11), '需要Python 3.11+')
     add('sqlite_version', sqlite3.sqlite_version_info >= (3, 24), '需要SQLite UPSERT支持')
-    config = (root/'miniprogram/config.js').read_text(encoding='utf-8')
-    match = re.search(r'baseUrl\s*:\s*[\"\']([^\"\']+)', config)
-    url = match.group(1) if match else ''
-    add('client_production', bool(re.search(r'\bdemo\s*:\s*false\b', config)), '小程序config.js需demo:false')
+    # 读取实际导出值，注释中的demo:false或HTTPS示例不能算作正式配置。
+    try:
+        loaded = subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(require(process.argv[1])))',
+                                 str((root/'miniprogram/config.js').resolve())],
+                                capture_output=True, text=True, encoding='utf-8', timeout=5, check=True)
+        config = json.loads(loaded.stdout)
+        if not isinstance(config, dict):
+            config = {}
+    except (OSError, subprocess.SubprocessError, ValueError):
+        config = {}
+    url = config.get('baseUrl', '')
+    if not isinstance(url, str):
+        url = ''
+    add('client_production', config.get('demo') is False, '检查config.js实际导出值demo:false；不能用注释中的示例替代')
     add('client_https', public_https(url), '小程序应配置实际HTTPS根域名，不接受占位地址')
-    local_appid = json.loads((root/'miniprogram/project.config.json').read_text(encoding='utf-8-sig')).get('appid')
+    project = json.loads((root/'miniprogram/project.config.json').read_text(encoding='utf-8-sig'))
+    local_appid = project.get('appid')
     add('client_appid_matches', bool(appid and local_appid == appid), '检查小程序和服务端AppID一致，不输出实际值')
+    private_path = root/'miniprogram/project.private.config.json'
+    private = json.loads(private_path.read_text(encoding='utf-8-sig')) if private_path.exists() else {}
+    settings = {**project.get('setting', {}), **private.get('setting', {})}
+    add('domain_check_enabled', settings.get('urlCheck', True) is True, '有效本地设置不得关闭合法域名及证书校验')
+    add('library_consistency', private.get('libVersion', project.get('libVersion')) == project.get('libVersion'), '本地基础库与项目基础库一致；仍需官方工具及真机验证')
     model = [bool(env.get(k)) for k in ('LLM_BASE_URL', 'LLM_API_KEY', 'LLM_MODEL')]
     add('model_configuration', all(model), '未配置则保留规则辅助，配置齐备也需真实模型验收', required=False)
     add('docker_available', shutil.which('docker') is not None, '仅检测命令可用，不代表镜像构建通过', required=False)

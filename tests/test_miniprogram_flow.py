@@ -9,6 +9,42 @@ from server.app import Service,make_handler
 
 
 class MiniProgramFlow(unittest.TestCase):
+    def test_manual_file_sharing_and_offline_fixture(self):
+        result=subprocess.run(['node','tests/miniprogram_file_sharing.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_phone_connection_diagnostics_without_login(self):
+        result=subprocess.run(['node','tests/miniprogram_connection_diagnostics.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_privacy_phone_diagnostics_without_data_access(self):
+        result=subprocess.run(['node','tests/miniprogram_privacy_diagnostics.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_production_privacy_authorization_before_requests(self):
+        result=subprocess.run(['node','tests/miniprogram_privacy_login.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_account_data_export_and_deletion_controls(self):
+        result=subprocess.run(['node','tests/miniprogram_account_data.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_release_review_validation_and_profile_operations(self):
+        result=subprocess.run(['node','tests/miniprogram_release_client.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_messages_filter_read_and_refresh_races(self):
+        result=subprocess.run(['node','tests/miniprogram_messages.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_detail_loading_and_completion_confirmation(self):
+        result=subprocess.run(['node','tests/miniprogram_detail.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
+    def test_affairs_search_filters_and_load_races(self):
+        result=subprocess.run(['node','tests/miniprogram_affairs.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
     def test_user_facing_clipboard_filters_and_assistant_context(self):
         result=subprocess.run(['node','tests/miniprogram_ux.js'],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf-8',timeout=15)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)

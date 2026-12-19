@@ -101,9 +101,10 @@ const result = {
   artifact: { filename: "材料提纲.md", content: "# 模板样例提纲" },
 };
 const data = {
+  privacy: require("../miniprogram/utils/privacy"),
  connection:{baseUrl:"http://192.168.1.2:8788",key:"fixture-key-only",busy:false,status:"尚未连接"},
   home: { affairs: [affair], pending: 1, total: 1, error: "", allowConnection: true, experience: false, busyExperience: false },
-  affairs: { items: [affair], error: "" },
+  affairs: { items: [affair], visibleItems: [affair], query: "", filter: "all", loading: false, error: "" },
   tasks: { items: [task], visibleItems: [task], filter: "all", pending: 1, completed: 0, error: "" },
   assistant: {
     affairs: [affair],
@@ -195,6 +196,7 @@ const data = {
   },
 };
 const cases = [];
+data.messages = {...data.messages, visibleItems: data.messages.items, unread: 1, filter: "all", loading: false, error: "", readingId: ""};
 function render(pageName, label, state, expected, absent = []) {
   const tree = renderer("pages/" + pageName + "/index.wxml")(state);
   assert.ok(tree && tree.tag === "wx-page", pageName + " render root");
@@ -237,6 +239,36 @@ render("home", "loading", {...data.home,loading:true,nextTask:task}, ["正在同
 render("home", "loading-guest-exit", {...data.home,loading:true,experience:true}, ["退出体验，返回原账户"], ["我的事务"]);
 render("change", "guest-change-sample", {...data.change, canSample:true}, ["填入补充通知样例", "新增承诺书"]);
 render("capture", "review-fields", data.capture, ["标题", "材料"]);
+render("profile", "privacy-entry", data.profile, ["查看隐私保护指引"]);
+render("privacy", "offline-rules", data.privacy, ["运营者姓名：____", "隐私邮箱：____", "未启用按固定天数自动清理", "在线注销不会自动清除", "不代表已经发布完整隐私保护指引"]);
+render("privacy", "privacy-diagnostic", {...data.privacy,privacyNeed:"需要授权",authorizationResult:"requirePrivacyAuthorize:fail fixture（错误码 112）"}, ["需要授权", "错误码 112", "测试授权流程（不读取剪贴板）"]);
+render("privacy", "offline-share-fixture", {...data.privacy,fileTestAllowed:true,fileTestResult:"分享验收状态"}, ["文件分享验收（仅虚构内容）", "ZHIBAN_FILE_SHARE_CHECK_V1", "分享验收状态"]);
+render("privacy", "no-production-fixture", {...data.privacy,fileTestAllowed:false}, [], ["文件分享验收（仅虚构内容）", "生成虚构文件并选择导出方式"]);
+render("capture", "privacy-failure-detail", {...data.capture,privacyError:"隐私授权未完成：fixture错误"}, ["fixture错误", "检查隐私状态与授权"]);
+render("connection", "temporary-identity-restore", {...data.connection,canRestore:true}, ["暂存原身份并连接测试", "恢复暂存的原连接与身份"]);
+render("connection", "network-diagnostic", {...data.connection,diagnostic:"request:fail fixture errno 600001",networkType:"wifi"}, ["检查地址连通性（不登录）", "errno 600001", "wifi"]);
+render("profile", "logged-out", {...data.profile,loggedOut:true}, ["已退出当前身份", "业务数据未删除", "隐私与数据处理说明"], ["导出我的数据", "确认保存偏好", "资料管理与审计"]);
+render("home", "privacy-before-login-error", {...data.home,error:"无法连接",loading:false}, ["隐私与数据处理说明"]);
+render("profile", "data-rights-entry", data.profile, ["导出我的数据", "注销账号及在线数据", "无法在小程序中撤销"]);
+render("profile", "cancelled-deletion-notice", {...data.profile,accountNotice:"已取消第一步，本次未发送注销请求。"}, ["未发送注销请求", "注销账号及在线数据"]);
+render("profile", "deleted-account", {...data.profile,deleted:true}, ["当前账号及在线数据已注销", "返回首页"], ["导出我的数据", "确认保存偏好", "资料管理与审计"]);
+render("profile", "failed-settings", {...data.profile,items:[],role:"student",error:"连接失败"}, ["重新加载", "连接失败"], ["资料管理与审计"]);
+render("change", "loading-review", {...data.change,loading:true}, ["正在读取原事务要求"]);
+render("change", "failed-review", {...data.change,error:"连接失败"}, ["连接失败", "重新加载"]);
+render("messages", "unread-count", data.messages, ["未读 1", "报名事项", "点击未读消息"]);
+render("messages", "all-read", {...data.messages,visibleItems:[],unread:0,filter:"unread"}, ["未读消息已处理完"], ["暂无办理动态", "报名事项"]);
+render("messages", "loading", {...data.messages,items:[],visibleItems:[],loading:true}, ["正在更新办理动态"], ["暂无办理动态", "未读消息已处理完"]);
+render("messages", "failed", {...data.messages,items:[],visibleItems:[],error:"连接失败"}, ["连接失败", "重新加载"], ["暂无办理动态"]);
+render("messages", "marking-read", {...data.messages,readingId:"msg"}, ["正在标记…", "报名事项"]);
+render("detail", "loading", {a:null,loading:true,error:""}, ["正在加载事务详情"], [affair.title]);
+render("detail", "failed", {a:null,loading:false,error:"连接失败"}, ["连接失败", "重新加载"], [affair.title]);
+render("detail", "empty-sections", {...data.detail,a:{...data.detail.a,tasks:[],executions:[]}}, ["还没有执行记录", "还没有任务"], ["导出待办日历", "去待办页"]);
+render("detail", "tasks-link", data.detail, ["去待办页更新任务状态", "导出待办日历"]);
+render("capture", "deadline-pickers", {...data.capture, deadlineDate: "2026-12-20", deadlineTime: "18:00"}, ["2026-12-20", "18:00", "仅保留日期"]);
+render("affairs", "search-result", data.affairs, [affair.title, "显示 1 / 1"]);
+render("affairs", "no-match", {...data.affairs,visibleItems:[],query:"其他"}, ["没有符合当前搜索或状态", "清除搜索和筛选"], [affair.title, "还没有事务"]);
+render("affairs", "loading", {...data.affairs,items:[],visibleItems:[],loading:true}, ["正在更新事务"], ["还没有事务", "没有符合"]);
+render("affairs", "error", {...data.affairs,items:[],visibleItems:[],error:"连接失败"}, ["连接失败", "重试"], ["还没有事务", "没有符合"]);
 render(
   "tasks",
   "overdue",

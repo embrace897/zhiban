@@ -1,1 +1,3 @@
 /* 全局视觉样式见 app.wxss */
+.affair-filters { display: flex; gap: 16rpx; margin-bottom: 20rpx; }
+.affair-filters button { flex: 1; padding: 0 12rpx; }

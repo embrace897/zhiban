@@ -56,6 +56,19 @@ async function main() {
   await assert.rejects(request, (e) => e.message.includes("连接已切换"));
   assert.ok(!store.has("zhibanToken"));
   assert.equal(connection.current().baseUrl, config.baseUrl);
+  const app={globalData:{selectedAffair:"owner-affair"}};global.getApp=()=>app;
+  store.set("zhibanDevConnection",{baseUrl:"http://192.168.1.2:8788",key});
+  store.set("zhibanToken","original-owner-token");store.set("zhibanExperience",{token:"original-owner-token",previousToken:"prior"});
+  assert.throws(()=>connection.saveTemporary("https://invalid",key));assert.equal(connection.hasTemporaryBackup(),false);
+  connection.saveTemporary("http://192.168.1.2:8792",key);
+  assert.equal(connection.hasTemporaryBackup(),true);assert.equal(app.globalData.selectedAffair,"");assert.equal(store.has("zhibanToken"),false);
+  store.set("zhibanToken","temporary-phone-token");
+  connection.saveTemporary("http://192.168.1.2:8793",key);
+  config.demo=false;assert.throws(()=>connection.restoreTemporary());config.demo=true;
+  connection.restoreTemporary();
+  assert.equal(store.get("zhibanToken"),"original-owner-token");assert.equal(store.get("zhibanExperience").previousToken,"prior");
+  assert.equal(connection.current().baseUrl,"http://192.168.1.2:8788");assert.equal(app.globalData.selectedAffair,"owner-affair");
+  assert.equal(connection.hasTemporaryBackup(),false);assert.throws(()=>connection.restoreTemporary());
   console.log(
     "PASS: private endpoint validation, code header, token clearing, stale-login rejection, production isolation",
   );

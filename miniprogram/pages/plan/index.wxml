@@ -39,6 +39,7 @@
         value="{{item.due}}"
         data-key="{{item.key}}"
         bindinput="editDate"
+        disabled="{{busy||stale}}"
         maxlength="16"
         placeholder="YYYY-MM-DD HH:mm"
       />

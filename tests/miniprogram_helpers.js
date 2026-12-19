@@ -39,9 +39,11 @@ global.wx = {
   },
   setClipboardData: (o) => {
     copied = o.data;
+    o.success();
   },
-  shareFileMessage: () => {
+  shareFileMessage: (o) => {
     shared++;
+    o.success();
   },
   showToast: () => {},
   showModal: () => {},
@@ -52,16 +54,36 @@ async function main() {
     filename: "../材料.ics",
     content: "BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n",
   };
-  await files.exportArtifact(artifact);
+  let settled = false;
+  const exporting = files.exportArtifact(artifact).then(() => { settled = true; });
+  await new Promise(setImmediate);
   assert.ok(written.filePath.startsWith("/private/"));
   assert.ok(!written.filePath.includes("../"));
   assert.equal(shared, 0);
   assert.equal(copied, "");
+  assert.equal(settled, false, "keep caller locked while the action sheet is open");
   action.success({ tapIndex: 0 });
+  await exporting;
   assert.equal(copied, artifact.content);
   assert.equal(shared, 0);
+  const firstPath = written.filePath;
+  const sharing = files.exportArtifact(artifact);
+  await new Promise(setImmediate);
+  assert.notEqual(written.filePath, firstPath, "repeated export must not overwrite existing files");
   action.success({ tapIndex: 1 });
+  await sharing;
   assert.equal(shared, 1);
+  const cancelling = files.exportArtifact(artifact);
+  await new Promise(setImmediate);
+  action.fail({errMsg: "showActionSheet:fail cancel"});
+  await cancelling;
+  assert.equal(shared, 1);
+  assert.equal(copied, artifact.content);
+  const copyFailure = files.exportArtifact(artifact);
+  await new Promise(setImmediate);
+  wx.setClipboardData = o => o.fail();
+  action.success({tapIndex: 0});
+  await assert.rejects(copyFailure, e => e.message.includes("复制未完成"));
   wx.getFileSystemManager = () => ({ writeFile: (o) => o.fail() });
   await assert.rejects(files.saveArtifact(artifact), (e) =>
     e.message.includes("保存失败"),
@@ -75,6 +97,13 @@ async function main() {
     held = o;
   };
   const api = require("../miniprogram/utils/api");
+  let modal;
+  wx.showModal=o=>{modal=o;};
+  for (const result of [{confirm:false,cancel:true},{confirm:"false"},{confirm:1},{confirm:true,cancel:true},{},undefined]) {
+    const choice=api.confirm("虚构确认",{confirmText:"确认注销",cancelText:"保留账号"});
+    assert.equal(modal.confirmText,"确认注销");assert.equal(modal.cancelText,"保留账号");modal.success(result);assert.equal(await choice,false);
+  }
+  const explicitlyConfirmed=api.confirm("虚构确认");modal.success({confirm:true,cancel:false});assert.equal(await explicitlyConfirmed,true);
   const oldRequest = api.request("/api/old-write", "POST", {});
   store.set("zhibanToken", "new-token");
   held.success({ statusCode: 401, data: { error: "expired" } });

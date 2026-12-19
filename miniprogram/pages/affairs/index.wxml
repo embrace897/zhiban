@@ -3,12 +3,20 @@
   ><view class="title">每件事，都有着落。</view
   ><view class="muted">核对要求，确认方案，跟进到办结。</view
   ><button bindtap="capture">＋ 新建事务</button
-  ><view class="warn" wx:if="{{error}}"
+  ><input value="{{query}}" bindinput="search" maxlength="100" placeholder="搜索事务标题或办理地点" />
+  <view class="affair-filters">
+    <button class="inline {{filter==='all'?'':'secondary'}}" data-filter="all" bindtap="filter">全部</button>
+    <button class="inline {{filter==='active'?'':'secondary'}}" data-filter="active" bindtap="filter">进行中</button>
+    <button class="inline {{filter==='completed'?'':'secondary'}}" data-filter="completed" bindtap="filter">已办结</button>
+  </view>
+  <view class="muted small" wx:if="{{loading}}">正在更新事务…</view>
+  <view class="muted small" wx:if="{{!loading&&!error&&items.length}}">显示 {{visibleItems.length}} / {{items.length}} 件事务</view>
+  <view class="warn" wx:if="{{error}}"
     >{{error}}<button bindtap="load">重试</button></view
   >
   <view
     class="card"
-    wx:for="{{items}}"
+    wx:for="{{visibleItems}}"
     wx:key="id"
     data-id="{{item.id}}"
     bindtap="open"
@@ -18,5 +26,6 @@
     ><view class="strong">{{item.title}}</view
     ><view class="muted">截止 {{item.deadline}}</view
     ><view class="small">{{item.location||'办理地点待核对'}} →</view></view
-  ><view class="empty" wx:if="{{!error&&!items.length}}">还没有事务，点击“新建事务”，从一则通知开始。</view>
+  ><view class="empty" wx:if="{{!loading&&!error&&!items.length}}">还没有事务，点击“新建事务”，从一则通知开始。</view>
+  <view class="empty" wx:if="{{!loading&&!error&&items.length&&!visibleItems.length}}">没有符合当前搜索或状态的事务。<button class="secondary" bindtap="reset">清除搜索和筛选</button></view>
 </view>
