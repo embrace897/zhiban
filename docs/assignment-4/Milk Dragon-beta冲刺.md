@@ -8,7 +8,7 @@
 | 这个作业属于哪个课程 | [软件工程 · 计科24级78班](https://edu.cnblogs.com/campus/gdgy/Class78-Grade2024-CS) |
 | 这个作业的目标 | 修复Alpha遗留问题，完善首次使用与独立体验，用可核验测试支持发布会演示，让两位临场同学体验通知变更如何影响个人任务。 |
 | 项目 | 知办——校园事务智能体小程序 |
-| 当前阶段 | 微信体验版0.2.1，后端运行版本0.2.0-beta.2；源码交付分支待合并 |
+| 当前阶段 | 微信上传版本 0.2.5（CloudBase 课堂演示候选，待设为体验版），后端运行版本 0.2.0-beta.2；PR #1 已合并 main |
 | 发布会日期 | 2026年12月21日，具体时段以课程通知为准 |
 | 团队仓库 | [embrace897/zhiban](https://github.com/embrace897/zhiban) |
 
@@ -18,7 +18,29 @@ Alpha已经跑通通知核对、方案执行和补充通知调整。Beta面对�
 
 本文是拟新建博客的完整正文草稿，截至2026年12月19日，尚未在博客园发表。成员本人感想、协作证明和两名同学的真实试用仍待补齐。后文保留Beta早期探索与历史截图，当前状态以本节更新为准。
 
-## 发布前更新：体验版、手机验收和部署边界
+## 发布前更新（2026-12-20）：部署联调、踩坑复盘与交付状态
+
+截至 2026-12-20，本项目已完成以下**可核验里程碑**（不夸大未完成的备案、隐私指引或真人试用项）：
+
+- **代码合并与 CI**：PR #1 已通过 GitHub Actions `Beta checks / regression`（2/2 `SUCCESS`）并合并至 `main`（`95ce62fe`）；随后追加 CloudBase 适配（`62788a1`）及无 `baseUrl` 路径修复（`791a344`）。
+- **回归测试更新**：`python scripts/run_beta_checks.py` 最新复核为 **74 项逻辑/集成测试 OK**（1 项 `PostgresPersistence` 因本机无临时 PostgreSQL 实例跳过）、**13 页源码检查 PASS**、**13 WXML + 14 WXSS 编译及 76 组模板渲染检查 PASS**。
+- **阿里云路线（已完成本机 HTTPS 验收，未开公网）**：`zhiban-campus.top` 已完成实名认证，`api.zhiban-campus.top` A 记录经 `223.5.5.5` 验证指向服务器公网 IP；已通过 `acme.sh`（Gitee 国内镜像）签发 Let's Encrypt ECC 免费证书并完成 Nginx `1.28.1` 本机严格 TLS 校验（`/health` 200、`mode=production`，未登录 `/api/affairs` 401，非回环访问 403）。因 ICP 备案与微信小程序备案尚未完成，继续保留 `allow 127.0.0.1; deny all;`。
+- **CloudBase 路线（严格零超限、课堂虚构演示联调）**：个人版已关闭连续包月与按量付费（`40,000` 资源点用尽即停服）；`zhiban-api` 已通过 GitHub `main` 部署（`0.25 核 / 0.5 GiB`、`最小 1 - 最大 1` 实例、公网访问开启）。官方测试 HTTPS 默认域名严格校验实测：`/health` 返回 **HTTP 200**（`mode=production`，上游耗时 8ms），未登录 `/api/affairs` 返回 **HTTP 401**。由于个人版微型 PostgreSQL 不开放直连 TCP，当前通过显式开关 `ZHIBAN_ALLOW_EPHEMERAL_DEMO=1` 运行临时 SQLite（仅用于课堂虚构演示，容器重启会清空数据，不存真实隐私数据）。
+- **客户端与汇报 PPT**：独立上传副本已更新至 **`0.2.5`**（`142.6 KB`，未改动原工程 `project.config.json`）；已生成 10 页 16:9 可编辑汇报 PPT（含讲者备注与真实测试报告截图）。
+
+### 2026-12-20 真实踩坑与解决记录
+
+| 阶段 | 遇到的问题 | 定位与原因 | 最终解决方案 |
+|---|---|---|---|
+| 证书签发 | 宝塔 ACME 报 `404 No such authorization` / `Certificate not found`；服务器无 `git` 且连不上 `raw.githubusercontent.com` | 面板订单缓存与 Let's Encrypt 节点延迟叠加 | 改用 Gitee 压缩包安装 `acme.sh`，手动 DNS TXT 校验一次签发 ECC 证书 |
+| 云托管构建 | 首次构建失败 `open Dockerfile: no such file`；默认模板未授权写 `server/data` | Git 仓库选错且构建上下文填成文件路径；非 root 用户 `zhiban` 缺目录写权限 | 修正仓库与 `Dockerfile` 路径，在 `deploy/cloudbase/Dockerfile` 预建并授权 `/app/server/data` |
+| 回归测试 | 新增 `cloudbase.js` 后 `test_production_privacy_authorization_before_requests` 失败 | 测试文件 `tests/miniprogram_privacy_login.js` mock 漏加载 `./cloudbase` | 加载真实 `miniprogram/utils/cloudbase.js` 后 74 项回归恢复全绿 |
+| 真机联调 | CloudBase 模式首页报 `Cannot read properties of undefined (reading 'length')` | `config.js` 无 `baseUrl` 时 `cloudbase.js` 对 `undefined` 读取 `.length` | 改为显式传递相对路径 `path` 并补充 `delete config.baseUrl;` 回归用例（`791a344`） |
+| 平台限制 | 微信后台拒绝将 `*.sh.run.tcloudbase.com` 写入 `request合法域名` | 微信硬性限制云托管默认测试域名不可用于正式配置 | 保留 `https://api.zhiban-campus.top` 不变；课堂体验版在备案前通过「打开调试」跳过合法域名校验进行虚构演示 |
+
+---
+
+## 历史记录（2026-12-19）：体验版、手机验收和部署边界
 
 目前已将微信上传版本0.2.1设为体验版，入口为隐私与数据处理说明页。参与者需有平台访问权限。它能展示本地说明及虚构文件验收，完整业务仍需要可达的后端，不能把二维码打开页面当作已经支持异地使用。
 
@@ -36,7 +58,7 @@ Alpha已经跑通通知核对、方案执行和补充通知调整。Beta面对�
 
 最新证据：[结构化报告](evidence-20261219/test-report.json)、[原始输出](evidence-20261219/test-results.txt)、[版本与验收范围](发布前验收与版本状态.md)。发布会沿用七分钟主线，另留两轮同学实际操作，详见[周一汇报与现场试用](周一汇报与现场试用.md)。
 
-服务器计划在12月20日继续核对资源，当前总预算不超过40元。已查到的一组免自购域名方案合计64.90元，超过预算，未购买。域名、HTTPS、正式微信登录与平台隐私指引仍需真实完成，不预先写成已部署。成员体会须本人填写，现场反馈须实际发生后记录。
+用户已确认有现成2核4GB服务器，计划明天核实环境并接入，新增资源预算仍不超过40元，本轮不购买或修改服务器。域名、HTTPS、正式微信登录与平台隐私指引仍需真实完成，不预先写成已部署。部署步骤见[明日部署交接单](明日部署交接单.md)，答辩及体验说明见[发布会问答与试用说明](发布会问答与试用说明.md)。成员体会须本人填写，现场反馈须实际发生后记录。
 
 ## 一、Alpha后存在的问题、探索与解决
 
@@ -146,7 +168,7 @@ python scripts/render_beta_report.py
 | 第二位 | 从新身份重复关键步骤，并向助手提问 | 是否依赖口头指导，依据是否清楚 |
 | 体验后 | 提出一个不清楚的地方及一个想继续使用的理由 | 记录原话及问题，不预填满意率 |
 
-若仍用测试号或不能让任意微信扫码，两位同学可轮流使用已连通演示机，并明确说明，不能称作正式体验版。详见[发布会流程](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会流程与两位同学体验.md)与[PPT逐页内容稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会PPT逐页文案.md)。已制作10页可编辑云端演示稿，含七分钟讲者备注并逐页检查；公开共享、PPTX导出和现场彩排待完成，见[演示稿交付记录](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会演示稿交付.md)。
+若仍用测试号或不能让任意微信扫码，两位同学可轮流使用已连通演示机，并明确说明，不能称作正式体验版。详见[发布会流程](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会流程与两位同学体验.md)与[PPT逐页内容稿](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会PPT逐页文案.md)。2026-12-20 已同步生成 10 页 16:9 可编辑汇报 PPTX（含讲者备注与真实测试报告截图），并保留云端稿交付记录，见[演示稿交付记录](https://github.com/embrace897/zhiban/blob/main/docs/assignment-4/发布会演示稿交付.md)。
 
 ## 五、协作记录与后续安排
 
@@ -192,9 +214,11 @@ python scripts/render_beta_report.py
 
 ## 七、当前边界与交付链接
 
-Beta.1优先改善首次体验、身份隔离和通知核对一致性。正式HTTPS、真实微信登录及模型质量尚未验收；OCR/PDF、向量检索、课表冲突和微信订阅推送也没有因本次迭代而具备。发布前优先补真人、设备、协作和PPT材料，再按试用反馈改进。
+Beta 优先改善首次体验、身份隔离、通知核对一致性及部署联调。阿里云本机 HTTPS、CloudBase `zhiban-api` 课堂演示容器（显式临时 SQLite、严格零超限）与 GitHub Actions CI 已核验通过；**ICP 备案、微信小程序备案、正式隐私指引、MD 打开、ICS 导入、外部模型质量及两位同学真实试用反馈仍待完成**。OCR/PDF、向量检索、课表冲突和微信订阅推送也没有因本次迭代而具备。
 
-- [团队仓库](https://github.com/embrace897/zhiban)
+- [团队仓库（main 已含 PR #1 及 CloudBase 适配）](https://github.com/embrace897/zhiban)
+- [已合并 PR #1（95ce62fe）](https://github.com/embrace897/zhiban/pull/1)
+- [CloudBase 部署说明](https://github.com/embrace897/zhiban/blob/main/deploy/cloudbase/README.md)
 - [Beta.1版本](https://github.com/embrace897/zhiban/releases/tag/v0.2.0-beta.1)
 - [本次交付索引与证据](https://github.com/embrace897/zhiban/tree/main/docs/assignment-4)
 - [Alpha历史博客](https://github.com/embrace897/zhiban/blob/main/docs/assignment-3/Milk%20Dragon第三次团队作业——Alpha冲刺计划与总结.md)
