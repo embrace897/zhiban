@@ -1,0 +1,55 @@
+name: Beta checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'beta/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beta-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Install locked compiler dependency
+        run: npm ci --ignore-scripts
+      - name: Run isolated regression and compile templates
+        run: python scripts/run_beta_checks.py --output-dir .ci-results
+      - name: Record result scope
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = Path('.ci-results/test-report.json')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              if report.exists():
+                  data = json.loads(report.read_text(encoding='utf-8'))
+                  summary.write(f"Tests: {data['passed']}/{data['tests_run']}; failures: {data['failures']}; errors: {data['errors']}\n\n")
+                  summary.write(f"Template cases: {data['template_cases']}\n\n")
+              else:
+                  summary.write('No completed test report. Inspect the failed step.\n\n')
+              summary.write('Isolated fixtures and template checks only. No production deployment, real WeChat login, phone acceptance or classmate trial.\n')
+          PY
