@@ -102,6 +102,15 @@ class Connection(sqlite3.Connection):
 class Service:
     def __init__(self, path=None, mode=None, lan_key=None):
         self.path = str(path or os.getenv('ZHIBAN_DB', 'server/data/zhiban.db'))
+        self.database_url = os.getenv('ZHIBAN_DATABASE_URL', '') if path is None else ''
+        self.postgres = bool(self.database_url)
+        if os.getenv('ZHIBAN_CLOUDBASE') == '1' and not self.postgres:
+            require(
+                os.getenv('ZHIBAN_ALLOW_EPHEMERAL_DEMO') == '1',
+                'CloudBase必须配置持久PostgreSQL，禁止回退容器临时SQLite（若仅用于临时虚构演示，请显式设置 ZHIBAN_ALLOW_EPHEMERAL_DEMO=1）',
+                503,
+            )
+            print('WARNING: ZHIBAN_ALLOW_EPHEMERAL_DEMO=1 enabled; CloudBase container SQLite is ephemeral and resets on restart.', flush=True)
         self.mode = mode or os.getenv('ZHIBAN_MODE', 'demo')
         require(self.mode in ('demo', 'production', 'lan-demo'), 'ZHIBAN_MODE配置无效')
         self.lan_key = lan_key if lan_key is not None else os.getenv('ZHIBAN_LAN_KEY', '')
@@ -109,11 +118,15 @@ class Service:
             require(isinstance(self.lan_key, str) and bool(re.fullmatch(r'[A-Za-z0-9_-]{24,128}',self.lan_key)), '局域网演示必须配置24至128位英文、数字或横线组成的临时访问码')
         self.lan_expires = lan_expiry(os.getenv('ZHIBAN_LAN_EXPIRES_AT')) if self.mode == 'lan-demo' else time.time() + 7200
         self.limiter = RateLimiter()
-        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        if not self.postgres:
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.executescript(Path(__file__).with_name('schema.sql').read_text(encoding='utf-8'))
 
     def connect(self):
+        if self.postgres:
+            from .postgres import Connection as PostgresConnection
+            return PostgresConnection(self.database_url)
         db = sqlite3.connect(self.path, timeout=15, factory=Connection)
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')

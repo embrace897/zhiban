@@ -1,6 +1,7 @@
 const config = require("../config");
 const connection = require("./connection");
 const privacyDiagnostics = require("./privacyDiagnostics");
+const cloudbase = require("./cloudbase");
 let pendingLogin = null;
 let pendingConnection = "";
 let changingExperience = false;
@@ -17,6 +18,7 @@ function authorizePrivacy() {
   return pendingPrivacy;
 }
 function connectionStamp() {
+  if (config.transport === 'cloudbase') return cloudbase.stamp();
   const e = connection.current();
   return e.baseUrl + "|" + e.key;
 }
@@ -42,7 +44,8 @@ function networkMessage(error, method) {
 function raw(path, method, data, token) {
   const endpoint = connection.requestEndpoint();
   return new Promise((resolve, reject) =>
-    wx.request({
+    cloudbase.send({
+      baseUrl: endpoint.baseUrl,
       url: endpoint.baseUrl + path,
       method,
       data,
@@ -71,7 +74,7 @@ function raw(path, method, data, token) {
 }
 function login() {
   const endpoint = connection.current();
-  const stamp = endpoint.baseUrl + "|" + endpoint.key;
+  const stamp = connectionStamp();
   if (pendingLogin && pendingConnection === stamp) return pendingLogin;
   pendingConnection = stamp;
   pendingLogin = (
@@ -83,8 +86,7 @@ function login() {
   )
     .then((r) => raw("/api/login", "POST", { code: r.code || "" }, ""))
     .then((r) => {
-      const current = connection.current();
-      if (current.baseUrl + "|" + current.key !== stamp)
+      if (connectionStamp() !== stamp)
         throw { message: "连接已切换，请刷新重试" };
       wx.setStorageSync("zhibanToken", r.token);
       return r.token;
@@ -95,6 +97,15 @@ function login() {
   return pendingLogin;
 }
 async function request(path, method = "GET", data = {}) {
+  const scope = connectionStamp();
+  const previousScope = wx.getStorageSync('zhibanTransportScope');
+  if (config.transport === 'cloudbase' || previousScope) {
+    if (scope !== previousScope) {
+      wx.removeStorageSync('zhibanToken');
+      wx.removeStorageSync(experienceKey);
+    }
+    wx.setStorageSync('zhibanTransportScope', scope);
+  }
   // 已有会话可继续管理数据权利，不能以重新同意可选处理为删除/退出前提。
   const managingExistingAccount = wx.getStorageSync("zhibanToken") && (
     (method === "GET" && ["/api/me", "/api/memories", "/api/account/export"].includes(path)) ||

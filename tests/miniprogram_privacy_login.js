@@ -7,7 +7,10 @@ const wx={
   login:o=>{logins++;o.success({code:"fictional-code"});},
   request:o=>{sent++;o.success({statusCode:200,data:{data:o.url.endsWith("/api/login")?{token:"fictional-token"}:[]}});},
 };
-const scope={module:{exports:{}},require:n=>n==="../config"?{demo:false}:n==="./privacyDiagnostics"?require("../miniprogram/utils/privacyDiagnostics"):{current:()=>endpoint,requestEndpoint:()=>endpoint},wx,getApp:()=>({globalData:{}})};
+const cfg={demo:false};
+const cloudScope={module:{exports:{}},require:n=>n==="../config"?cfg:require(n),wx};
+vm.runInNewContext(fs.readFileSync("miniprogram/utils/cloudbase.js","utf8"),cloudScope);
+const scope={module:{exports:{}},require:n=>n==="../config"?cfg:n==="./cloudbase"?cloudScope.module.exports:n==="./privacyDiagnostics"?require("../miniprogram/utils/privacyDiagnostics"):{current:()=>endpoint,requestEndpoint:()=>endpoint},wx,getApp:()=>({globalData:{}})};
 vm.runInNewContext(fs.readFileSync("miniprogram/utils/api.js","utf8"),scope);const api=scope.module.exports;
 async function main(){
   const first=api.request("/api/affairs");const second=api.request("/api/tasks");
