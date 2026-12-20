@@ -15,7 +15,7 @@ function stamp() {
 function send(options) {
   const c = settings();
   if (!c) {
-    const {baseUrl, ...request} = options;
+    const {baseUrl, path: _path, ...request} = options;
     return wx.request(request);
   }
   if (!wx.cloud || typeof wx.cloud.init !== 'function' || typeof wx.cloud.callContainer !== 'function')
@@ -24,9 +24,10 @@ function send(options) {
     wx.cloud.init({env: c.env, traceUser: false});
     initialized = c.env;
   }
-  const {url, ...request} = options;
+  const {url, path: explicitPath, ...request} = options;
   // Only relative business paths leave the client. Never fall back to HTTP.
-  const path = url.slice(options.baseUrl.length);
+  const base = typeof options.baseUrl === 'string' ? options.baseUrl : '';
+  const path = typeof explicitPath === 'string' ? explicitPath : String(url || '').slice(base.length);
   if (!/^\/(?:api\/|health$)/.test(path) || /[\r\n#]/.test(path))
     throw {message: '云托管请求路径无效。'};
   delete request.baseUrl;

@@ -43,10 +43,12 @@ function networkMessage(error, method) {
 }
 function raw(path, method, data, token) {
   const endpoint = connection.requestEndpoint();
+  const baseUrl = typeof endpoint.baseUrl === "string" ? endpoint.baseUrl : "";
   return new Promise((resolve, reject) =>
     cloudbase.send({
-      baseUrl: endpoint.baseUrl,
-      url: endpoint.baseUrl + path,
+      baseUrl,
+      path,
+      url: baseUrl + path,
       method,
       data,
       timeout: /\/ask$/.test(path) ? 65000 : 15000,

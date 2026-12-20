@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const config = require('../miniprogram/config');
+delete config.baseUrl;
 Object.assign(config, {demo: false, transport: 'cloudbase',
   cloudbase: {env: 'fixture-env-123', service: 'zhiban-api'}});
 const store = new Map([['zhibanToken', 'old-http-token']]);
