@@ -2,7 +2,7 @@ name: zhiban
 services:
   api:
     build: .
-    image: zhiban:0.1.0-alpha.5
+    image: zhiban:${ZHIBAN_IMAGE_TAG:-0.2.0-beta.2}
     restart: unless-stopped
     env_file:
       - ${ZHIBAN_ENV_FILE:-./server/.env}

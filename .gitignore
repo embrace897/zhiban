@@ -49,3 +49,7 @@ node_modules/
 *.db-journal
 backups/
 demo-output/
+
+# 本地交付包和预览文件，不作为源代码提交
+/outputs/
+/miniprogram.rar

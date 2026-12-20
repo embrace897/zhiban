@@ -11,7 +11,8 @@
     "pages/change/index",
     "pages/messages/index",
     "pages/admin/index",
-    "pages/connection/index"
+    "pages/connection/index",
+    "pages/privacy/index"
   ],
   "window": {
     "navigationBarTitleText": "知办 · 看懂通知，把事办好",

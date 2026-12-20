@@ -213,6 +213,27 @@ class Service:
                 affair = self.owned(db, 'affairs', uid, path.split('/')[3])
                 return answer(db, uid, affair, text(data, 'question', 1500))
         with self.transaction() as db:
+            if path in ('/api/account/export', '/api/account'):
+                # 在持有写锁后重新核验会话，避免排队中的旧请求越过注销。
+                session = db.execute('SELECT user_id FROM sessions WHERE token_hash=? AND expires>?',
+                                     (sha256(token.encode()).hexdigest(), int(time.time()))).fetchone()
+                require(session is not None and session['user_id'] == uid, '请重新登录', 401)
+                tables = ('affairs', 'plans', 'executions', 'tasks', 'messages', 'memories', 'audit_logs')
+                if path == '/api/account/export' and method == 'GET':
+                    records = {table: [dict(row) for row in db.execute(f'SELECT * FROM {table} WHERE user_id=?', (uid,))]
+                               for table in tables}
+                    for rows in records.values():
+                        for row in rows:
+                            row.pop('user_id', None)
+                    return {'filename': 'zhiban-personal-data.json',
+                            'content': dump({'schema_version': 1, 'exported_at': now(), 'records': records})}
+                if path == '/api/account' and method == 'DELETE':
+                    require(data.get('confirmed') is True and data.get('confirmation') == 'DELETE_MY_ACCOUNT',
+                            '注销账号需要本人明确确认')
+                    for table in ('executions', 'tasks', 'plans', 'affairs', 'messages', 'memories', 'audit_logs', 'sessions'):
+                        db.execute(f'DELETE FROM {table} WHERE user_id=?', (uid,))
+                    db.execute('DELETE FROM users WHERE id=?', (uid,))
+                    return {'ok': True, 'account_deleted': True}
             if path == '/api/me' and method == 'GET':
                 result = {'role': user['role'], 'mode': self.mode}
                 if self.mode == 'lan-demo':

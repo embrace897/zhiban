@@ -24,7 +24,13 @@
   <button bindtap="save" loading="{{busy}}" disabled="{{busy}}">
     保存并验证连接
   </button>
+  <button class="secondary" bindtap="checkNetwork" disabled="{{busy}}">检查地址连通性（不登录）</button>
+  <button class="secondary" bindtap="temporary" disabled="{{busy}}">暂存原身份并连接测试</button>
+  <button class="secondary" wx:if="{{canRestore}}" bindtap="restore" disabled="{{busy}}">恢复暂存的原连接与身份</button>
+  <view class="small muted">临时验收请选择“暂存原身份并连接测试”。只在本设备保留一份原连接、登录身份和体验状态，多次测试切换不会覆盖它；结束后可恢复。不会把原账号数据复制进测试库。</view>
   <view class="card text" wx:if="{{status}}">{{status}}</view>
+  <view class="small muted" wx:if="{{networkType}}">微信返回的网络类型：{{networkType}}</view>
+  <view class="warn small" wx:if="{{diagnostic}}">微信网络诊断（已遮蔽凭证）：{{diagnostic}}</view>
   <button class="secondary" bindtap="home">返回首页继续验证</button>
   <button class="secondary" bindtap="reset">恢复电脑本机默认连接</button>
   <view class="card muted small"

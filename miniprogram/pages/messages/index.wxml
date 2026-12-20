@@ -1,16 +1,25 @@
 <view class="page">
   <view class="title">办理动态</view
   ><view class="muted">仅小程序内部消息；不会自动推送到微信。</view
-  ><view
+  >
+  <view class="message-filters">
+    <button class="inline {{filter==='all'?'':'secondary'}}" data-filter="all" bindtap="filter">全部消息</button>
+    <button class="inline {{filter==='unread'?'':'secondary'}}" data-filter="unread" bindtap="filter">未读 {{unread}}</button>
+  </view>
+  <view class="muted small" wx:if="{{loading}}">正在更新办理动态…</view>
+  <view class="warn" wx:if="{{error}}">{{error}}<button bindtap="load">重新加载</button></view>
+  <view class="muted small" wx:if="{{!loading&&!error&&unread}}">点击未读消息可标记为已读。</view>
+  <view
     class="card"
-    wx:for="{{items}}"
+    wx:for="{{visibleItems}}"
     wx:key="id"
     data-id="{{item.id}}"
     bindtap="read"
     ><view class="row"
       ><view class="strong">{{item.title}}</view
-      ><view class="tag">{{item.is_read?'已读':'未读'}}</view></view
+      ><view class="tag">{{readingId===item.id?'正在标记…':item.is_read?'已读':'未读'}}</view></view
     ><view>{{item.body}}</view
     ><view class="muted small">{{item.created}}</view></view
-  ><view class="empty" wx:if="{{!items.length}}">暂无消息</view>
+  ><view class="empty" wx:if="{{!loading&&!error&&!items.length}}">暂无办理动态，确认并执行办理方案后可在这里查看消息。</view>
+  <view class="empty" wx:if="{{!loading&&!error&&items.length&&!visibleItems.length}}">未读消息已处理完，可切换“全部消息”查看历史动态。</view>
 </view>

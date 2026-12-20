@@ -1,1 +1,4 @@
 /* 全局视觉样式见 app.wxss */
+.deadline-pickers { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.deadline-pickers picker { flex: 1; min-width: 0; }
+.picker-value { padding: 20rpx 12rpx; background: #eaf3f2; color: #16776f; border-radius: 16rpx; text-align: center; }

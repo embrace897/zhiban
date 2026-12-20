@@ -1,4 +1,6 @@
 <view class="page">
+  <view class="small muted">登录标识用于隔离账号；通知、任务和偏好用于本人办理。请先阅读数据处理说明，勿提交敏感资料。</view>
+  <button class="secondary inline" bindtap="dataPolicy">隐私与数据处理说明</button>
   <view class="hero"
     ><view class="eyebrow">ZHIBAN / CAMPUS ASSISTANT</view
     ><view class="title"><view>看懂通知，</view><view>把事办好。</view></view

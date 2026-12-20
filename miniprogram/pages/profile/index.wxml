@@ -1,28 +1,42 @@
 <view class="page">
+  <view class="card" wx:if="{{deleted}}">当前账号及在线数据已注销。重新进入后会创建空白账号，不会恢复原数据。已导出文件、历史备份及第三方副本不会随此操作自动清除。<button bindtap="returnHome">返回首页</button></view>
+  <view class="card" wx:elif="{{loggedOut}}">已退出当前身份，业务数据未删除。点击返回首页后才会重新登录。<button bindtap="returnHome">返回首页</button></view>
+  <view wx:else>
   <view class="eyebrow">YOU ARE IN CONTROL</view
   ><view class="title">让助手更懂你。</view
   ><view class="muted"
     >只有你明确确认的偏好才会保存，删除后不再用于新问答。</view
   ><view class="warn" wx:if="{{mode==='demo'||mode==='lan-demo'}}"
     >当前为试用环境，尚未正式上线。请使用虚构通知；退出当前身份前，请保存需要的材料。</view
-  ><view class="label">新增长期偏好</view
+  ><view class="muted" wx:if="{{loading}}">正在加载个人设置…</view>
+  <view class="warn" wx:if="{{error}}">{{error}}<button bindtap="load">重新加载</button></view>
+  <view class="label">新增长期偏好</view
   ><textarea
     value="{{content}}"
     bindinput="input"
     maxlength="300"
+    disabled="{{busy||loading||!!error}}"
     placeholder="例如：我希望先收到材料清单，再查看完整说明"
-  /><button bindtap="save" disabled="{{busy}}">确认保存偏好</button
+  /><button bindtap="save" disabled="{{busy||loading||!!error}}">确认保存偏好</button
   ><view class="card" wx:for="{{items}}" wx:key="id"
     ><view>{{item.content}}</view
-    ><button class="danger inline" data-id="{{item.id}}" bindtap="remove">
+    ><button class="danger inline" data-id="{{item.id}}" bindtap="remove" disabled="{{busy||loading||!!error}}">
       删除
     </button></view
   ><button wx:if="{{role==='admin'}}" class="secondary" bindtap="admin">
     资料管理与审计</button
   ><view class="card small muted"
-    >隐私说明：通知、任务、偏好用于本人事务办理；配置模型后，本次问答的通知摘录、匹配资料与已确认偏好会发送至团队配置的模型服务。请勿录入敏感个人资料。内部消息需要主动打开小程序查看。</view
-  ><button class="secondary" bindtap="logout">退出当前身份</button>
+    >通知、任务和偏好用于本人办理。若启用外部模型，问题、通知摘录、已核对要求、匹配资料和相关偏好等上下文会发送至该服务商。请勿录入敏感资料。内部消息需主动打开查看。</view
+  ><button class="secondary" bindtap="privacy">查看隐私保护指引</button>
+  <button class="secondary" bindtap="exportData" disabled="{{busy||loading||!!error}}">导出我的数据</button>
+  <button class="danger" bindtap="deleteAccount" disabled="{{busy||loading||!!error||experience}}">注销账号及在线数据</button>
+  <view class="small muted" wx:if="{{accountNotice}}">{{accountNotice}}</view>
+  <view class="small muted" wx:if="{{experience}}">请先从首页退出嘉宾体验，再管理本人账号。</view>
+  <view class="small muted">注销无法在小程序中撤销。当前未启用业务数据按天自动清理；办结、退出或会话到期不等于删除。备份及第三方处置规则仍待落实，请查看数据处理说明。</view>
+  <button class="secondary" bindtap="logout" disabled="{{busy||loading||experience}}">退出当前身份</button>
   <button wx:if="{{allowConnection}}" class="secondary" bindtap="connection">
     同 Wi-Fi 真机联调设置
   </button>
+  </view>
+  <button class="secondary" bindtap="dataPolicy">隐私与数据处理说明</button>
 </view>

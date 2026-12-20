@@ -1,0 +1,395 @@
+{
+  "checked_at": "2026-12-19T15:45:30.668Z",
+  "tool": "miniprogram-compiler@0.2.3 (bundled WCC/WCSC)",
+  "compiler_version": "v0.5vv_20200413_syb_scopedata",
+  "wxml_files": 13,
+  "wxss_files": 14,
+  "render_cases": 76,
+  "cases": [
+    {
+      "page": "home",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "assistant",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "assistant",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "change",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "change",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "admin",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "admin",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "connection",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "connection",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "privacy",
+      "state": "initial",
+      "passed": true
+    },
+    {
+      "page": "privacy",
+      "state": "populated",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "populated-assertions",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "guest-entry",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "returning-user-next-task",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "expanded-guide",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "active-guest",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "loading",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "loading-guest-exit",
+      "passed": true
+    },
+    {
+      "page": "change",
+      "state": "guest-change-sample",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "review-fields",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "privacy-entry",
+      "passed": true
+    },
+    {
+      "page": "privacy",
+      "state": "offline-rules",
+      "passed": true
+    },
+    {
+      "page": "privacy",
+      "state": "privacy-diagnostic",
+      "passed": true
+    },
+    {
+      "page": "privacy",
+      "state": "offline-share-fixture",
+      "passed": true
+    },
+    {
+      "page": "privacy",
+      "state": "no-production-fixture",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "privacy-failure-detail",
+      "passed": true
+    },
+    {
+      "page": "connection",
+      "state": "temporary-identity-restore",
+      "passed": true
+    },
+    {
+      "page": "connection",
+      "state": "network-diagnostic",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "logged-out",
+      "passed": true
+    },
+    {
+      "page": "home",
+      "state": "privacy-before-login-error",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "data-rights-entry",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "cancelled-deletion-notice",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "deleted-account",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "failed-settings",
+      "passed": true
+    },
+    {
+      "page": "change",
+      "state": "loading-review",
+      "passed": true
+    },
+    {
+      "page": "change",
+      "state": "failed-review",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "unread-count",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "all-read",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "loading",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "failed",
+      "passed": true
+    },
+    {
+      "page": "messages",
+      "state": "marking-read",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "loading",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "failed",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "empty-sections",
+      "passed": true
+    },
+    {
+      "page": "detail",
+      "state": "tasks-link",
+      "passed": true
+    },
+    {
+      "page": "capture",
+      "state": "deadline-pickers",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "search-result",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "no-match",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "loading",
+      "passed": true
+    },
+    {
+      "page": "affairs",
+      "state": "error",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "overdue",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "soon",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "pending-change",
+      "passed": true
+    },
+    {
+      "page": "plan",
+      "state": "executed",
+      "passed": true
+    },
+    {
+      "page": "assistant",
+      "state": "sources",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "pending-filter-empty",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "done-filter-empty",
+      "passed": true
+    },
+    {
+      "page": "assistant",
+      "state": "collapsed-process",
+      "passed": true
+    },
+    {
+      "page": "tasks",
+      "state": "failed-load",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "student",
+      "passed": true
+    },
+    {
+      "page": "profile",
+      "state": "admin",
+      "passed": true
+    }
+  ],
+  "sha256": {
+    "wxml": "02f13bf6c840e22065f29895609f28d147492393db7210b17eca3fa961590178",
+    "wxss": "e19481faa129ff630a22287609779b80471819541468d009f2513bc8d3043a97"
+  },
+  "scope": "Template compilation and virtual-node rendering only. Not current DevTools, full package, device, WeChat login or production validation."
+}

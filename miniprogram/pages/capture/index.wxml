@@ -1,4 +1,6 @@
 <view class="page">
+  <view class="small muted">点击粘贴只填入文字，拒绝授权可手动输入；辅助提取会把原文发送至服务端，确认后才建档。请去除无关个人信息。</view>
+  <button class="secondary inline" bindtap="dataPolicy" disabled="{{busy}}">隐私与数据处理说明</button>
   <view class="title">先把通知看清楚。</view
   ><view class="muted">粘贴老师或学院发布的通知文字，帮你整理截止、材料和办理要求。</view
   ><view class="small muted">目前支持文字录入。图片或PDF请先复制其中的文字，并保留原通知供核对。</view
@@ -11,6 +13,7 @@
     placeholder="粘贴通知，保留截止、材料等原文"
     disabled="{{busy&&parsed}}"
   /><button class="secondary" bindtap="paste" disabled="{{busy}}">粘贴通知文字</button
+  ><view class="warn small" wx:if="{{privacyError}}">{{privacyError}}<button class="secondary" bindtap="dataPolicy">检查隐私状态与授权</button></view
   ><button class="secondary" bindtap="sample" disabled="{{busy}}">填入演示通知</button
   ><button bindtap="parse" loading="{{busy}}" disabled="{{busy}}">
     辅助提取 / 重新提取
@@ -32,8 +35,14 @@
       bindinput="input"
       placeholder="格式：年-月-日 时:分"
       disabled="{{busy}}"
-    /><view class="label">地点或平台</view
-    ><input
+    />
+    <view class="deadline-pickers">
+      <picker mode="date" value="{{deadlineDate}}" data-field="deadlineDate" bindchange="pickDeadline" disabled="{{busy}}"><view class="picker-value">{{deadlineDate||'选择截止日期'}} ▾</view></picker>
+      <picker mode="time" value="{{deadlineTime}}" data-field="deadlineTime" bindchange="pickDeadline" disabled="{{busy||!deadlineDate}}"><view class="picker-value">{{deadlineTime||'选择具体时间'}} ▾</view></picker>
+    </view>
+    <view class="small muted">可直接修改上方文字，或先选日期再选时间。通知未注明时刻时，仅保留日期并核对原文。</view>
+    <view class="label">地点或平台</view>
+    <input
       value="{{location}}"
       data-field="location"
       bindinput="input"

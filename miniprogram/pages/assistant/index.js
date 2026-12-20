@@ -9,6 +9,7 @@ function context() {
 }
 function identity() { return JSON.stringify([connection.current(), wx.getStorageSync("zhibanToken"), api.isExperience()]); }
 Page({
+  dataPolicy() { wx.navigateTo({url: "/pages/privacy/index"}); },
   data: { affairs: [], index: 0, question: "", reply: null, busy: false, loading: false, error: "", showProcess: false,
     suggestions: ["这件事需要准备哪些材料？", "截止时间和提交平台是什么？", "我下一步应该先做什么？"] },
   async onShow() {

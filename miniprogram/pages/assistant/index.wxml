@@ -1,4 +1,6 @@
 <view class="page">
+  <view class="small muted">发送问题会提交相关事务；若启用外部模型，问题、通知摘录、已核对要求、资料及相关偏好等上下文会发送至服务商。请勿填写敏感信息。</view>
+  <button class="secondary inline" bindtap="dataPolicy" disabled="{{busy}}">隐私与数据处理说明</button>
   <view class="eyebrow">YOUR CAMPUS COPILOT</view
   ><view class="title">带着依据，继续提问。</view
   ><view class="muted">助手只提供建议，执行方案需要本人确认。</view

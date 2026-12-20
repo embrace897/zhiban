@@ -7,7 +7,7 @@ function setup(api) {
   const events = [];
   vm.runInNewContext(fs.readFileSync("miniprogram/pages/capture/index.js", "utf8"), {
     Page: (d) => { definition = d; },
-    require: (name) => name.includes("/demo") ? demo : api,
+    require: (name) => name.includes("/demo") ? demo : name.includes("/review") ? require("../miniprogram/utils/review") : api,
     wx: { showToast: (e) => events.push(e), redirectTo: (e) => events.push(e) },
   });
   return { ...definition, data: structuredClone(definition.data), events,
@@ -37,7 +37,7 @@ async function main() {
   const b = setup({ error: (e) => { throw e; },
     confirm: () => { confirmations++; return new Promise((r) => { confirm = r; }); },
     request: async () => { created++; return { id: "only-one-affair" }; } });
-  b.setData({ parsed: true, source: "已核对通知", title: "比赛", materialsText: "报名表" });
+  b.setData({ parsed: true, source: "已核对通知", title: "比赛", deadline: "2026-12-20", materialsText: "报名表" });
   const first = b.save();
   await b.save();
   assert.equal(confirmations, 1);
@@ -47,9 +47,26 @@ async function main() {
   assert.equal(b.data.busy, false);
   assert.equal(b.events.length, 1);
   const c = setup({ confirm: async () => false, request: async () => { throw Error("must not create"); } });
-  c.setData({ parsed: true });
+  c.setData({ parsed: true, source: "通知", title: "标题", deadline: "2026-12-20" });
   await c.save();
   assert.equal(c.data.busy, false);
+  c.input(input("deadline", "2026-12-20 18:30"));
+  assert.equal(c.data.deadlineDate, "2026-12-20");
+  assert.equal(c.data.deadlineTime, "18:30");
+  c.pickDeadline(input("deadlineDate", "2026-12-21"));
+  assert.equal(c.data.deadline, "2026-12-21 18:30");
+  c.input(input("deadline", "2026-12-22"));
+  assert.equal(c.data.deadlineTime, "");
+  c.pickDeadline(input("deadlineDate", "2026-12-23"));
+  assert.equal(c.data.deadline, "2026-12-23");
+  c.pickDeadline(input("deadlineTime", "09:15"));
+  assert.equal(c.data.deadline, "2026-12-23 09:15");
+  c.input(input("deadline", "待核对"));
+  assert.equal(c.data.deadlineDate, "");
+  assert.equal(c.data.deadlineTime, "");
+  c.setData({busy:true});
+  c.pickDeadline(input("deadlineDate", "2026-12-24"));
+  assert.equal(c.data.deadline, "待核对");
   console.log("PASS: changed source invalidates review; stale parse discarded; unreviewed save blocked; duplicate confirmation suppressed; cancellation releases state");
 }
 main().catch((e) => { console.error(e); process.exit(1); });

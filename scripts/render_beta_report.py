@@ -11,8 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--browser', type=Path, default=Path('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'))
+    parser.add_argument('--report-dir', type=Path, default=ROOT/'docs/assignment-4',
+                        help='已有报告目录；可保留历史报告并截图独立回归结果')
     args = parser.parse_args()
-    folder = ROOT/'docs/assignment-4'
+    folder = args.report_dir.resolve()
     source = folder/'test-report.html'
     report = json.loads((folder/'test-report.json').read_text(encoding='utf-8'))
     if not source.is_file() or not args.browser.is_file():
